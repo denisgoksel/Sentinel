@@ -47,68 +47,58 @@ cat > "$BIN_DIR/sentinel" <<'SENTINEL_COMMAND'
 set -euo pipefail
 export PROOT_NO_SECCOMP=1
 ACTION="${1:-status}"
+PID_FILE="$HOME/.sentinel-termux.pid"
+LOG_FILE="$HOME/.sentinel-termux.log"
+PORT=8080
+
 case "$ACTION" in
   start)
-    proot-distro login debian -- bash -lc '
-      set -euo pipefail
-      DIR=/opt/sentinel
-      if [ -f "$DIR/sentinel.pid" ] && kill -0 "$(cat "$DIR/sentinel.pid")" 2>/dev/null; then
-        echo "SENTINEL zaten çalışıyor."
-        echo "Port: $(cat "$DIR/sentinel.port")"
+    if [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
+      if curl -fsS "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
+        echo "SENTINEL zaten çalışıyor. Port: $PORT"
+        echo "Adres: http://127.0.0.1:$PORT"
         exit 0
       fi
-      PORT=""
-      for candidate in 8080 8081 8090 8181 8888 9000 10080; do
-        if python3 -c "import socket,sys; s=socket.socket(); s.bind((sys.argv[1], int(sys.argv[2]))); s.close()" 0.0.0.0 "$candidate" >/dev/null 2>&1; then
-          PORT="$candidate"
-          break
-        fi
-      done
-      if [ -z "$PORT" ]; then
-        echo "Uygun port bulunamadı."
-        exit 1
-      fi
-      echo "$PORT" > "$DIR/sentinel.port"
-      cd "$DIR"
-      export SENTINEL_PORT="$PORT"
-      nohup /opt/dotnet/dotnet "$DIR/bin/Release/net10.0/Sentinel.Api.dll" --urls "http://0.0.0.0:$PORT" > "$DIR/sentinel.log" 2>&1 &
-      echo $! > "$DIR/sentinel.pid"
-      sleep 2
-      if ! kill -0 "$(cat "$DIR/sentinel.pid")" 2>/dev/null; then
-        echo "SENTINEL başlatılamadı. Günlük:"
-        tail -40 "$DIR/sentinel.log"
-        rm -f "$DIR/sentinel.pid"
-        exit 1
-      fi
-      echo "SENTINEL çalışıyor. Port: $PORT"
-      echo "Telefonun yerel IP adresi:"
-      hostname -I | tr " " "\n" | grep -E "^[0-9]+\." || true
-      echo "Durdurmak için: close sentinel"
-    '
+    fi
+    rm -f "$PID_FILE"
+    echo "SENTINEL Termux tarafindan arka planda baslatiliyor..."
+    nohup proot-distro login debian -- bash -lc '
+      cd /opt/sentinel
+      export SENTINEL_PORT=8080
+      exec /opt/dotnet/dotnet /opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll --urls http://0.0.0.0:8080
+    ' > "$LOG_FILE" 2>&1 &
+    echo $! > "$PID_FILE"
+    sleep 4
+    if curl -fsS "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
+      echo "SENTINEL CALISIYOR. Port: $PORT"
+      echo "Yerel adres: http://127.0.0.1:$PORT"
+      echo "Log: $LOG_FILE"
+    else
+      echo "SENTINEL henuz HTTP yaniti vermedi. Son loglar:"
+      tail -60 "$LOG_FILE" 2>/dev/null || true
+      exit 1
+    fi
     ;;
   stop)
-    proot-distro login debian -- bash -lc '
-      DIR=/opt/sentinel
-      if [ -f "$DIR/sentinel.pid" ]; then
-        PID=$(cat "$DIR/sentinel.pid")
-        if kill -0 "$PID" 2>/dev/null; then kill "$PID" 2>/dev/null || true; fi
-        rm -f "$DIR/sentinel.pid"
-      fi
-      echo "SENTINEL durdurma komutu gönderildi."
-    '
+    proot-distro login debian -- bash -lc 'pkill -f "[S]entinel.Api.dll" || true' >/dev/null 2>&1 || true
+    if [ -f "$PID_FILE" ]; then
+      PID=$(cat "$PID_FILE")
+      kill "$PID" 2>/dev/null || true
+      rm -f "$PID_FILE"
+    fi
+    echo "SENTINEL durduruldu."
     ;;
   status)
-    proot-distro login debian -- bash -lc '
-      DIR=/opt/sentinel
-      if [ -f "$DIR/sentinel.pid" ] && kill -0 "$(cat "$DIR/sentinel.pid")" 2>/dev/null; then
-        echo "SENTINEL çalışıyor. Port: $(cat "$DIR/sentinel.port" 2>/dev/null || echo bilinmiyor)"
-      else
-        echo "SENTINEL çalışmıyor."
-      fi
-    '
+    if curl -fsS "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
+      echo "SENTINEL CALISIYOR. Port: $PORT"
+      echo "Yerel adres: http://127.0.0.1:$PORT"
+    else
+      echo "SENTINEL calismiyor veya HTTP yaniti vermiyor."
+      echo "Log: $LOG_FILE"
+    fi
     ;;
   *)
-    echo "Kullanım: sentinel start | sentinel status | sentinel stop"
+    echo "Kullanim: sentinel start | sentinel status | sentinel stop"
     exit 2
     ;;
 esac
