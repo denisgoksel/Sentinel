@@ -1,6 +1,9 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -euo pipefail
 
+# LG V20 / older Android kernels: disable PRoot seccomp filter to avoid tracee assertion crash.
+export PROOT_NO_SECCOMP=1
+
 PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
 BIN_DIR="$PREFIX/bin"
 echo "== SENTINEL: Termux kurulumu =="
@@ -42,6 +45,7 @@ cd /opt/sentinel
 cat > "$BIN_DIR/sentinel" <<'SENTINEL_COMMAND'
 #!/data/data/com.termux/files/usr/bin/bash
 set -euo pipefail
+export PROOT_NO_SECCOMP=1
 ACTION="${1:-status}"
 case "$ACTION" in
   start)
