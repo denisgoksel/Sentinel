@@ -1,66 +1,55 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# SENTINEL LG V20 communication / port diagnostics
-# Run from Termux: bash test-com.sh
+# SENTINEL LG V20 runtime diagnostics
+# Termux: curl -fsSL https://raw.githubusercontent.com/denisgoksel/Sentinel/main/test-com.sh | bash
 
 set +e
 export PROOT_NO_SECCOMP=1
+echo "========================================"
+echo " SENTINEL - SERVER CONNECTION TEST"
+echo "========================================"
 
-echo "========================================"
-echo " SENTINEL - LG V20 PORT TEST"
-echo "========================================"
 echo
-
-if ! command -v proot-distro >/dev/null 2>&1; then
-  echo "[ERROR] proot-distro bulunamadi."
-  echo "Termux'ta su komutu calistir: pkg install proot-distro"
-  exit 1
+echo "[1] SENTINEL process status"
+proot-distro login debian -- bash -lc '
+DIR=/opt/sentinel
+if [ -f "$DIR/sentinel.pid" ]; then
+  PID=$(cat "$DIR/sentinel.pid")
+  echo "PID file: $PID"
+  if kill -0 "$PID" 2>/dev/null; then echo "PID: alive"; else echo "PID: NOT RUNNING"; fi
+else
+  echo "PID file: missing"
 fi
-
-echo "[1/4] Termux / Android bilgisi"
-echo "Android: $(getprop ro.build.version.release 2>/dev/null)"
-echo "Cihaz:   $(getprop ro.product.model 2>/dev/null)"
-echo "Kernel:  $(uname -a)"
+echo "Saved port: $(cat "$DIR/sentinel.port" 2>/dev/null || echo missing)"
 echo
-
-echo "[2/4] Debian ve Python kontrolu"
-proot-distro login debian -- bash -lc 'python3 --version; uname -a'
-if [ $? -ne 0 ]; then
-  echo "[ERROR] Debian/PRoot acilamadi."
-  exit 1
-fi
-echo
-
-echo "[3/4] TCP port bind testleri"
-proot-distro login debian -- python3 -c '
-import socket
-ports = (8080, 8081, 8090, 8181, 8888, 9000, 10080)
-for port in ports:
-    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    try:
-        s.bind(("0.0.0.0", port))
-        print(f"[OK]   {port}: bind basarili")
-    except OSError as e:
-        print(f"[FAIL] {port}: {type(e).__name__}: {e}")
-    finally:
-        s.close()
+echo "Processes:"
+ps -ef | grep -E "[S]entinel.Api|[d]otnet"
 '
-echo
 
-echo "[4/4] Loopback ve cihaz IP kontrolu"
-proot-distro login debian -- python3 -c '
-import socket
-for host in ("127.0.0.1", "0.0.0.0"):
-    s = socket.socket()
+echo
+echo "[2] Local HTTP health endpoint (inside Debian)"
+proot-distro login debian -- bash -lc '
+python3 - <<'"'"'PY'"'"'
+import urllib.request
+for url in ("http://127.0.0.1:8080/health", "http://127.0.0.1:8080/api/node"):
     try:
-        s.bind((host, 0))
-        print(f"[OK]   {host}: gecici port bind basarili (port={s.getsockname()[1]})")
-    except OSError as e:
-        print(f"[FAIL] {host}: {type(e).__name__}: {e}")
-    finally:
-        s.close()
+        with urllib.request.urlopen(url, timeout=4) as r:
+            print(f"[OK] {url} -> HTTP {r.status}")
+            print(r.read(1000).decode("utf-8", "replace"))
+    except Exception as e:
+        print(f"[FAIL] {url} -> {type(e).__name__}: {e}")
+PY
 '
+
+echo
+echo "[3] Server log (last 80 lines)"
+proot-distro login debian -- bash -lc '
+if [ -f /opt/sentinel/sentinel.log ]; then tail -80 /opt/sentinel/sentinel.log; else echo "sentinel.log bulunamadi"; fi
+'
+
+echo
+echo "[4] Phone network addresses"
+ip -4 addr show 2>/dev/null | grep -E "inet " || true
 echo
 echo "========================================"
-echo " TEST TAMAMLANDI"
-echo " Bu ciktinin tamamini ChatGPT'ye gonder."
+echo " TEST BITTI - CIKTININ TAMAMINI GONDER"
 echo "========================================"
