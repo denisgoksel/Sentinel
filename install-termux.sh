@@ -53,22 +53,11 @@ case "$ACTION" in
         echo "Port: $(cat "$DIR/sentinel.port")"
         exit 0
       fi
-      PORT=$(python3 - <<'"'"'PY'"'"'
-import socket
-for p in (8080, 8081, 8090, 8181, 8888, 9000, 10080):
-    s=socket.socket()
-    try:
-        s.bind(("0.0.0.0", p))
-        print(p)
-        break
-    except OSError:
-        pass
-    finally:
-        s.close()
-else:
-    raise SystemExit("Uygun port bulunamadı.")
-PY
-)
+      PORT=$(python3 -c "import socket; exec('def free(p):\\n s=socket.socket()\\n try: s.bind((\\'0.0.0.0\\',p)); return True\\n except OSError: return False\\n finally: s.close()'); print(next((p for p in (8080,8081,8090,8181,8888,9000,10080) if free(p)), ''))")
+      if [ -z "$PORT" ]; then
+        echo "Uygun port bulunamadı."
+        exit 1
+      fi
       echo "$PORT" > "$DIR/sentinel.port"
       cd "$DIR"
       export SENTINEL_PORT="$PORT"
