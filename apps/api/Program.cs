@@ -14,6 +14,16 @@ var app = builder.Build();
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
+app.MapGet("/", () =>
+{
+    var indexPath = Path.Combine(app.Environment.ContentRootPath, "wwwroot", "index.html");
+    if (!File.Exists(indexPath))
+    {
+        return Results.Content("<!doctype html><html lang=\"tr\"><meta charset=\"utf-8\"><title>SENTINEL</title><h1>SENTINEL</h1><p>Arayuz dosyasi bulunamadi.</p></html>", "text/html; charset=utf-8");
+    }
+    return Results.Content(File.ReadAllText(indexPath), "text/html; charset=utf-8");
+});
+
 app.MapGet("/health", () => Results.Ok(new
 {
     status = "ok",
