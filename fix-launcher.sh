@@ -2,13 +2,8 @@
 set -euo pipefail
 export PROOT_NO_SECCOMP=1
 
-if ! command -v proot-distro >/dev/null 2>&1; then
-  echo "HATA: proot-distro bulunamadi."
-  exit 1
-fi
-
 if ! proot-distro login debian -- test -f /opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll; then
-  echo "HATA: SENTINEL DLL bulunamadi. Kurulum eksik olabilir."
+  echo "HATA: SENTINEL DLL bulunamadi."
   exit 1
 fi
 
@@ -29,7 +24,7 @@ case "$ACTION" in
     fi
     rm -f "$PID_FILE"
     echo "SENTINEL baslatiliyor..."
-    nohup proot-distro login debian -- /opt/dotnet/dotnet /opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll --urls "http://0.0.0.0:$PORT" </dev/null >"$LOG_FILE" 2>&1 &
+    nohup proot-distro login debian -- bash -lc 'cd /opt/sentinel && exec /opt/dotnet/dotnet /opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll --urls http://0.0.0.0:8080' </dev/null >"$LOG_FILE" 2>&1 &
     echo $! > "$PID_FILE"
     for i in $(seq 1 15); do
       if curl -fsS --max-time 2 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
@@ -75,6 +70,4 @@ case "$ACTION" in
 esac
 SENTINEL
 chmod +x "$PREFIX/bin/sentinel"
-
-echo "Baslatma komutu guncellendi. .NET yeniden derlenmedi."
-echo "Simdi: sentinel start"
+echo "Baslatici duzeltildi: uygulama artik /opt/sentinel dizininden baslayacak."
