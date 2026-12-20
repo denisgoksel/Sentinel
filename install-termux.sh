@@ -59,7 +59,7 @@ case "$ACTION" in
       fi
       PORT=""
       for candidate in 8080 8081 8090 8181 8888 9000 10080; do
-        if python3 -c "import socket; s=socket.socket(); s.bind(('0.0.0.0', $candidate)); s.close()" >/dev/null 2>&1; then
+        if python3 -c "import socket,sys; s=socket.socket(); s.bind((sys.argv[1], int(sys.argv[2]))); s.close()" 0.0.0.0 "$candidate" >/dev/null 2>&1; then
           PORT="$candidate"
           break
         fi
