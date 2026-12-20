@@ -1,0 +1,35 @@
+# Build outputs
+**/bin/
+**/obj/
+**/dist/
+**/build/
+**/.next/
+**/coverage/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+secrets/
+
+# Local data and databases
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# IDE / OS
+.vs/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
