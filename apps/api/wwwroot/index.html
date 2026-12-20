@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>SENTINEL</title>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif}
+    body{margin:0;min-height:100vh;background:#101827;color:#eef4ff;display:grid;place-items:center}
+    main{width:min(90%,520px);padding:28px;box-sizing:border-box;background:#1b2940;border:1px solid #34445f;border-radius:22px}
+    .mark{font-size:13px;letter-spacing:.22em;color:#8fb7ff;font-weight:700}
+    h1{font-size:38px;margin:10px 0 4px}p{color:#bdcbe0;line-height:1.55}
+    .status{display:flex;align-items:center;gap:9px;margin:24px 0;padding:14px;background:#142f2a;border-radius:12px;color:#9af0c3}
+    .dot{width:9px;height:9px;background:#48d597;border-radius:50%}
+    code{display:block;overflow-wrap:anywhere;background:#101827;padding:12px;border-radius:10px;color:#c9dcff}
+    small{color:#91a3bd}
+  </style>
+</head>
+<body>
+<main>
+  <div class="mark">OFFLINE-FIRST EMERGENCY NETWORK</div>
+  <h1>SENTINEL</h1>
+  <p>Yerel iletişim düğümü başlatıldı. Bu ilk test sürümüdür.</p>
+  <div class="status"><span class="dot"></span><strong id="state">Sunucu kontrol ediliyor…</strong></div>
+  <p>Bu cihazın yerel ağ adresleri:</p>
+  <div id="addresses"><code>Adresler alınıyor…</code></div>
+  <p>Sağlık kontrolü: <code id="health">/health</code></p>
+  <small>İnternet bağlantısı gerekmez. Aynı Wi-Fi ağına bağlı cihazlardan erişilebilir.</small>
+</main>
+<script>
+(async()=>{
+ try{
+  const r=await fetch('/api/node'); const n=await r.json();
+  document.querySelector('#state').textContent='SENTINEL çalışıyor';
+  document.querySelector('#addresses').innerHTML=(n.addresses.length?n.addresses.map(ip=>'<code>http://'+ip+':'+n.port+'</code>'):[ '<code>Henüz yerel IPv4 adresi bulunamadı.</code>' ]).join('<br>');
+ }catch(e){document.querySelector('#state').textContent='Sunucu yanıt vermiyor';}
+})();
+</script>
+</body>
+</html>
