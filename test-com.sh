@@ -1,33 +1,29 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set +e
 export PROOT_NO_SECCOMP=1
+
 echo "========================================"
-echo " SENTINEL PROCESS / PORT DIAGNOSTICS"
+echo " SENTINEL STOP DIAGNOSTICS"
 echo "========================================"
 echo
-echo "[1] Termux processes"
-ps -ef | grep -E '[p]root|[d]otnet|[s]entinel' || true
+echo "[1] Android / Termux process list"
+echo "Command: ps -ef | grep '[S]entinel.Api.dll'"
+ps -ef | grep '[S]entinel.Api.dll'
 echo
-echo "[2] Debian processes"
-proot-distro login debian -- bash -lc '
-echo "--- ps ---"
-ps -ef | grep -E "[p]root|[d]otnet|[S]entinel" || true
-echo "--- pgrep ---"
-pgrep -af "dotnet|Sentinel" || true
-echo "--- port tools ---"
-command -v ss || true
-command -v fuser || true
-ss -ltnp 2>&1 | grep ":8080" || true
-'
+echo "[2] Matching process IDs (Termux)"
+ps -ef | grep '[S]entinel.Api.dll' | awk '{print "PID=" $2, "ARGS=" $8, $9, $10, $11, $12}'
 echo
-echo "[3] HTTP test"
-curl -sS -i --max-time 3 http://127.0.0.1:8080/health || true
+echo "[3] HTTP health check"
+curl -sS -i --max-time 3 http://127.0.0.1:8080/health
 echo
 echo
-echo "[4] PID files"
-cat "$HOME/.sentinel-proot.pid" 2>/dev/null || echo "Termux PID file yok"
-proot-distro login debian -- bash -lc 'ls -la /opt/sentinel/*.pid 2>/dev/null; for f in /opt/sentinel/*.pid; do [ -f "$f" ] && { echo "$f"; cat "$f"; }; done'
+echo "[4] Launcher PID file"
+if [ -f "$HOME/.sentinel-proot.pid" ]; then
+  cat "$HOME/.sentinel-proot.pid"
+else
+  echo "PID file yok"
+fi
 echo
 echo "========================================"
-echo " CIKTININ TAMAMINI GONDER"
+echo "CIKTININ TAMAMINI CHATGPT'YE GONDER"
 echo "========================================"
