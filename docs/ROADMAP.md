@@ -1,15 +1,19 @@
 # SENTINEL Roadmap
 
-This roadmap is a proposed sequence, not a promise of dates. Each phase should finish with a testable acceptance checklist.
+This roadmap is a proposed sequence, not a promise of dates. One application codebase must serve the phone, Linux, Windows, and Docker deployment targets. Do not create parallel implementations.
 
-## Phase 0 — Foundations (current)
-- [x] Establish repository overview and initial architecture.
-- [x] Record initial threat model and open questions.
-- [ ] Confirm first-release scope and deployment hardware.
-- [ ] Select license and contribution policy.
+## Phase 0 — LG V20 compatibility proof (first)
+- [ ] Confirm exact LG V20 model, Android version, ABI, free storage, and available RAM.
+- [ ] Install Termux and Debian ARM64 using PRoot-Distro.
+- [ ] Test Linux ARM64 ASP.NET Core runtime compatibility inside PRoot.
+- [ ] Run a minimal HTTP health endpoint and reach it from another LAN device.
+- [ ] Test screen-off/background survival, Wi-Fi behavior, restart recovery, thermals, and battery drain.
+- [ ] Record a go/no-go decision before building the full server.
+
+**Exit criteria:** a repeatable documented procedure starts the same server binary on the LG V20 and makes it reachable over the local network.
 
 ## Phase 1 — Single-node vertical slice
-- [ ] Create .NET solution and ASP.NET Core API.
+- [ ] Create the .NET solution and ASP.NET Core API, if Phase 0 validates the runtime.
 - [ ] Add SQLite persistence and versioned migrations.
 - [ ] Implement health/readiness endpoints.
 - [ ] Implement authentication, users, and authorization policies.
@@ -25,20 +29,27 @@ This roadmap is a proposed sequence, not a promise of dates. Each phase should f
 - [ ] Show queued, accepted, delivered, and failed states accurately.
 - [ ] Add accessible connection and sync indicators.
 
-**Exit criteria:** a client can compose while disconnected and safely submit after reconnect without duplicate messages.
+## Phase 3 — Portable deployment
+- [ ] Add a Linux ARM64/x64 service deployment path.
+- [ ] Add a Windows service/host deployment path.
+- [ ] Add a Dockerfile and Compose deployment using the same application artifacts.
+- [ ] Test the same database migrations and API behavior on every supported host.
+- [ ] Document configuration, persistent volumes, backup, upgrade, and rollback.
 
-## Phase 3 — Incident coordination
+**Exit criteria:** no forked backend; the same application version passes the same integration tests on each deployment target.
+
+## Phase 4 — Incident coordination
 - [ ] Add incidents, membership, and role-based permissions.
 - [ ] Add operator dashboard and audit events.
 - [ ] Add backup, restore, and retention workflows.
 
-## Phase 4 — Resilient node-to-node delivery
+## Phase 5 — Resilient node-to-node delivery
 - [ ] Define peer protocol and node identity.
 - [ ] Implement durable store-and-forward between trusted nodes.
 - [ ] Add enrollment, revocation, retry, and replay protection.
 - [ ] Test partitions, reconnection, clock skew, and duplicate delivery.
 
-## Phase 5 — Pilot hardening
+## Phase 6 — Pilot hardening
 - [ ] Threat review and independent security assessment.
 - [ ] Load, endurance, power-loss, and recovery tests.
 - [ ] Installation guide and operator runbook.
