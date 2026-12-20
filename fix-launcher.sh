@@ -51,17 +51,29 @@ case "$ACTION" in
     fi
     ;;
   stop)
+    echo "Debian icindeki SENTINEL .NET sureci durduruluyor..."
+    proot-distro login debian -- pkill -TERM -f '[S]entinel.Api.dll' >/dev/null 2>&1 || true
+    for i in $(seq 1 5); do
+      if ! curl -fsS --max-time 1 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
+        break
+      fi
+      sleep 1
+    done
+    if curl -fsS --max-time 1 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
+      echo "Normal durdurma yetmedi; zorla kapatma deneniyor..."
+      proot-distro login debian -- pkill -KILL -f '[S]entinel.Api.dll' >/dev/null 2>&1 || true
+      sleep 1
+    fi
     if [ -f "$PID_FILE" ]; then
       PID=$(cat "$PID_FILE")
       kill "$PID" 2>/dev/null || true
       rm -f "$PID_FILE"
     fi
-    sleep 1
     if curl -fsS --max-time 2 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
-      echo "Uyari: HTTP hala yanit veriyor; surec kapanmamis olabilir."
+      echo "HATA: SENTINEL hala HTTP yaniti veriyor."
       exit 1
     fi
-    echo "SENTINEL durduruldu."
+    echo "SENTINEL durduruldu; 8080 portu artik HTTP yaniti vermiyor."
     ;;
   *)
     echo "Kullanim: sentinel start | sentinel status | sentinel stop"
