@@ -1,40 +1,32 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# SENTINEL: HTTP and homepage diagnostics
 set +e
 export PROOT_NO_SECCOMP=1
-BASE="http://127.0.0.1:8080"
-
 echo "========================================"
-echo " SENTINEL - HOMEPAGE / MIME TEST"
+echo " SENTINEL PROCESS / PORT DIAGNOSTICS"
 echo "========================================"
-
 echo
-echo "[1] API health"
-curl -sS -i --max-time 5 "$BASE/health"
+echo "[1] Termux processes"
+ps -ef | grep -E '[p]root|[d]otnet|[s]entinel' || true
 echo
-
-echo
-echo "[2] Node API"
-curl -sS -i --max-time 5 "$BASE/api/node"
-echo
-
-echo
-echo "[3] Homepage response headers"
-curl -sS -I --max-time 5 "$BASE/"
-echo
-
-echo
-echo "[4] Homepage first 35 lines"
-curl -sS --max-time 5 "$BASE/" | head -35
-echo
-
-echo
-echo "[5] Deployed web file"
+echo "[2] Debian processes"
 proot-distro login debian -- bash -lc '
-ls -l /opt/sentinel/wwwroot/index.html 2>&1
-echo
-file /opt/sentinel/wwwroot/index.html 2>&1
+echo "--- ps ---"
+ps -ef | grep -E "[p]root|[d]otnet|[S]entinel" || true
+echo "--- pgrep ---"
+pgrep -af "dotnet|Sentinel" || true
+echo "--- port tools ---"
+command -v ss || true
+command -v fuser || true
+ss -ltnp 2>&1 | grep ":8080" || true
 '
+echo
+echo "[3] HTTP test"
+curl -sS -i --max-time 3 http://127.0.0.1:8080/health || true
+echo
+echo
+echo "[4] PID files"
+cat "$HOME/.sentinel-proot.pid" 2>/dev/null || echo "Termux PID file yok"
+proot-distro login debian -- bash -lc 'ls -la /opt/sentinel/*.pid 2>/dev/null; for f in /opt/sentinel/*.pid; do [ -f "$f" ] && { echo "$f"; cat "$f"; }; done'
 echo
 echo "========================================"
 echo " CIKTININ TAMAMINI GONDER"
