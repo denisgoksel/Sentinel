@@ -1,43 +1,40 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>SENTINEL</title>
-  <style>
-    :root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif}
-    body{margin:0;min-height:100vh;background:#101827;color:#eef4ff;display:grid;place-items:center}
-    main{width:min(90%,540px);padding:28px;box-sizing:border-box;background:#1b2940;border:1px solid #34445f;border-radius:22px}
-    .mark{font-size:13px;letter-spacing:.22em;color:#8fb7ff;font-weight:700}
-    h1{font-size:38px;margin:10px 0 4px}p{color:#bdcbe0;line-height:1.55}
-    .status{display:flex;align-items:center;gap:9px;margin:24px 0;padding:14px;background:#142f2a;border-radius:12px;color:#9af0c3}
-    .dot{width:9px;height:9px;background:#48d597;border-radius:50%}
-    code{display:block;overflow-wrap:anywhere;background:#101827;padding:12px;border-radius:10px;color:#c9dcff}
-    small{color:#91a3bd}
-  </style>
-</head>
-<body>
-<main>
-  <div class="mark">OFFLINE-FIRST EMERGENCY NETWORK</div>
-  <h1>SENTINEL</h1>
-  <p>Yerel iletişim düğümü başlatıldı. Bu ilk test sürümüdür.</p>
-  <div class="status"><span class="dot"></span><strong id="state">Sunucu kontrol ediliyor…</strong></div>
-  <p>Seçilen port: <strong id="port">—</strong></p>
-  <p>Bu cihazın yerel ağ adresleri:</p>
-  <div id="addresses"><code>Adresler alınıyor…</code></div>
-  <p>Sağlık kontrolü: <code id="health">/health</code></p>
-  <small>İnternet bağlantısı gerekmez. Aynı Wi-Fi ağına bağlı cihazlardan erişilebilir.</small>
-</main>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f">
+<title>SENTINEL | Yerel Acil Durum Ağı</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#07111f;color:#edf4ff}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#1b4267 0,transparent 58%),#07111f}
+.wrap{width:min(100% - 28px,720px);margin:auto;padding:28px 0 44px}
+header{display:flex;align-items:center;gap:13px;margin-bottom:24px}.logo{width:46px;height:46px;border:1px solid #31577b;border-radius:14px;display:grid;place-items:center;background:#10243a;color:#79c7ff;font-weight:900;font-size:22px}
+.eyebrow{font-size:10px;letter-spacing:.19em;color:#83b8df;font-weight:800}h1{font-size:24px;letter-spacing:.12em;margin:3px 0}
+main{padding:24px;border:1px solid #23415e;border-radius:22px;background:linear-gradient(145deg,#122943,#0d1b2d);box-shadow:0 18px 55px #0005}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border-radius:999px;background:#12392f;color:#a7f3d0;font-size:13px;font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:#45e0a0;box-shadow:0 0 12px #45e0a0}
+h2{font-size:clamp(30px,8vw,42px);line-height:1.08;margin:20px 0 10px}.lead{color:#b8c9dc;line-height:1.65;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:20px}.card{padding:16px;border:1px solid #203a54;border-radius:15px;background:#0c1b2b}.wide{grid-column:1/-1}
+.label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8da8c2}.value{font-size:21px;font-weight:750;margin-top:8px;overflow-wrap:anywhere}
+.addresses{display:grid;gap:8px;margin-top:10px}.address{display:block;padding:12px;border-radius:10px;background:#071421;color:#9bd5ff;text-decoration:none;overflow-wrap:anywhere}
+footer{color:#7890a9;font-size:11px;line-height:1.6;margin:16px 4px 0}
+@media(max-width:420px){.wrap{width:calc(100% - 20px);padding-top:18px}main{padding:18px}.card{padding:13px}.value{font-size:18px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="logo">S</div><div><div class="eyebrow">OFFLINE-FIRST EMERGENCY NETWORK</div><h1>SENTINEL</h1></div></header>
+<main><div class="pill"><span class="dot"></span><span id="state">Düğüm kontrol ediliyor…</span></div>
+<h2>Yerel ağın<br>hazır olsun.</h2><p class="lead">SENTINEL bu cihazda çalışan yerel iletişim düğümüdür. Aynı Wi-Fi ağına bağlı cihazlar, internet olmadan bu sunucuya erişebilir.</p>
+<section class="grid">
+<div class="card"><div class="label">Sunucu durumu</div><div class="value" id="health">Kontrol ediliyor</div></div>
+<div class="card"><div class="label">Sürüm</div><div class="value" id="version">—</div></div>
+<div class="card"><div class="label">Port</div><div class="value" id="port">—</div></div>
+<div class="card"><div class="label">Düğüm</div><div class="value" id="node">—</div></div>
+<div class="card wide"><div class="label">Yerel erişim adresleri</div><div class="addresses" id="addresses"><span class="address">Adresler alınıyor…</span></div></div>
+</section></main>
+<footer>İlk test sürümü. Bu ekran sunucu durumunu gösterir; uçtan uca mesajlaşma ve şifreleme henüz etkin değildir.</footer>
+</div>
 <script>
-(async()=>{
- try{
-  const r=await fetch('/api/node'); const n=await r.json();
-  document.querySelector('#state').textContent='SENTINEL çalışıyor';
-  document.querySelector('#port').textContent=n.port;
-  document.querySelector('#addresses').innerHTML=(n.addresses.length?n.addresses.map(ip=>'<code>http://'+ip+':'+n.port+'</code>'):[ '<code>Henüz yerel IPv4 adresi bulunamadı.</code>' ]).join('<br>');
- }catch(e){document.querySelector('#state').textContent='Sunucu yanıt vermiyor';}
-})();
-</script>
-</body>
-</html>
+(async()=>{const state=document.querySelector('#state');try{
+const [h,n]=await Promise.all([fetch('/health',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('/api/node',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()})]);
+state.textContent='SENTINEL çevrimiçi';document.querySelector('#health').textContent=h.status==='ok'?'ÇALIŞIYOR':'BİLİNMİYOR';document.querySelector('#version').textContent=n.version||'—';document.querySelector('#port').textContent=n.port||'—';document.querySelector('#node').textContent=n.name||'—';
+const ips=[...new Set([location.hostname,...(n.addresses||[])])],box=document.querySelector('#addresses');box.replaceChildren();ips.forEach(ip=>{const a=document.createElement('a');a.className='address';a.href='http://'+ip+':'+n.port;a.textContent='http://'+ip+':'+n.port;box.appendChild(a)});
+}catch(e){state.textContent='Sunucu verisi alınamadı';document.querySelector('#health').textContent='BAĞLANTI HATASI';document.querySelector('#addresses').textContent='API uç noktalarına erişilemiyor.'}})();
+</script></body></html>
