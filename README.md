@@ -2,23 +2,31 @@
 
 **SENTINEL** is an offline-first, disaster-resilient communication platform designed to keep essential local communication and coordination working when internet access or central services are unavailable.
 
-> Project status: early architecture and repository scaffold. The documents describe the initial proposal; implementation decisions may change as requirements are validated.
+> Initial deployment priority: validate and run a small SENTINEL node on an **LG V20 Android phone**. The same application must remain portable to Linux, Windows, and Docker hosts later.
 
 ## Goals
 
 - Keep communication available on a local network without internet access.
+- Start with an old Android phone as a low-cost emergency server.
+- Preserve one application codebase across Android-hosted Linux userland, Linux, Windows, and containers.
 - Support store-and-forward delivery when peers or network links are temporarily unavailable.
-- Provide resilient local messaging and incident coordination.
 - Make deployment practical on modest hardware.
 - Protect users with authentication, authorization, encryption in transit, and auditable operations.
 
+## Deployment strategy
+
+- **First target:** LG V20 running Android, using Termux and a Debian ARM64 userland through PRoot-Distro as an experimental hosting path.
+- **Important constraint:** Docker Engine is not assumed to run on the unrooted phone. The phone runs the application directly in the Linux userland; Docker images are for later Linux/Windows Docker-capable hosts.
+- **Portable runtime:** keep the server application independent of Android-only APIs and publish for Linux ARM64, Linux x64, and Windows as needed.
+- **Validation gate:** prove the ASP.NET Core service can run reliably on the actual LG V20 (including background execution, LAN access, storage durability, thermal behavior, and restart recovery) before treating that phone as a supported production host.
+
 ## Initial architecture
 
-- **API and realtime gateway:** ASP.NET Core on .NET 10 LTS, with SignalR for live updates.
+- **API and realtime gateway:** ASP.NET Core on .NET 10 LTS, with SignalR for live updates, subject to the LG V20 compatibility spike.
 - **Persistence:** SQLite for the first single-node deployment; storage interfaces keep a path open for a later replicated or multi-node database.
 - **Client:** installable Progressive Web App (PWA), with an explicit offline experience and local outbox.
 - **Delivery:** local-first messaging plus a durable queue and retry-based store-and-forward delivery.
-- **Deployment:** Docker Compose as an optional, reproducible deployment path; the core service should also be runnable directly.
+- **Deployment:** direct process launch on the phone; Docker Compose and Windows/Linux service installation later, using the same application.
 
 See [Architecture](docs/ARCHITECTURE.md), [Threat Model](docs/THREAT-MODEL.md), and [Roadmap](docs/ROADMAP.md).
 
@@ -52,6 +60,7 @@ tests/
 4. Network partitions are expected; retries must be bounded and idempotent.
 5. Security and privacy are core requirements, not optional add-ons.
 6. The system must expose health, queue depth, and delivery state for operators.
+7. One codebase and one set of domain/application services; deployment adapters may differ, business logic must not fork.
 
 ## Getting started
 
