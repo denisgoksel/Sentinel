@@ -35,6 +35,8 @@ if [ ! -x /opt/dotnet/dotnet ]; then
   curl -fsSL https://dot.net/v1/dotnet-install.sh -o dotnet-install.sh
   bash dotnet-install.sh --channel 10.0 --install-dir /opt/dotnet
 fi
+cd /opt/sentinel
+/opt/dotnet/dotnet build -c Release
 '
 
 cat > "$BIN_DIR/sentinel" <<'SENTINEL_COMMAND'
@@ -70,7 +72,7 @@ PY
       echo "$PORT" > "$DIR/sentinel.port"
       cd "$DIR"
       export SENTINEL_PORT="$PORT"
-      nohup /opt/dotnet/dotnet run --no-build --urls "http://0.0.0.0:$PORT" > "$DIR/sentinel.log" 2>&1 &
+      nohup /opt/dotnet/dotnet "$DIR/bin/Release/net10.0/Sentinel.Api.dll" --urls "http://0.0.0.0:$PORT" > "$DIR/sentinel.log" 2>&1 &
       echo $! > "$DIR/sentinel.pid"
       sleep 2
       if ! kill -0 "$(cat "$DIR/sentinel.pid")" 2>/dev/null; then
