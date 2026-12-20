@@ -57,7 +57,13 @@ case "$ACTION" in
         echo "Port: $(cat "$DIR/sentinel.port")"
         exit 0
       fi
-      PORT=$(python3 -c "import socket; exec('def free(p):\\n s=socket.socket()\\n try: s.bind((\\'0.0.0.0\\',p)); return True\\n except OSError: return False\\n finally: s.close()'); print(next((p for p in (8080,8081,8090,8181,8888,9000,10080) if free(p)), ''))")
+      PORT=""
+      for candidate in 8080 8081 8090 8181 8888 9000 10080; do
+        if python3 -c "import socket; s=socket.socket(); s.bind(('0.0.0.0', $candidate)); s.close()" >/dev/null 2>&1; then
+          PORT="$candidate"
+          break
+        fi
+      done
       if [ -z "$PORT" ]; then
         echo "Uygun port bulunamadı."
         exit 1
