@@ -1,0 +1,43 @@
+using System.Net;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.WebHost.UseUrls("http://0.0.0.0:8080");
+var app = builder.Build();
+
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
+app.MapGet("/health", () => Results.Ok(new
+{
+    status = "ok",
+    application = "SENTINEL",
+    version = "0.1.0",
+    node = Environment.MachineName,
+    utc = DateTimeOffset.UtcNow
+}));
+
+app.MapGet("/api/node", () => Results.Ok(new
+{
+    name = "SENTINEL",
+    version = "0.1.0",
+    addresses = GetLanAddresses(),
+    port = 8080,
+    status = "running"
+}));
+
+app.Run();
+
+static string[] GetLanAddresses()
+{
+    return NetworkInterface.GetAllNetworkInterfaces()
+        .Where(n => n.OperationalStatus == OperationalStatus.Up &&
+                    n.NetworkInterfaceType != NetworkInterfaceType.Loopback)
+        .SelectMany(n => n.GetIPProperties().UnicastAddresses)
+        .Where(a => a.Address.AddressFamily == AddressFamily.InterNetwork &&
+                    !IPAddress.IsLoopback(a.Address))
+        .Select(a => a.Address.ToString())
+        .Distinct()
+        .ToArray();
+}
