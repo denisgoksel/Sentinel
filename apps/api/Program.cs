@@ -3,7 +3,12 @@ using System.Net.NetworkInformation;
 using System.Net.Sockets;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.WebHost.UseUrls("http://0.0.0.0:8080");
+var configuredPort = Environment.GetEnvironmentVariable("SENTINEL_PORT");
+if (!int.TryParse(configuredPort, out var port) || port is < 1 or > 65535)
+{
+    port = 8080;
+}
+builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
 var app = builder.Build();
 
 app.UseDefaultFiles();
@@ -15,6 +20,7 @@ app.MapGet("/health", () => Results.Ok(new
     application = "SENTINEL",
     version = "0.1.0",
     node = Environment.MachineName,
+    port,
     utc = DateTimeOffset.UtcNow
 }));
 
@@ -23,7 +29,7 @@ app.MapGet("/api/node", () => Results.Ok(new
     name = "SENTINEL",
     version = "0.1.0",
     addresses = GetLanAddresses(),
-    port = 8080,
+    port,
     status = "running"
 }));
 
