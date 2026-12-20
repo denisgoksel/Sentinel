@@ -26,7 +26,7 @@ proot-distro login debian -- bash -lc '
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install -y ca-certificates curl tar libc6 libgcc-s1 libstdc++6 zlib1g python3
+apt-get install -y ca-certificates curl tar libc6 libgcc-s1 libstdc++6 zlib1g libicu-dev python3
 mkdir -p /opt/sentinel /opt/dotnet
 cd /tmp
 curl -fL "https://github.com/denisgoksel/Sentinel/archive/refs/heads/main.tar.gz" -o sentinel.tar.gz
