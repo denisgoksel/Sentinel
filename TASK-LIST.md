@@ -301,7 +301,7 @@ The cache-busting query was used to avoid stale raw GitHub content. When giving 
 - [ ] **A1 — Run the consolidated smoke test.** Update the existing `test-com.sh` to test process, `/health`, `/api/node`, root HTML, Content-Type, expected HTML marker and deployed index file. Do not create another diagnostic file.
 - [ ] **A2 — Verify lifecycle repeatedly.** Test `sentinel start`, `sentinel status`, `sentinel stop`, then `sentinel status` again. Confirm start is idempotent and stop leaves no responding health endpoint.
 - [ ] **A3 — Fix installer/launcher drift.** Make the embedded launcher in `install-termux.sh` consistent with the tested `fix-launcher.sh`. Preserve the user's existing installation and avoid a destructive reinstall.
-- [ ] **A4 — Validate `update-web.sh`.** Test update from source through build, deploy and restart. Check that static assets and DLLs land in the correct runtime paths. Preserve any future persistent data directory.
+- [ ] **A4 — Validate `update-web.sh` on LG V20.** Safe transactional updater implemented; target-device update/rollback behavior still needs a controlled run.
 - [ ] **A5 — Make port configuration coherent.** Current API reads `SENTINEL_PORT`, but the launcher hardcodes 8080 in both the process URL and health check. Decide whether to support configurable port end-to-end or explicitly document 8080 as the current fixed prototype port.
 - [ ] **A6 — Improve diagnostics/logging.** Ensure logs are useful and never expose future secrets or message content.
 
@@ -575,3 +575,15 @@ Next immediate project task remains A1: improve the existing test-com.sh into a 
 - Removed the old broad `pkill -f "[S]entinel.Api.dll"` stop behavior from the embedded launcher.
 - Commits: `abd90421cf7589596e29cd23d3c1830fb0e8faf4` and awk escaping correction `395f2286bb778a54e0f427f0d688ec6da7d27fba`.
 - **Not yet validated on a clean install or upgrade.** Do not rerun `install-termux.sh` on the user's working phone as a test: the current installer still rebuilds/replaces `/opt/sentinel` source contents. A safe isolated/fresh-install test path is needed before A3 can be marked complete.
+
+
+### A4 — Guvenli guncelleyici hazirlandi; LG V20 testi bekliyor — 2026-12-21
+
+- Rewrote `update-web.sh` as a staged update: source is downloaded and published while the current service is still running.
+- The script verifies the published DLL and dashboard file before stopping the service.
+- Deployment backs up the existing `src`, `wwwroot` and `bin/Release/net10.0` paths under `/opt/sentinel/.backup-<id>`, then moves the staged files into place.
+- If deployment itself errors, its trap attempts to restore the previous directories. If the new service fails to start/answer health checks, the script restores the backup and attempts to restart the old version.
+- Other paths (including any future data/config directories) are not targeted. Backups are intentionally retained; no automatic cleanup is performed.
+- Updated `docs/TERMUX-COMMANDS.md` with the single copy/paste test command and warnings.
+- Commits: updater `41fca335b51d7bfec8cf9d6effba4b98ee234cc6`; command sheet commit recorded in GitHub history after this update.
+- **Status: code/documentation committed, not yet run on LG V20.** First run is a controlled device test; review full output before marking A4 complete.
