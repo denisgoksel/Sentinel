@@ -545,3 +545,20 @@ Next immediate project task remains A1: improve the existing test-com.sh into a 
 - Includes the A1 read-only smoke-test command, `sentinel status/start/stop`, and the local node endpoint check. Destructive/service-stopping commands are clearly labeled.
 - Commit: `c21fb8ef3066739711ada3aa82bef793ddd7fb8f`.
 - File URL: https://github.com/denisgoksel/Sentinel/blob/main/docs/TERMUX-COMMANDS.md
+
+
+### A1 — LG V20 smoke test verified — 2026-12-21
+
+- User ran the updated `test-com.sh` on the LG V20 / Termux while SENTINEL was running.
+- Result: **5 PASS | 0 FAIL | 0 WARN**; script reported `SMOKE TEST: BASARILI`.
+- Verified .NET process: PID 23223, parent/launcher PID file: 23216; process command targets `/opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll`.
+- `/health`: HTTP 200, status `ok`, application `SENTINEL`, version `0.1.0`, port `8080`.
+- `/api/node`: HTTP 200, node `SENTINEL`, address `192.168.111.3`, port `8080`, status `running`.
+- Dashboard `/`: HTTP 200, `Content-Type: text/html; charset=utf-8`, SENTINEL marker found.
+- Debian deployment file `/opt/sentinel/wwwroot/index.html` exists and is non-empty.
+- **A1 is complete and verified on the target device.** This test was read-only and did not change service state.
+
+### Next: A2 — lifecycle repeatability
+
+- Next test is start/status/stop/status and start idempotency on LG V20. Keep the commands in `docs/TERMUX-COMMANDS.md` so the user can copy/paste from GitHub.
+- Do not mark A2 complete until the user reports the observed output and the final status check confirms the health endpoint no longer responds after stop.
