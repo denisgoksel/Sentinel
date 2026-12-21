@@ -104,6 +104,7 @@ if sentinel start && curl -fsS --max-time 5 "$HEALTH_URL" >/dev/null; then
 fi
 
 echo "HATA: Yeni surum baslatilamadi. Onceki surume donuluyor..."
+sentinel stop || true
 proot-distro login debian -- env SENTINEL_BACKUP_ID="$BACKUP_ID" bash -s <<'DEBIAN_ROLLBACK'
 set -Eeuo pipefail
 APP_DIR="/opt/sentinel"
