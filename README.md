@@ -74,7 +74,7 @@ The first field deployment runs on an unrooted LG V20 (Android 8) through Termux
 For development on a machine with the .NET 10 SDK:
 
 ```bash
-dotnet build apps/api/Sentinel.Api.csproj -c Release
+dotnet build Sentinel.sln -c Release
 dotnet run --project apps/api/Sentinel.Api.csproj
 ```
 
