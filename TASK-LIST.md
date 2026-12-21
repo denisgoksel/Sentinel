@@ -661,3 +661,11 @@ Architecture boundaries:
 - Relay participation requires consent, authenticated/scoped commands, revocation, health checks, and private-message confidentiality.
 - docs/ARCHITECTURE.md section 9 records this model.
 - This is an accepted design direction, not an implemented or device-tested feature.
+
+
+### C2 — Root .NET solution added — 2026-12-21
+
+- Added `Sentinel.sln` at the repository root and registered the existing `apps/api/Sentinel.Api.csproj` as the first project. No application source or deployment paths were moved.
+- Updated the README build command to use `dotnet build Sentinel.sln -c Release`.
+- Commits: solution `08318cbf0e7c96c60a1edc06ef71be3401fe3e79`; README `bdd138cbae7e485c5d6ed8707c34de593ecb1567`.
+- **Status:** solution structure is committed; a fresh solution-level build has not yet been run in the user's Mac environment. Keep C2 pending device/developer-machine verification until that build succeeds.
