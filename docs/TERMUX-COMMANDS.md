@@ -1,0 +1,50 @@
+# SENTINEL — Termux Komutları
+
+Bu dosya, LG V20 üzerindeki Termux'ta kullanılacak komutları tek yerde toplar. Komutları buradan kopyalayıp Termux'a yapıştırabilirsin.
+
+> Not: Komutlar proje kök dizininden bağımsız çalışacak şekilde hazırlanır. Test komutları SENTINEL servisini durdurmaz veya değiştirmez.
+
+## 1. A1 — Salt okunur sağlık testi
+
+SENTINEL çalışırken Termux'a yapıştır:
+
+```bash
+curl -fsSL "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/test-com.sh?v=$(date +%s)" -o "$HOME/test-com.sh" && bash "$HOME/test-com.sh"
+```
+
+Test; çalışan .NET sürecini (bilgi amaçlı), `/health`, `/api/node`, ana sayfanın HTML yanıtını ve Debian içindeki `wwwroot/index.html` dosyasını kontrol eder. Servisi başlatmaz, durdurmaz veya yapılandırmasını değiştirmez.
+
+## 2. SENTINEL durumunu kontrol et
+
+```bash
+sentinel status
+```
+
+## 3. SENTINEL'i başlat
+
+```bash
+sentinel start
+```
+
+## 4. SENTINEL'i durdur
+
+```bash
+sentinel stop
+```
+
+## 5. Güncel yerel IP adresini öğren
+
+```bash
+curl -fsS http://127.0.0.1:8080/api/node
+```
+
+IP adresi sabit değildir; komutun döndürdüğü `addresses` alanını kullan.
+
+---
+
+## Kullanım kuralı
+
+- Önce ilgili komutun ne yaptığını oku, sonra çalıştır.
+- Sağlık testi salt okunurdur.
+- `sentinel stop` çalışan servisi kapatır; yalnızca özellikle durdurmak istediğinde kullan.
+- Kurulum/güncelleme komutları bu dosyaya doğrulanmadan eklenmez.
