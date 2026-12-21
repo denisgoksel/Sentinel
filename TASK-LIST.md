@@ -302,7 +302,7 @@ The cache-busting query was used to avoid stale raw GitHub content. When giving 
 - [ ] **A2 — Verify lifecycle repeatedly.** Test `sentinel start`, `sentinel status`, `sentinel stop`, then `sentinel status` again. Confirm start is idempotent and stop leaves no responding health endpoint.
 - [ ] **A3 — Fix installer/launcher drift.** Make the embedded launcher in `install-termux.sh` consistent with the tested `fix-launcher.sh`. Preserve the user's existing installation and avoid a destructive reinstall.
 - [x] **A4 — Validate `update-web.sh` on LG V20.** User ran the staged updater successfully; `sentinel start` and HTTP health check returned OK. Rollback path has not been deliberately fault-injected.
-- [ ] **A5 — Make port configuration coherent.** Current API reads `SENTINEL_PORT`, but the launcher hardcodes 8080 in both the process URL and health check. Decide whether to support configurable port end-to-end or explicitly document 8080 as the current fixed prototype port.
+- [x] **A5 — Make port configuration coherent.** For the current LG V20 prototype, explicitly fixed the API port at 8080 and documented the same port across API, launcher, health checks and update flow. Configurable ports are deferred until centralized configuration is introduced.
 - [ ] **A6 — Improve diagnostics/logging.** Ensure logs are useful and never expose future secrets or message content.
 
 ### B. Make the phone node dependable
@@ -595,3 +595,13 @@ Next immediate project task remains A1: improve the existing test-com.sh into a 
 - User confirmed: **"calisti http ok verdi"**.
 - This confirms the update/build/deploy/restart path completed sufficiently for the new service to answer its HTTP health check.
 - **A4 marked complete for the successful update path.** The rollback path has not been deliberately tested by inducing a failure; do not claim rollback itself is device-verified.
+
+
+### A5 — Port yapilandirmasi tutarli hale getirildi — 2026-12-21
+
+- Karar: mevcut LG V20 prototipinde port degistirilebilir olmayacak; tek port **8080** olarak sabitlendi.
+- `apps/api/Program.cs`: `SENTINEL_PORT` ortam degiskeni kaldirildi; API artik 8080'e bind ediyor.
+- Termux baslaticisi, updater ve saglik kontrolleri zaten 8080 kullaniyordu; boylece tum katmanlar ayni portta.
+- `docs/TERMUX-COMMANDS.md` bolum 5 ve yeni bolum 8 bu karara gore guncellendi.
+- Commit: API `4cbf37f75d47af04a565041e2d2a796790d752d9`; komut dosyasi commit'i GitHub'a ayri kaydedildi.
+- **Kod/dokumantasyon tamam; LG V20'de yeni build ve HTTP testi bekleniyor.** A5'in cihaz dogrulamasi, bir sonraki guvenli guncelleme calistirmasinda yapilacak.
