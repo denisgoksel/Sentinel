@@ -66,7 +66,7 @@ echo
 
 echo "[4] GET / (dashboard)"
 CODE="$(request "/" "$HEADERS_FILE")"
-CONTENT_TYPE="$(awk 'BEGIN{IGNORECASE=1} /^Content-Type:/ {sub(/\r$/, ""); print; exit}' "$TMP_FILE.headers")"
+CONTENT_TYPE="$(awk 'tolower($1) == "content-type:" {sub(/\r$/, ""); print; exit}' "$HEADERS_FILE")"
 if [ "$CODE" = "200" ] && printf '%s' "$CONTENT_TYPE" | grep -qi 'text/html' && grep -qi 'SENTINEL' "$TMP_FILE"; then
   echo "HTTP: $CODE"
   echo "$CONTENT_TYPE"
