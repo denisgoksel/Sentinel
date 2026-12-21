@@ -49,7 +49,6 @@ IP adresi sabit değildir; komutun döndürdüğü `addresses` alanını kullan.
 - `sentinel stop` çalışan servisi kapatır; yalnızca özellikle durdurmak istediğinde kullan.
 - Kurulum/güncelleme komutları bu dosyaya doğrulanmadan eklenmez.
 
-
 ## 6. A2 — Yaşam döngüsü testi
 
 Bu test servisi başlatır ve en sonunda durdurur. Yalnızca kontrollü test yaparken çalıştır.
@@ -106,7 +105,6 @@ Beklenti: Çalışmadığını bildirir. Bu son komutun servis durmuş olduğu i
 
 > Test tamamlandıktan sonra servisi tekrar kullanmak istersen `sentinel start` komutunu çalıştır.
 
-
 ## 7. A4 — Guvenli guncelleme testi
 
 > **Dikkat:** Bu komut SENTINEL'i kisa sureligine durdurur ve yeni API/web surumunu kurar. Once yeni surumu indirip derler; derleme basarisiz olursa mevcut calisan surume dokunmaz. Dagitimdan sonra servis acilamazsa onceki dosyalari geri yuklemeyi dener. Geri donus yedegi Debian icinde `/opt/sentinel/.backup-...` dizininde korunur.
@@ -122,8 +120,7 @@ Beklenen sonuc:
 - SENTINEL yeniden baslar.
 - `sentinel status` HTTP OK dondurur.
 
-Komut hata verirse ekranda gorunen tum ciktıyı paylas. Yedekleri ve loglari incelemeden elle dosya silme veya yeniden kurulum yapma. Bu guncelleyici henuz LG V20 uzerinde dogrulanmamistir; ilk calistirmayi kontrollu test olarak yap.
-
+Komut hata verirse ekranda gorunen tum ciktıyı paylas. Yedekleri ve loglari incelemeden elle dosya silme veya yeniden kurulum yapma.
 
 ## 8. A5 — Port yapılandırması (prototip kararı)
 
@@ -135,7 +132,6 @@ SENTINEL'in mevcut LG V20 prototipinde port **8080 olarak sabitlenmiştir**. API
 
 Şimdilik port değiştirmek için `SENTINEL_PORT` ayarlama; uygulama bunu kullanmaz. Farklı port desteği, merkezi yapılandırma ve çakışma kontrolleri ekleneceği zaman ayrıca ele alınacaktır.
 
-
 ## 9. A5 — 8080 port kararini LG V20'de dogrula
 
 API kodu 8080 sabit port karariyla guncellendi. Yeni kodu telefona almak icin once 7. bolumdeki guvenli guncelleme komutunu calistir. Ardindan Termux'ta:
@@ -146,39 +142,53 @@ sentinel status && curl -fsS http://127.0.0.1:8080/health && echo && curl -fsS h
 
 Beklenti: `sentinel status` HTTP OK verir; iki endpoint de `port: 8080` dondurur.
 
-
 ## 10. A6 — Loglama sistemini etkinlestir
 
 Bu adim iki dosyayi gunceller: Termux baslaticisina log komutlarini ekler ve API'nin guvenli istek/uygulama loglarini yeni derlemeye alir. Calisan servis once baslatici guncellenirken durdurulmaz; ardindan guvenli guncelleyici kisa sureli yeniden baslatma yapar.
 
 ### 10.1 Termux baslaticisini guncelle
 
-~~~bash
+```bash
 curl -fsSL "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/fix-launcher.sh?v=$(date +%s)" -o "$HOME/fix-launcher.sh" && bash "$HOME/fix-launcher.sh"
-~~~
+```
 
-Bu komut mevcut API surecini durdurmaz. sentinel komutuna logs alt komutunu ekler. Aktif log dosyasi Termux ana dizininde $HOME/.sentinel-proot.log konumundadir. Baslatma sirasinda 512 KiB esigi asilmissa iki eski arsiv dosyasi sirayla tutulur: .log.1 ve .log.2. Uzun sureli calisma sirasinda aktif dosya bu esigi asabilir; rotasyon bir sonraki baslatmada yapilir.
+Bu komut mevcut API surecini durdurmaz. sentinel komutuna logs alt komutunu ekler. Aktif log dosyasi Termux ana dizininde `$HOME/.sentinel-proot.log` konumundadir. Baslatma sirasinda 512 KiB esigi asilmissa iki eski arsiv dosyasi sirayla tutulur: `.log.1` ve `.log.2`. Uzun sureli calisma sirasinda aktif dosya bu esigi asabilir; rotasyon bir sonraki baslatmada yapilir.
 
 ### 10.2 Loglama kodunu derle ve dagit
 
-~~~bash
+```bash
 curl -fsSL "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/update-web.sh?v=$(date +%s)" -o "$HOME/update-web.sh" && bash "$HOME/update-web.sh"
-~~~
+```
 
 ### 10.3 Son loglari goruntule
 
-~~~bash
+```bash
 sentinel logs
-~~~
+```
 
 Son 100 satiri gosterir. Daha fazla kayit icin:
 
-~~~bash
+```bash
 tail -n 200 "$HOME/.sentinel-proot.log"
-~~~
+```
 
 Log gizliligi:
 - HTTP methodu, yol, durum kodu ve sure kaydedilir.
 - Query string, header, cookie, istek govdesi ve mesaj icerigi kaydedilmez.
 - Beklenmeyen istek hatalarinda TraceId ve exception turu kaydedilir; exception mesaji yazilmaz.
 - Log dosyasi Termux ana dizinindedir; paylasmadan once icerigini gozden gecir.
+
+## 11. Hotspot IP keşfi — salt okunur teşhis
+
+Hotspot açıkken Android ağ tablosundaki yerel adresi incelemek için:
+
+```bash
+echo "=== wlan0 interface ==="
+ifconfig wlan0
+echo "=== local IPv4 addresses ==="
+cat /proc/net/fib_trie
+echo "=== IPv4 routes ==="
+cat /proc/net/route
+```
+
+Bu komutlar yalnızca bilgi okur; ağ ayarlarını veya SENTINEL servisini değiştirmez. `/proc/net/route` ağ aralığını gösterir; cihazın kendi IP adresini tek başına kanıtlamaz. Hotspot IP'sini belirlemek için arayüz ve `fib_trie` çıktısı birlikte değerlendirilmelidir.
