@@ -703,3 +703,14 @@ Architecture boundaries:
 - Custom configuration verified: `SENTINEL_NODE_NAME=SENTINEL-TEST` and `SENTINEL_HTTP_PORT=8081` are reflected consistently by both endpoints.
 - Invalid port verified: setting `SENTINEL_HTTP_PORT=70000` causes startup to fail immediately with `Invalid SENTINEL configuration: SENTINEL_HTTP_PORT must be an integer between 1 and 65535.`
 - **C3 complete and Mac-runtime-verified.** The existing 8080 instance being active did not prevent this test: validation failed before the second instance attempted to bind a port.
+
+
+### C4 — Liveness/readiness endpoints implemented — 2026-12-21
+
+- Added `GET /health/live`: process liveness only; returns `alive` when the running API can answer the request.
+- Added `GET /health/ready`: checks the runtime dashboard asset (`wwwroot/index.html`) and reports named checks for configuration and dashboard availability. Returns HTTP 200 when ready and HTTP 503 when the required dashboard asset is missing.
+- Kept the existing `GET /health` response contract unchanged for the current launcher and existing smoke tests.
+- Added `SentinelReadiness` as a small injectable service. Configuration is reported ready because invalid configuration already prevents startup in C3.
+- No database, network-peer, or persistence readiness is claimed; those checks will be added only when those dependencies exist.
+- Commits: readiness service `675af2ccc2b02ae2f1ae0c86a7f4ef1d47b6a4de`; endpoint integration `f46ae796828b8c78ec8f58d1e48a3992f5509bf8`.
+- **Status: implementation committed; Mac build and endpoint validation pending.** Test `/health/live`, `/health/ready`, and the legacy `/health`. Do not deploy to LG V20 until Mac validation succeeds.
