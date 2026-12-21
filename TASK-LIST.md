@@ -320,7 +320,7 @@ The cache-busting query was used to avoid stale raw GitHub content. When giving 
 
 - [x] **C1 — Review and update stale README statements** so repository docs match the now-existing API and tested phone deployment.
 - [x] **C2 — Create a .NET solution structure** without prematurely splitting into many projects.
-- [ ] **C3 — Add configuration binding and validation** for node name, port, data path and environment.
+- [x] **C3 — Add configuration binding and validation** for node name, port, data path and environment.
 - [ ] **C4 — Add structured health/readiness checks.** Distinguish process alive from persistence/network readiness as components are introduced.
 - [ ] **C5 — Add automated unit/integration tests** for the endpoints and core services.
 - [ ] **C6 — Add version/build metadata** so the dashboard and diagnostics identify the deployed build/commit.
@@ -695,3 +695,11 @@ Architecture boundaries:
 - User then launched a second instance with `SENTINEL_NODE_NAME=SENTINEL-TEST` and `SENTINEL_HTTP_PORT=8081`. Both endpoints returned successfully with node `SENTINEL-TEST` and port `8081`.
 - The Mac LAN address remained `192.168.111.5`; this is expected and unrelated to the configured HTTP port.
 - **Still pending:** invalid-value fail-fast check (e.g. port `70000`) and, optionally, invalid log-level check. Keep C3 unchecked until invalid configuration is confirmed to prevent startup.
+
+
+### C3 — Configuration validation fully verified on MacBook Air M4 — 2026-12-21
+
+- Default configuration verified: `/health` and `/api/node` report node `SENTINEL`, port `8080`.
+- Custom configuration verified: `SENTINEL_NODE_NAME=SENTINEL-TEST` and `SENTINEL_HTTP_PORT=8081` are reflected consistently by both endpoints.
+- Invalid port verified: setting `SENTINEL_HTTP_PORT=70000` causes startup to fail immediately with `Invalid SENTINEL configuration: SENTINEL_HTTP_PORT must be an integer between 1 and 65535.`
+- **C3 complete and Mac-runtime-verified.** The existing 8080 instance being active did not prevent this test: validation failed before the second instance attempted to bind a port.
