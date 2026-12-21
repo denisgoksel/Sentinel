@@ -562,3 +562,16 @@ Next immediate project task remains A1: improve the existing test-com.sh into a 
 
 - Next test is start/status/stop/status and start idempotency on LG V20. Keep the commands in `docs/TERMUX-COMMANDS.md` so the user can copy/paste from GitHub.
 - Do not mark A2 complete until the user reports the observed output and the final status check confirms the health endpoint no longer responds after stop.
+
+
+### A2 — Lifecycle repeatability user-reported — 2026-12-21
+
+- User reports having checked the complete A2 sequence (start, status, second start/idempotency, status, stop, final status) and observed no abnormal behavior.
+- Marked A2 complete based on user confirmation. Exact command output/PID counts were not provided, so retain the distinction that this is user-reported verification rather than independently captured logs.
+
+### A3 — Installer launcher alignment — implementation updated, device validation pending
+
+- Updated the embedded launcher in `install-termux.sh` to match the tested `fix-launcher.sh` lifecycle behavior: `.sentinel-proot.pid` / `.sentinel-proot.log`, HTTP readiness checks, app working directory `/opt/sentinel`, and exact .NET child-process matching that excludes the PRoot wrapper and awk process.
+- Removed the old broad `pkill -f "[S]entinel.Api.dll"` stop behavior from the embedded launcher.
+- Commits: `abd90421cf7589596e29cd23d3c1830fb0e8faf4` and awk escaping correction `395f2286bb778a54e0f427f0d688ec6da7d27fba`.
+- **Not yet validated on a clean install or upgrade.** Do not rerun `install-termux.sh` on the user's working phone as a test: the current installer still rebuilds/replaces `/opt/sentinel` source contents. A safe isolated/fresh-install test path is needed before A3 can be marked complete.
