@@ -64,7 +64,21 @@ tests/
 
 ## Getting started
 
-The repository currently contains the initial architecture scaffold. Runtime projects and executable deployment files will be added in subsequent milestones. Start with the documents in `docs/` before implementing protocol or persistence details.
+The repository now contains an executable ASP.NET Core API prototype and deployment scripts for the experimental LG V20 host. The current API exposes:
+- `/` — a local status dashboard.
+- `/health` — process/application health information.
+- `/api/node` — node name, detected local addresses and listening port.
+
+The first field deployment runs on an unrooted LG V20 (Android 8) through Termux + Debian ARM64/PRoot-Distro with .NET 10. The API has been built and reached from another device over the local Wi-Fi/hotspot network. This is an experimental single-node status server, **not yet a messaging platform or mesh network**. Authentication, durable message storage, peer discovery, relay routing and end-to-end encryption are not implemented.
+
+For development on a machine with the .NET 10 SDK:
+
+```bash
+dotnet build apps/api/Sentinel.Api.csproj -c Release
+dotnet run --project apps/api/Sentinel.Api.csproj
+```
+
+The current prototype listens on port `8080`. See [LG V20 quickstart](docs/LG-V20-QUICKSTART.md) and [Termux commands](docs/TERMUX-COMMANDS.md) for the experimental phone deployment. Start with the architecture and threat-model documents before implementing protocol or persistence details.
 
 ## Security
 
