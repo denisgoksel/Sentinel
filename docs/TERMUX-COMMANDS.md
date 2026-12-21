@@ -145,3 +145,40 @@ sentinel status && curl -fsS http://127.0.0.1:8080/health && echo && curl -fsS h
 ```
 
 Beklenti: `sentinel status` HTTP OK verir; iki endpoint de `port: 8080` dondurur.
+
+
+## 10. A6 — Loglama sistemini etkinlestir
+
+Bu adim iki dosyayi gunceller: Termux baslaticisina log komutlarini ekler ve API'nin guvenli istek/uygulama loglarini yeni derlemeye alir. Calisan servis once baslatici guncellenirken durdurulmaz; ardindan guvenli guncelleyici kisa sureli yeniden baslatma yapar.
+
+### 10.1 Termux baslaticisini guncelle
+
+~~~bash
+curl -fsSL "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/fix-launcher.sh?v=$(date +%s)" -o "$HOME/fix-launcher.sh" && bash "$HOME/fix-launcher.sh"
+~~~
+
+Bu komut mevcut API surecini durdurmaz. sentinel komutuna logs alt komutunu ekler. Aktif log dosyasi Termux ana dizininde $HOME/.sentinel-proot.log konumundadir. Baslatma sirasinda 512 KiB esigi asilmissa iki eski arsiv dosyasi sirayla tutulur: .log.1 ve .log.2. Uzun sureli calisma sirasinda aktif dosya bu esigi asabilir; rotasyon bir sonraki baslatmada yapilir.
+
+### 10.2 Loglama kodunu derle ve dagit
+
+~~~bash
+curl -fsSL "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/update-web.sh?v=$(date +%s)" -o "$HOME/update-web.sh" && bash "$HOME/update-web.sh"
+~~~
+
+### 10.3 Son loglari goruntule
+
+~~~bash
+sentinel logs
+~~~
+
+Son 100 satiri gosterir. Daha fazla kayit icin:
+
+~~~bash
+tail -n 200 "$HOME/.sentinel-proot.log"
+~~~
+
+Log gizliligi:
+- HTTP methodu, yol, durum kodu ve sure kaydedilir.
+- Query string, header, cookie, istek govdesi ve mesaj icerigi kaydedilmez.
+- Beklenmeyen istek hatalarinda TraceId ve exception turu kaydedilir; exception mesaji yazilmaz.
+- Log dosyasi Termux ana dizinindedir; paylasmadan once icerigini gozden gecir.
