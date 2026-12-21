@@ -605,3 +605,12 @@ Next immediate project task remains A1: improve the existing test-com.sh into a 
 - `docs/TERMUX-COMMANDS.md` bolum 5 ve yeni bolum 8 bu karara gore guncellendi.
 - Commit: API `4cbf37f75d47af04a565041e2d2a796790d752d9`; komut dosyasi commit'i GitHub'a ayri kaydedildi.
 - **Kod/dokumantasyon tamam; LG V20'de yeni build ve HTTP testi bekleniyor.** A5'in cihaz dogrulamasi, bir sonraki guvenli guncelleme calistirmasinda yapilacak.
+
+
+### A5 — LG V20 port dogrulamasi basarili — 2026-12-21
+
+- User applied the update and ran `sentinel status`, `/health` and `/api/node`.
+- All responses were successful; both JSON endpoints reported `port: 8080`.
+- Node address reported: `192.168.111.3`.
+- `sentinel status` confirmed HTTP OK on port 8080.
+- **A5 complete and device-verified.**
