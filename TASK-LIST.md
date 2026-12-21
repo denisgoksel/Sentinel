@@ -527,3 +527,13 @@ Mac verification scope:
 - This does not yet prove Mac auto-start/service installation, deployment packaging, persistence, messaging, peer discovery, or multi-node data exchange.
 
 Next immediate project task remains A1: improve the existing test-com.sh into a read-only smoke test for the LG V20 deployment. Preserve the cooperative multi-node architecture requirement in section 13.
+
+
+### A1 implementation update — 2026-12-21
+
+- Updated the existing `test-com.sh` on `main` as a read-only smoke test; no new diagnostic file was added.
+- It checks the Termux-visible .NET process (warning only if process listing differs), `/health`, `/api/node`, dashboard HTTP 200 + `text/html` + SENTINEL marker, deployed Debian `wwwroot/index.html`, and reports PASS/FAIL/WARN totals.
+- It uses temporary response/header files and removes them on exit. It does not start, stop, or modify the SENTINEL service.
+- GitHub commits: `6ae70c4158c6565cb4121e80f0c4b588fbc87cd4` (smoke-test implementation), followed by small cleanup/fix commits `fa252203586efec518078ec3f59eba81963212ca` and `7b9a3bb631e67be6a9592c60e2c4916b17d4970f`.
+- **Status: implementation committed; not yet verified on the LG V20.** Keep A1 unchecked until the user runs it in Termux and the output is reviewed.
+- Current run command: `curl -fsSL "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/test-com.sh?v=$(date +%s)" -o test-com.sh && bash test-com.sh`
