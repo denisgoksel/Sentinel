@@ -3,11 +3,9 @@ using System.Net.NetworkInformation;
 using System.Net.Sockets;
 
 var builder = WebApplication.CreateBuilder(args);
-var configuredPort = Environment.GetEnvironmentVariable("SENTINEL_PORT");
-if (!int.TryParse(configuredPort, out var port) || port is < 1 or > 65535)
-{
-    port = 8080;
-}
+// The LG V20 prototype currently uses one fixed port across the API,
+ // Termux launcher, health checks and update scripts.
+const int port = 8080;
 builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
 var app = builder.Build();
 
