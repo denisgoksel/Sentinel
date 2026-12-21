@@ -433,3 +433,72 @@ At the start of a future SENTINEL session:
 3. Check the exact relevant source file only when changing/debugging it; do not re-read the whole repository by default.
 4. After every meaningful implementation or test, update this file: mark completed items, add the test result/date, record changed paths and commit, and move the next task forward.
 5. Keep completed items as historical facts; never mark an item complete merely because code was written.
+
+
+---
+
+## 13. New architectural requirement — every device can be a cooperative node
+
+**Added from the user's explicit direction on 2026-12-21. This is a core requirement, not a future nice-to-have.**
+
+The user wants SENTINEL to go beyond a central server/client model:
+
+- Every participating phone, laptop, or server should be able to operate as a **SENTINEL node**.
+- A node can request data, serve data it is authorized to share, relay traffic for other nodes, and optionally cache content.
+- This applies not only to messaging. It also applies to general content/data access. Example: a user requests a Wikipedia information page, but the local Wi-Fi path to the main node is slow or congested; nearby nodes that already have the page or its chunks should be able to provide those parts, reducing repeated transfers over the bottleneck.
+- Nodes should cooperate to move data across the local network. A device may act as a client for one request and a relay/cache/server for another.
+- The system should adapt to node availability, link quality, bandwidth, storage, battery and device capability. Do not assume every device can or should relay every request.
+- A node must never become a trusted relay merely because it joined the same Wi-Fi. Node identity, authorization, content integrity and privacy controls are required.
+
+### Architecture implications
+
+This points toward a **hybrid peer-to-peer, content-distribution and delay-tolerant networking design**, not a single central API server.
+
+Concepts to evaluate during protocol design:
+1. **Node identity and capabilities:** stable node ID, authenticated enrollment, advertised capabilities (serve/cache/relay), resource limits and revocation.
+2. **Neighbor/link discovery:** discover reachable peers and measure link quality; discovery is not trust.
+3. **Content identifiers and chunking:** identify immutable/versioned content and split large objects into independently verifiable chunks.
+4. **Distributed content cache:** nodes advertise which content/chunks they hold; use hashes to verify every chunk and the assembled object.
+5. **Request routing:** find the best available source or path; avoid uncontrolled broadcast/flooding and duplicate request storms.
+6. **Cooperative transfer:** allow different chunks to come from different authorized peers when useful; schedule around bandwidth and battery constraints.
+7. **Relay forwarding:** nodes forward traffic hop-by-hop only when policy, trust and resource limits allow it.
+8. **Store-carry-forward:** if no end-to-end path exists, a node may hold a queued message/content bundle and forward it when a suitable peer becomes reachable.
+9. **Data policy:** distinguish public/cacheable content (e.g. approved offline reference pages) from private messages and sensitive data. Private messages must not be opportunistically cached or exposed to arbitrary relays.
+10. **Operations:** node health, cache usage, queue depth, bandwidth usage, battery/thermal constraints, relay opt-in and abuse protection.
+
+### Important technical distinction
+
+- **Cooperative caching / chunk distribution** can reduce repeated downloads and may improve throughput when content is already present on nearby peers.
+- **Multi-hop relaying** can extend reach where nodes have usable links between them.
+- **Store-carry-forward / DTN** can deliver data despite intermittent connectivity, but adds delay and does not guarantee immediate access.
+- None of these mechanisms can create bandwidth that does not exist. If all devices share one congested Wi-Fi radio/channel or one weak uplink, relaying every byte through extra hops can make performance worse. The protocol must measure link capacity and choose direct, cached, parallel, or relayed delivery based on actual conditions.
+- A local peer cache can serve a previously fetched Wikipedia page without reaching the internet, but it cannot fetch a page that no node has and that has no available upstream connection. Content freshness/licensing and cache expiry also need explicit policy.
+- Chunking across peers requires integrity checks, source authentication, version/freshness metadata, and safe handling of incomplete or malicious chunks.
+
+### Proposed staged implementation — do not jump directly to mesh
+
+- [ ] **N1 — Define node roles and capability model:** requester, origin/source, cache, relay, gateway; roles may overlap on one device.
+- [ ] **N2 — Define trust/enrollment:** node identity, authorization, revocation and explicit relay/cache participation.
+- [ ] **N3 — Define a minimal peer protocol:** neighbor discovery, capability exchange, health/link metrics and request IDs.
+- [ ] **N4 — Build a controlled two-node proof:** two SENTINEL instances can discover each other and exchange a small test object with hash verification.
+- [ ] **N5 — Add a local content cache:** cache a public test page/object and serve it to another node; verify cache hit without origin access.
+- [ ] **N6 — Add chunked transfer:** split a test object, verify chunks independently and resume incomplete downloads.
+- [ ] **N7 — Add multi-source transfer:** obtain different chunks from two or more peers only when measured link quality makes it beneficial.
+- [ ] **N8 — Add relay routing:** route a request through an intermediate node and enforce hop limits, loop prevention and authorization.
+- [ ] **N9 — Add store-carry-forward:** queue bundles when peers are unavailable and resume when connectivity returns.
+- [ ] **N10 — Integrate messaging over the same node transport:** preserve durable acceptance and delivery acknowledgements; private message payloads remain end-to-end protected.
+- [ ] **N11 — Test under constrained Wi-Fi:** compare direct transfer, cache hit, multi-source and relay paths; measure throughput, latency, retries, battery and CPU.
+- [ ] **N12 — Add external content gateway policy:** optional controlled internet gateway for fetching Wikipedia/reference content when WAN exists; define cache freshness and offline behavior.
+
+### Design references to investigate (not adopted decisions)
+
+- Information-Centric Networking (ICN): name-based content requests, pending-interest state, forwarding hints and content stores.
+- Cooperative/P2P caching: nearby peers serve content already obtained, reducing repeated traffic over constrained links.
+- Delay-Tolerant Networking (DTN): store-carry-forward when an end-to-end path is unavailable.
+- Mesh routing: multi-hop forwarding across neighboring devices, with loop control and routing metrics.
+
+These are research directions, not a decision to adopt a particular existing protocol or library. Choose only after requirements and LG V20 resource limits are measured.
+
+### Next-session reminder
+
+When the user says **“yarın kaldığımız yerden devam edelim”** or asks to resume SENTINEL, read this task list and explicitly retain this requirement in the working plan. Do not continue as if SENTINEL were merely a central messaging server. Start with the existing stabilization tasks (A1 onward), but keep the node-to-node cooperative architecture as a first-class design constraint while stabilizing the prototype.
