@@ -705,12 +705,17 @@ Architecture boundaries:
 - **C3 complete and Mac-runtime-verified.** The existing 8080 instance being active did not prevent this test: validation failed before the second instance attempted to bind a port.
 
 
-### C4 — Liveness/readiness endpoints implemented — 2026-12-21
+### C4 — Liveness/readiness endpoints — Mac doğrulaması tamamlandı — 2026-12-21
 
-- Added `GET /health/live`: process liveness only; returns `alive` when the running API can answer the request.
-- Added `GET /health/ready`: checks the runtime dashboard asset (`wwwroot/index.html`) and reports named checks for configuration and dashboard availability. Returns HTTP 200 when ready and HTTP 503 when the required dashboard asset is missing.
-- Kept the existing `GET /health` response contract unchanged for the current launcher and existing smoke tests.
-- Added `SentinelReadiness` as a small injectable service. Configuration is reported ready because invalid configuration already prevents startup in C3.
-- No database, network-peer, or persistence readiness is claimed; those checks will be added only when those dependencies exist.
-- Commits: readiness service `675af2ccc2b02ae2f1ae0c86a7f4ef1d47b6a4de`; endpoint integration `f46ae796828b8c78ec8f58d1e48a3992f5509bf8`.
-- **Status: implementation committed; Mac build and endpoint validation pending.** Test `/health/live`, `/health/ready`, and the legacy `/health`. Do not deploy to LG V20 until Mac validation succeeds.
+- Added `GET /health/live` and `GET /health/ready`; the legacy `GET /health` contract remains unchanged.
+- MacBook Air M4 üzerinde kullanıcı tarafından doğrulandı: `/health/live` HTTP 200 ve `status=alive`; `/health/ready` HTTP 200, `status=ready`, `configuration=ready`, `dashboard=ready`.
+- This confirms the healthy-path endpoint behavior only. The missing-dashboard HTTP 503 branch is not yet runtime-tested.
+- **C4 complete for the Mac healthy path.** LG V20 deployment validation remains separate and is not implied by this test.
+
+
+### C5 — İlk API otomatik test projesi eklendi — 2026-12-21
+
+- Added `tests/Sentinel.Api.Tests` targeting .NET 10 with xUnit and registered it in the root `Sentinel.sln`.
+- Added configuration tests for defaults, custom node/port/log level, invalid ports, invalid log level, and relative data-directory resolution.
+- Added readiness tests for dashboard-present and dashboard-missing states.
+- Test source is committed, but **restore/build/test execution has not yet been verified on the MacBook Air M4**. Run `dotnet test Sentinel.sln -c Release` after pulling the latest `main`. Fix any compile/runtime failures before marking C5 complete.
