@@ -38,7 +38,7 @@ sentinel stop
 curl -fsS http://127.0.0.1:8080/api/node
 ```
 
-IP adresi sabit değildir; komutun döndürdüğü `addresses` alanını kullan.
+IP adresi sabit değildir; komutun döndürdüğü `addresses` alanını kullan. **Port şu an prototipte sabit 8080'dir.**
 
 ---
 
@@ -123,3 +123,14 @@ Beklenen sonuc:
 - `sentinel status` HTTP OK dondurur.
 
 Komut hata verirse ekranda gorunen tum ciktıyı paylas. Yedekleri ve loglari incelemeden elle dosya silme veya yeniden kurulum yapma. Bu guncelleyici henuz LG V20 uzerinde dogrulanmamistir; ilk calistirmayi kontrollu test olarak yap.
+
+
+## 8. A5 — Port yapılandırması (prototip kararı)
+
+SENTINEL'in mevcut LG V20 prototipinde port **8080 olarak sabitlenmiştir**. API, Termux başlatıcısı, sağlık kontrolleri ve güncelleme akışı aynı portu kullanır.
+
+- Adres: `http://<cihaz-ip-adresi>:8080`
+- Sağlık kontrolü: `http://127.0.0.1:8080/health`
+- Node bilgisi: `http://127.0.0.1:8080/api/node`
+
+Şimdilik port değiştirmek için `SENTINEL_PORT` ayarlama; uygulama bunu kullanmaz. Farklı port desteği, merkezi yapılandırma ve çakışma kontrolleri ekleneceği zaman ayrıca ele alınacaktır.
