@@ -1,28 +1,126 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# Update SENTINEL web UI and API, rebuild, then restart the service.
-set -euo pipefail
+# Safe SENTINEL updater: build first, deploy with backup, verify, rollback on failure.
+set -Eeuo pipefail
 export PROOT_NO_SECCOMP=1
 
-echo "SENTINEL durduruluyor..."
-sentinel stop || true
+APP_DIR="/opt/sentinel"
+BACKUP_ID="$(date +%Y%m%d%H%M%S)-$$"
+STAGE_DIR="$APP_DIR/.staging-$BACKUP_ID"
+BACKUP_DIR="$APP_DIR/.backup-$BACKUP_ID"
+HEALTH_URL="http://127.0.0.1:8080/health"
 
-echo "Guncel kaynak kod indiriliyor..."
-proot-distro login debian -- bash -lc '
-set -euo pipefail
-cd /tmp
-curl -fL "https://github.com/denisgoksel/Sentinel/archive/refs/heads/main.tar.gz" -o sentinel-update.tar.gz
-rm -rf Sentinel-main
-tar -xzf sentinel-update.tar.gz
-rm -rf /opt/sentinel/src
-mkdir -p /opt/sentinel/src
-cp -a Sentinel-main/apps/api/. /opt/sentinel/src/
-cd /opt/sentinel/src
-/opt/dotnet/dotnet build -c Release
-rm -rf /opt/sentinel/wwwroot
-cp -a wwwroot /opt/sentinel/wwwroot
-cp -a bin/Release/net10.0/. /opt/sentinel/bin/Release/net10.0/
-'
+command -v proot-distro >/dev/null 2>&1 || { echo "HATA: proot-distro bulunamadi."; exit 1; }
+command -v sentinel >/dev/null 2>&1 || { echo "HATA: sentinel baslaticisi bulunamadi."; exit 1; }
+command -v curl >/dev/null 2>&1 || { echo "HATA: curl bulunamadi."; exit 1; }
+
+echo "1/5 - Yeni surum indiriliyor ve SENTINEL calisirken derleniyor..."
+proot-distro login debian -- env SENTINEL_BACKUP_ID="$BACKUP_ID" bash -s <<'DEBIAN_PREP'
+set -Eeuo pipefail
+APP_DIR="/opt/sentinel"
+ID="$SENTINEL_BACKUP_ID"
+STAGE="$APP_DIR/.staging-$ID"
+TMP_DIR="/tmp/sentinel-update-$ID"
+
+test -x /opt/dotnet/dotnet || { echo "HATA: /opt/dotnet/dotnet bulunamadi."; exit 1; }
+test -d "$APP_DIR" || { echo "HATA: /opt/sentinel bulunamadi."; exit 1; }
+rm -rf "$STAGE" "$TMP_DIR"
+mkdir -p "$STAGE" "$TMP_DIR"
+
+cleanup_prep() {
+  rm -rf "$TMP_DIR"
+}
+trap cleanup_prep EXIT
+
+curl -fL --retry 3 --retry-delay 2 "https://github.com/denisgoksel/Sentinel/archive/refs/heads/main.tar.gz" -o "$TMP_DIR/source.tar.gz"
+tar -xzf "$TMP_DIR/source.tar.gz" -C "$TMP_DIR"
+test -f "$TMP_DIR/Sentinel-main/apps/api/Sentinel.Api.csproj" || { echo "HATA: API proje dosyasi arsivde bulunamadi."; exit 1; }
+
+mkdir -p "$STAGE/src"
+cp -a "$TMP_DIR/Sentinel-main/apps/api/." "$STAGE/src/"
+echo "Release derlemesi yapiliyor..."
+/opt/dotnet/dotnet publish "$STAGE/src/Sentinel.Api.csproj" -c Release -o "$STAGE/bin"
+test -s "$STAGE/bin/Sentinel.Api.dll" || { echo "HATA: Yayim DLL dosyasi olusmadi."; exit 1; }
+test -s "$STAGE/src/wwwroot/index.html" || { echo "HATA: Kaynak arayuz dosyasi bulunamadi."; exit 1; }
+mkdir -p "$STAGE/wwwroot"
+cp -a "$STAGE/src/wwwroot/." "$STAGE/wwwroot/"
+echo "Derleme basarili. Mevcut servis henuz durdurulmadi."
+DEBIAN_PREP
 
 echo
-echo "Guncelleme ve derleme tamamlandi. SENTINEL yeniden baslatiliyor..."
+echo "2/5 - Mevcut SENTINEL durduruluyor..."
+sentinel stop
+
+echo
+echo "3/5 - Yeni surum yedekli sekilde devreye aliniyor..."
+proot-distro login debian -- env SENTINEL_BACKUP_ID="$BACKUP_ID" bash -s <<'DEBIAN_DEPLOY'
+set -Eeuo pipefail
+APP_DIR="/opt/sentinel"
+ID="$SENTINEL_BACKUP_ID"
+STAGE="$APP_DIR/.staging-$ID"
+BACKUP="$APP_DIR/.backup-$ID"
+mkdir -p "$BACKUP"
+
+rollback_deploy() {
+  echo "Dagitim sirasinda hata: onceki dosyalar geri yukleniyor..."
+  for item in src wwwroot bin; do
+    if [ -e "$BACKUP/$item" ]; then
+      rm -rf "$APP_DIR/$item"
+      mv "$BACKUP/$item" "$APP_DIR/$item"
+    fi
+  done
+}
+trap rollback_deploy ERR
+
+test -s "$STAGE/bin/Sentinel.Api.dll"
+test -s "$STAGE/wwwroot/index.html"
+mkdir -p "$APP_DIR/bin/Release"
+
+# Yalnizca uygulama kaynak, web ve Release cikti dizinleri degistirilir.
+# Kalici veri/config dizinlerine dokunulmaz.
+for item in src wwwroot; do
+  if [ -e "$APP_DIR/$item" ]; then mv "$APP_DIR/$item" "$BACKUP/$item"; fi
+done
+if [ -e "$APP_DIR/bin/Release/net10.0" ]; then
+  mkdir -p "$BACKUP/bin/Release"
+  mv "$APP_DIR/bin/Release/net10.0" "$BACKUP/bin/Release/net10.0"
+fi
+
+mv "$STAGE/src" "$APP_DIR/src"
+mv "$STAGE/wwwroot" "$APP_DIR/wwwroot"
+mv "$STAGE/bin" "$APP_DIR/bin/Release/net10.0"
+rm -rf "$STAGE"
+trap - ERR
+echo "Yeni dosyalar yerlestirildi. Yedek: $BACKUP"
+DEBIAN_DEPLOY
+
+echo
+echo "4/5 - SENTINEL yeniden baslatiliyor ve HTTP kontrol ediliyor..."
+if sentinel start && curl -fsS --max-time 5 "$HEALTH_URL" >/dev/null; then
+  echo
+  echo "5/5 - Guncelleme basarili."
+  echo "Yedek Debian icinde korunuyor: $BACKUP_DIR"
+  sentinel status
+  exit 0
+fi
+
+echo "HATA: Yeni surum baslatilamadi. Onceki surume donuluyor..."
+proot-distro login debian -- env SENTINEL_BACKUP_ID="$BACKUP_ID" bash -s <<'DEBIAN_ROLLBACK'
+set -Eeuo pipefail
+APP_DIR="/opt/sentinel"
+BACKUP="$APP_DIR/.backup-$SENTINEL_BACKUP_ID"
+test -d "$BACKUP" || { echo "HATA: Geri donus yedegi bulunamadi: $BACKUP"; exit 1; }
+
+rm -rf "$APP_DIR/src" "$APP_DIR/wwwroot" "$APP_DIR/bin/Release/net10.0"
+if [ -d "$BACKUP/src" ]; then mv "$BACKUP/src" "$APP_DIR/src"; fi
+if [ -d "$BACKUP/wwwroot" ]; then mv "$BACKUP/wwwroot" "$APP_DIR/wwwroot"; fi
+if [ -d "$BACKUP/bin/Release/net10.0" ]; then
+  mkdir -p "$APP_DIR/bin/Release"
+  mv "$BACKUP/bin/Release/net10.0" "$APP_DIR/bin/Release/net10.0"
+fi
+echo "Onceki dosyalar geri yuklendi."
+DEBIAN_ROLLBACK
+
+echo "Eski surum yeniden baslatiliyor..."
 sentinel start
+echo "Geri donus tamamlandi. Guncelleme basarisiz oldugu icin komut hata koduyla sonlandi."
+exit 1
