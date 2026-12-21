@@ -320,7 +320,7 @@ The cache-busting query was used to avoid stale raw GitHub content. When giving 
 
 - [x] **C1 — Review and update stale README statements** so repository docs match the now-existing API and tested phone deployment.
 - [x] **C2 — Create a .NET solution structure** without prematurely splitting into many projects.
-- [ ] **C3 — Add configuration binding and validation** for node name, port, data path and environment.
+- [x] **C3 — Add configuration binding and validation** for node name, port, data path and environment.
 - [ ] **C4 — Add structured health/readiness checks.** Distinguish process alive from persistence/network readiness as components are introduced.
 - [ ] **C5 — Add automated unit/integration tests** for the endpoints and core services.
 - [ ] **C6 — Add version/build metadata** so the dashboard and diagnostics identify the deployed build/commit.
@@ -676,3 +676,14 @@ Architecture boundaries:
 - User pulled the latest `main` branch to the MacBook Air M4 before building (correct order: pull, then build).
 - User confirmed `dotnet build Sentinel.sln -c Release` completed successfully.
 - **C2 complete.** Proceed to C3: centralized configuration binding and validation for node name, port, data path and environment. Keep the current LG V20 port-8080 behavior stable while designing the configuration change.
+
+
+### C3 — Centralized configuration implementation committed — 2026-12-21
+
+- Added `apps/api/Configuration/SentinelOptions.cs` as the single validated configuration model.
+- Supported environment variables: `SENTINEL_NODE_NAME` (default `SENTINEL`, 1–64 printable characters), `SENTINEL_HTTP_PORT` (default `8080`, valid range 1–65535), `SENTINEL_DATA_DIR` (default platform LocalApplicationData/SENTINEL; relative paths resolve from the application content root), and `SENTINEL_LOG_LEVEL` (default `Information`, valid .NET log levels). `ASPNETCORE_ENVIRONMENT` continues to be handled by the ASP.NET Core host.
+- Invalid values fail fast during startup with a clear configuration error. The data directory path is calculated but **not created** until persistence is implemented; no database or user data behavior was introduced.
+- Updated `Program.cs` to use the same configured node name and port in Kestrel, `/health`, `/api/node` and startup/shutdown logs. Defaults preserve the existing SENTINEL name and port 8080.
+- Updated `infra/config/sentinel.env.example`; clarified that .NET does not automatically load a `.env` file and these values must be exported by the shell/service environment.
+- Commits: options `0ae987be836a3aa7972d8e8d14daf77b9a2db00a`; API integration `d35f8cec78ae9861311dc2f8b9bbdf57cf58c61d`; environment example commit recorded separately.
+- **Status: implementation committed; Mac build/runtime validation pending.** Next verify default startup returns node SENTINEL/port 8080, custom environment values appear consistently in both endpoints, and invalid port/log-level values prevent startup. Do not deploy this configuration change to the LG V20 until Mac validation succeeds.
