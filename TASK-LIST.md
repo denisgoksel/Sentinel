@@ -537,3 +537,11 @@ Next immediate project task remains A1: improve the existing test-com.sh into a 
 - GitHub commits: `6ae70c4158c6565cb4121e80f0c4b588fbc87cd4` (smoke-test implementation), followed by small cleanup/fix commits `fa252203586efec518078ec3f59eba81963212ca` and `7b9a3bb631e67be6a9592c60e2c4916b17d4970f`.
 - **Status: implementation committed; not yet verified on the LG V20.** Keep A1 unchecked until the user runs it in Termux and the output is reviewed.
 - Current run command: `curl -fsSL "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/test-com.sh?v=$(date +%s)" -o test-com.sh && bash test-com.sh`
+
+
+### Termux copy/paste command sheet — 2026-12-21
+
+- Added `docs/TERMUX-COMMANDS.md` so the user can open one GitHub file and copy/paste common Termux commands without retrieving them from chat.
+- Includes the A1 read-only smoke-test command, `sentinel status/start/stop`, and the local node endpoint check. Destructive/service-stopping commands are clearly labeled.
+- Commit: `c21fb8ef3066739711ada3aa82bef793ddd7fb8f`.
+- File URL: https://github.com/denisgoksel/Sentinel/blob/main/docs/TERMUX-COMMANDS.md
