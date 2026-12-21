@@ -189,3 +189,22 @@ curl -fsSL "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/diagnose
 Betik Android model/sürümünü, hotspot/Wi-Fi sistem özelliklerini, erişilebilen arayüzleri, IPv4 adres tablosunu, yönlendirme tablosunu ve SENTINEL'in yerel `/api/node` yanıtını toplar. Salt okunurdur; ağ ayarlarını veya SENTINEL servisini değiştirmez.
 
 Çıktının tamamını buraya gönder. Betik dosyası: [diagnose-hotspot.sh](https://github.com/denisgoksel/Sentinel/blob/main/diagnose-hotspot.sh).
+
+
+## 12. API adres keşfi düzeltmesini yükle
+
+Bu güncelleme `/api/node` yanıtına, isteğin gerçekten hangi IP üzerinden geldiğini de ekler. Android hotspot arayüzü Termux/PRoot tarafından gizlendiğinde, hotspot üzerinden gelen istemcinin kullandığı adresi API'nin tanımasını sağlar.
+
+> **Dikkat:** Güncelleme SENTINEL'i kısa süreliğine durdurup yeniden başlatır. Mevcut güvenli güncelleyiciyi kullanır.
+
+```bash
+curl -fsSL "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/update-web.sh?v=$(date +%s)" -o "$HOME/update-web.sh" && bash "$HOME/update-web.sh"
+```
+
+Güncelleme tamamlandıktan sonra testi **iPhone'da**, SENTINEL hotspot'una bağlıyken şu adresi açarak yap:
+
+```text
+http://192.168.43.1:8080/api/node
+```
+
+Beklenti: `addresses` listesinde iPhone'un kullandığı `192.168.43.1` adresi de yer alır ve `requestAddress` bu adresi gösterir. Termux içinden `127.0.0.1` ile yapılan yerel sorgu, yalnızca Termux'un görebildiği arayüzleri gösterebilir; bu Android hotspot adresinin yok olduğu anlamına gelmez.
