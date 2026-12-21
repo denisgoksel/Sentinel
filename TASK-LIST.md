@@ -303,7 +303,7 @@ The cache-busting query was used to avoid stale raw GitHub content. When giving 
 - [ ] **A3 — Fix installer/launcher drift.** Make the embedded launcher in `install-termux.sh` consistent with the tested `fix-launcher.sh`. Preserve the user's existing installation and avoid a destructive reinstall.
 - [x] **A4 — Validate `update-web.sh` on LG V20.** User ran the staged updater successfully; `sentinel start` and HTTP health check returned OK. Rollback path has not been deliberately fault-injected.
 - [x] **A5 — Make port configuration coherent.** For the current LG V20 prototype, explicitly fixed the API port at 8080 and documented the same port across API, launcher, health checks and update flow. Configurable ports are deferred until centralized configuration is introduced.
-- [ ] **A6 — Verify diagnostics/logging on LG V20.** Structured safe request logs and Termux lifecycle logs implemented; phone-side behavior and rotation need testing.
+- [x] **A6 — Verify diagnostics/logging on LG V20.** User confirmed launcher/API update succeeded and `sentinel logs` showed `HTTP GET /health responded 200 in 1.6 ms`. Basic request logging is device-verified; log rotation threshold behavior and longer-term retention are not yet stress-tested.
 
 ### B. Make the phone node dependable
 
@@ -626,3 +626,11 @@ Next immediate project task remains A1: improve the existing test-com.sh into a 
 - docs/TERMUX-COMMANDS.md section 10 contains the ordered launcher-update, app-update and log-inspection commands.
 - Commits: API logging 6442ec9a07504b0b3d01cc8faf7825a19444ed68; launcher 3679c736a1f477275ddff8779461104f3db0f291; command sheet commit recorded in GitHub history.
 - Status: implementation committed; LG V20 tests pending. Do not mark A6 complete until user runs section 10 and confirms logs appear and contain no query/body data.
+
+
+### A6 — LG V20 loglama testi basarili — 2026-12-21
+
+- User confirmed the Termux launcher and API update completed without issue.
+- User inspected the final log line and reported: HTTP GET /health responded 200 in 1.6 ms.
+- This verifies that an HTTP health request is being recorded with method, path, successful status code and elapsed time on the LG V20.
+- A6 basic logging verification is complete. Log rotation under a deliberately large log file and long-duration retention remain untested.
