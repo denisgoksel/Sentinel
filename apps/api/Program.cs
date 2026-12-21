@@ -2,13 +2,14 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
+using Sentinel.Api.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// The LG V20 prototype currently uses one fixed port across the API,
-// Termux launcher, health checks and update scripts.
-const int port = 8080;
-builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+// Centralized, validated settings. Defaults preserve the current LG V20 setup.
+var options = SentinelOptions.Load(builder.Configuration, builder.Environment);
+builder.Logging.SetMinimumLevel(options.LogLevel);
+builder.WebHost.UseUrls($"http://0.0.0.0:{options.HttpPort}");
 
 // Keep framework request diagnostics quiet; SENTINEL writes a deliberately
 // limited request log below (method, path, status and duration only).
@@ -47,10 +48,10 @@ app.Use(async (context, next) =>
 });
 
 app.Lifetime.ApplicationStarted.Register(() =>
-    logger.LogInformation("SENTINEL started. Port={Port}; Environment={Environment}", port, app.Environment.EnvironmentName));
+    logger.LogInformation("SENTINEL started. Node={NodeName}; Port={Port}; Environment={Environment}; DataDirectory={DataDirectory}", options.NodeName, options.HttpPort, options.EnvironmentName, options.DataDirectory));
 
 app.Lifetime.ApplicationStopping.Register(() =>
-    logger.LogInformation("SENTINEL stopping. Port={Port}", port));
+    logger.LogInformation("SENTINEL stopping. Node={NodeName}; Port={Port}", options.NodeName, options.HttpPort));
 
 app.UseDefaultFiles();
 app.UseStaticFiles();
@@ -70,8 +71,8 @@ app.MapGet("/health", () => Results.Ok(new
     status = "ok",
     application = "SENTINEL",
     version = "0.1.0",
-    node = Environment.MachineName,
-    port,
+    node = options.NodeName,
+    port = options.HttpPort,
     utc = DateTimeOffset.UtcNow
 }));
 
@@ -91,14 +92,14 @@ app.MapGet("/api/node", (HttpContext context) =>
 
     return Results.Ok(new
     {
-        name = "SENTINEL",
+        name = options.NodeName,
         version = "0.1.0",
         addresses,
         requestAddress = IPAddress.TryParse(requestAddress, out var requestedIp) &&
                          !IPAddress.IsLoopback(requestedIp)
             ? requestAddress
             : null,
-        port,
+        port = options.HttpPort,
         status = "running"
     });
 });
