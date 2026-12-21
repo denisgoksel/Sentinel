@@ -4,7 +4,8 @@ export PROOT_NO_SECCOMP=1
 
 BASE_URL="http://127.0.0.1:8080"
 TMP_FILE="$(mktemp)"
-trap 'rm -f "$TMP_FILE"' EXIT
+HEADERS_FILE="$(mktemp)"
+trap 'rm -f "$TMP_FILE" "$HEADERS_FILE"' EXIT
 
 PASS=0
 FAIL=0
@@ -40,7 +41,7 @@ fi
 echo
 
 echo "[2] GET /health"
-CODE="$(request "/health" "$TMP_FILE.headers")"
+CODE="$(request "/health" "$HEADERS_FILE")"
 if [ "$CODE" = "200" ] && grep -q '"status":"ok"' "$TMP_FILE" && grep -q '"application":"SENTINEL"' "$TMP_FILE"; then
   cat "$TMP_FILE"
   pass "/health HTTP 200 ve beklenen JSON"
@@ -52,7 +53,7 @@ fi
 echo
 
 echo "[3] GET /api/node"
-CODE="$(request "/api/node" "$TMP_FILE.headers")"
+CODE="$(request "/api/node" "$HEADERS_FILE")"
 if [ "$CODE" = "200" ] && grep -q '"name":"SENTINEL"' "$TMP_FILE" && grep -q '"status":"running"' "$TMP_FILE"; then
   cat "$TMP_FILE"
   pass "/api/node HTTP 200 ve dugum bilgisi gecerli"
@@ -64,7 +65,7 @@ fi
 echo
 
 echo "[4] GET / (dashboard)"
-CODE="$(request "/" "$TMP_FILE.headers")"
+CODE="$(request "/" "$HEADERS_FILE")"
 CONTENT_TYPE="$(awk 'BEGIN{IGNORECASE=1} /^Content-Type:/ {sub(/\r$/, ""); print; exit}' "$TMP_FILE.headers")"
 if [ "$CODE" = "200" ] && printf '%s' "$CONTENT_TYPE" | grep -qi 'text/html' && grep -qi 'SENTINEL' "$TMP_FILE"; then
   echo "HTTP: $CODE"
