@@ -634,3 +634,17 @@ Next immediate project task remains A1: improve the existing test-com.sh into a 
 - User inspected the final log line and reported: HTTP GET /health responded 200 in 1.6 ms.
 - This verifies that an HTTP health request is being recorded with method, path, successful status code and elapsed time on the LG V20.
 - A6 basic logging verification is complete. Log rotation under a deliberately large log file and long-duration retention remain untested.
+
+
+## 16. Server-orchestrated network expansion — accepted design direction
+
+The user clarified the intended flow: the nearby person/device does not manually configure a repeater. They choose "Expand the network" and tell the current SENTINEL server. The server coordinates the expansion and instructs an eligible relay node. The relay node's local SENTINEL agent carries out the network operations that its OS/hardware permit, then reports its actual state. The server updates topology and makes the new attachment point available.
+
+Architecture boundaries:
+- Server = control plane (authorization, candidate selection, relay instruction/configuration, topology and route coordination).
+- Relay device = local execution point (OS-supported AP/hotspot requests, relay service, application-level forwarding; IP forwarding only when platform permissions support it).
+- One-tap user experience does not mean remote privilege escalation: a cooperating SENTINEL agent and OS permissions are required on the relay device.
+- Node capabilities are separate: client, accessPoint, relay, ipForwarding, storeForward, cache. AP support alone does not prove forwarding support.
+- Relay participation requires consent, authenticated/scoped commands, revocation, health checks, and private-message confidentiality.
+- docs/ARCHITECTURE.md section 9 records this model.
+- This is an accepted design direction, not an implemented or device-tested feature.
