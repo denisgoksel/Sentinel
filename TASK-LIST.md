@@ -687,3 +687,11 @@ Architecture boundaries:
 - Updated `infra/config/sentinel.env.example`; clarified that .NET does not automatically load a `.env` file and these values must be exported by the shell/service environment.
 - Commits: options `0ae987be836a3aa7972d8e8d14daf77b9a2db00a`; API integration `d35f8cec78ae9861311dc2f8b9bbdf57cf58c61d`; environment example commit recorded separately.
 - **Status: implementation committed; Mac build/runtime validation pending.** Next verify default startup returns node SENTINEL/port 8080, custom environment values appear consistently in both endpoints, and invalid port/log-level values prevent startup. Do not deploy this configuration change to the LG V20 until Mac validation succeeds.
+
+
+### C3 — MacBook Air M4 default and custom configuration checks — 2026-12-21
+
+- User pulled the C3 implementation and ran the API with default settings. `/health` and `/api/node` both returned successfully with node `SENTINEL` and port `8080`.
+- User then launched a second instance with `SENTINEL_NODE_NAME=SENTINEL-TEST` and `SENTINEL_HTTP_PORT=8081`. Both endpoints returned successfully with node `SENTINEL-TEST` and port `8081`.
+- The Mac LAN address remained `192.168.111.5`; this is expected and unrelated to the configured HTTP port.
+- **Still pending:** invalid-value fail-fast check (e.g. port `70000`) and, optionally, invalid log-level check. Keep C3 unchecked until invalid configuration is confirmed to prevent startup.
