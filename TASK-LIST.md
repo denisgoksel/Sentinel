@@ -301,7 +301,7 @@ The cache-busting query was used to avoid stale raw GitHub content. When giving 
 - [ ] **A1 — Run the consolidated smoke test.** Update the existing `test-com.sh` to test process, `/health`, `/api/node`, root HTML, Content-Type, expected HTML marker and deployed index file. Do not create another diagnostic file.
 - [ ] **A2 — Verify lifecycle repeatedly.** Test `sentinel start`, `sentinel status`, `sentinel stop`, then `sentinel status` again. Confirm start is idempotent and stop leaves no responding health endpoint.
 - [ ] **A3 — Fix installer/launcher drift.** Make the embedded launcher in `install-termux.sh` consistent with the tested `fix-launcher.sh`. Preserve the user's existing installation and avoid a destructive reinstall.
-- [ ] **A4 — Validate `update-web.sh` on LG V20.** Safe transactional updater implemented; target-device update/rollback behavior still needs a controlled run.
+- [x] **A4 — Validate `update-web.sh` on LG V20.** User ran the staged updater successfully; `sentinel start` and HTTP health check returned OK. Rollback path has not been deliberately fault-injected.
 - [ ] **A5 — Make port configuration coherent.** Current API reads `SENTINEL_PORT`, but the launcher hardcodes 8080 in both the process URL and health check. Decide whether to support configurable port end-to-end or explicitly document 8080 as the current fixed prototype port.
 - [ ] **A6 — Improve diagnostics/logging.** Ensure logs are useful and never expose future secrets or message content.
 
@@ -587,3 +587,11 @@ Next immediate project task remains A1: improve the existing test-com.sh into a 
 - Updated `docs/TERMUX-COMMANDS.md` with the single copy/paste test command and warnings.
 - Commits: updater `41fca335b51d7bfec8cf9d6effba4b98ee234cc6`; command sheet commit recorded in GitHub history after this update.
 - **Status: code/documentation committed, not yet run on LG V20.** First run is a controlled device test; review full output before marking A4 complete.
+
+
+### A4 — LG V20 guncelleme testi basarili — 2026-12-21
+
+- User ran the new staged `update-web.sh` on the LG V20 through Termux.
+- User confirmed: **"calisti http ok verdi"**.
+- This confirms the update/build/deploy/restart path completed sufficiently for the new service to answer its HTTP health check.
+- **A4 marked complete for the successful update path.** The rollback path has not been deliberately tested by inducing a failure; do not claim rollback itself is device-verified.
