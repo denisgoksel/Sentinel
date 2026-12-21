@@ -1,0 +1,435 @@
+# SENTINEL — Task List & Project Handoff Notes
+
+> **Purpose:** This file is the compact, authoritative working memory for future SENTINEL sessions. Read this before reopening source files or asking the user to repeat project history. It records verified work, current device facts, known defects, design constraints, and the next tasks in dependency order.
+>
+> **Last updated:** 2026-12-21  
+> **Repository:** https://github.com/denisgoksel/Sentinel  
+> **Default branch:** main  
+> **Project name:** SENTINEL (do not revert to the former working name OFFGRID).
+
+---
+
+## 1. Project goal and working rules
+
+SENTINEL is an **offline-first emergency local communication network**. Its first experimental host is an LG V20 Android phone. The long-term goal is to run the same application on the phone, ordinary Linux servers, Windows hosts, and Docker-capable machines.
+
+Core product goal:
+- Nearby phones/laptops connect to a common local Wi-Fi/LAN.
+- They can reach a SENTINEL node even when the internet/WAN is unavailable.
+- Later capabilities: authenticated users, messaging, durable offline queue, store-and-forward, incident coordination, node discovery, and end-to-end encryption.
+
+Important working rules:
+1. **Build from simple to complex.** Prove each layer before adding the next.
+2. Keep one backend/codebase. Platform-specific differences belong in deployment scripts/adapters, not duplicated business logic.
+3. Do not claim a feature works until it has been tested on the target device/network.
+4. Do not call the current prototype a mesh network, encrypted messenger, or production-ready system.
+5. Prefer small, purposeful repository changes. The user does not want many throwaway diagnostic files or unnecessary documentation.
+6. Keep diagnostics in the existing `test-com.sh` unless there is a strong reason otherwise.
+7. The user has explicitly authorized changes to this GitHub repository. Make changes directly when asked; report exactly what was changed and what remains unverified.
+8. Talk to the user in friendly, direct Turkish; address them casually as “kanka” when natural.
+
+---
+
+## 2. Current verified state
+
+### 2.1 Device and runtime
+
+| Item | Verified value |
+|---|---|
+| Device | LG V20, model LG-H990 |
+| Android | 8.0.0 |
+| Android kernel | 3.18.71-perf+ |
+| Host shell | Termux |
+| Linux userland | Debian ARM64 via PRoot-Distro |
+| PRoot guest-reported kernel | 6.17.0-PRoot-Distro |
+| PRoot workaround | `PROOT_NO_SECCOMP=1` |
+| Python in Debian | 3.13.5 |
+| .NET SDK | .NET 10 installed |
+| API target framework | `net10.0` |
+
+The phone is unrooted. PRoot is a Linux userland, **not** a virtual machine, a separate kernel, or Docker. Android power management and host-kernel restrictions still apply.
+
+### 2.2 Working server and network
+
+- ASP.NET Core API builds successfully on the phone inside Debian/PRoot.
+- Kestrel has been observed listening on `http://0.0.0.0:8080`.
+- Binding to the tested ports worked in the Debian/PRoot environment.
+- The API health endpoint and node endpoint responded over the local network.
+- The user enabled Android's Wi-Fi hotspot manually and connected an iPhone to it.
+- The iPhone successfully reached the SENTINEL server without requiring internet access.
+- A previous test network exposed the node at `192.168.43.1:8080`.
+- The latest dashboard screenshot (2026-12-21) showed the current node at **`192.168.111.3:8080`**. Treat LAN IPs as dynamic; do not hardcode either address.
+- The latest screenshot showed the dashboard in Safari with **“SENTINEL çevrimiçi”**, server state **“ÇALIŞIYOR”**, version **0.1.0**, port **8080**, node **SENTINEL**, and a local access URL.
+- User confirmed that the latest launcher stop fix worked: **“Ok durdu kanka”**.
+- User then showed the live dashboard screenshot. Therefore the web dashboard has now been visually confirmed working at least once, after the earlier missing-file issue.
+
+### 2.3 Current maturity — be precise
+
+**Proven on the LG V20:**
+- .NET 10 ASP.NET Core process can build/run in Debian/PRoot.
+- HTTP health/API endpoints work.
+- Service can bind to port 8080 and be reached from another device on the same Wi-Fi network.
+- The HTML dashboard is served and rendered on iPhone Safari.
+- The latest `fix-launcher.sh` stop implementation was confirmed by the user to stop the service.
+
+**Not yet proven / not implemented:**
+- Android hotspot activation/control by SENTINEL itself. User currently enables hotspot manually.
+- Reliable operation with screen off, after long idle periods, or after Android kills background processes.
+- Auto-start after phone reboot.
+- Stable IP / DHCP reservation / automatic client discovery.
+- Persistent data storage, SQLite, backup and restore.
+- Authentication, authorization, user enrollment.
+- Messaging, attachments, message delivery acknowledgements.
+- SignalR/realtime messaging.
+- Offline client outbox/PWA installation and synchronization.
+- End-to-end encryption or a complete key lifecycle.
+- Peer-to-peer federation, store-and-forward between nodes, mesh routing.
+- Linux/Windows/Docker deployment verification.
+- Production security, load, endurance, thermal, battery and recovery testing.
+
+---
+
+## 3. Repository map and important files
+
+Current known repository structure includes:
+
+- `README.md` — project overview and goals.
+- `docs/ARCHITECTURE.md` — intended system architecture and deployment constraints.
+- `docs/THREAT-MODEL.md` — initial threat-model notes.
+- `docs/ROADMAP.md` — high-level proposed phases.
+- `docs/adr/0001-initial-architecture.md` — initial architecture decision record.
+- `apps/api/Sentinel.Api.csproj` — ASP.NET Core project; targets .NET 10.
+- `apps/api/Program.cs` — current minimal API, static homepage, health and node endpoints.
+- `apps/api/wwwroot/index.html` — responsive Turkish dark dashboard.
+- `install-termux.sh` — initial Termux + Debian + .NET + app installation.
+- `fix-launcher.sh` — latest known corrected Termux launcher installer.
+- `update-web.sh` — intended source/build/deploy/restart updater; not yet fully revalidated end-to-end.
+- `test-com.sh` — existing diagnostic script; keep reusing this file.
+- `docs/LG-V20-QUICKSTART.md` — LG V20 setup notes.
+- `infra/config/sentinel.env.example` — example configuration.
+- `apps/web/README.md`, `services/delivery/README.md`, `services/discovery/README.md`, `infra/docker/README.md`, `tests/README.md` — placeholders/notes for future components.
+
+Do not assume every README statement is current. In particular, the root README still contains an old “initial architecture scaffold / runtime projects will be added” statement that is now stale because the API project and device deployment scripts exist. Update it when doing a documentation consistency pass.
+
+---
+
+## 4. Current API behavior
+
+File: `apps/api/Program.cs`
+
+- Reads `SENTINEL_PORT`; falls back to 8080 if missing or invalid.
+- Binds Kestrel to `http://0.0.0.0:{port}`.
+- Enables default/static file middleware.
+- Explicitly maps `GET /` to `wwwroot/index.html` using `app.Environment.ContentRootPath`.
+- If the HTML file is missing, returns a small diagnostic HTML page saying the interface file could not be found.
+- `GET /health` returns JSON with status, application, version, node, port and UTC timestamp.
+- `GET /api/node` returns name, version, detected LAN IPv4 addresses, port and running status.
+
+Current endpoints:
+- `http://<node-ip>:8080/` — dashboard.
+- `http://<node-ip>:8080/health` — health JSON.
+- `http://<node-ip>:8080/api/node` — node information JSON.
+
+Current API version shown in code/UI: **0.1.0**.
+
+The API is still a minimal status server. There are no user, message, authentication, persistence, or encryption endpoints yet.
+
+---
+
+## 5. Dashboard state
+
+File: `apps/api/wwwroot/index.html`
+
+- Turkish responsive dark-mode dashboard.
+- Displays online/offline data from `/health` and `/api/node`.
+- Shows version, port, node name and detected local addresses.
+- Builds local address links dynamically from the browser hostname and node IP list.
+- Explicitly warns that end-to-end messaging and encryption are not yet enabled.
+- Visually confirmed on iPhone Safari in the latest screenshot.
+
+Earlier issue:
+- Safari initially attempted to download a `document.txt` response rather than render a page.
+- Root route was changed to explicitly return HTML.
+- A subsequent screen showed “Arayüz dosyası bulunamadı.”
+- Launcher was then corrected to start from `/opt/sentinel`, aligning the process working directory/content root.
+- Latest screenshot now shows the complete dashboard. Do not reopen this issue unless it recurs.
+
+---
+
+## 6. Termux lifecycle commands and important scripts
+
+Desired user commands:
+- `sentinel start`
+- `sentinel status`
+- `sentinel stop`
+- `close sentinel` (shell function defined by installer)
+
+### 6.1 Latest launcher fix — important
+
+File: `fix-launcher.sh`
+
+The latest version:
+- Checks that `/opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll` exists in Debian.
+- Writes the Termux-side `$PREFIX/bin/sentinel` launcher.
+- Starts PRoot/Debian in the background using `nohup`.
+- Uses working directory `/opt/sentinel` before executing the .NET DLL.
+- Writes logs to `$HOME/.sentinel-proot.log`.
+- Uses HTTP health checks on `127.0.0.1:8080/health` to confirm startup.
+- `status` checks HTTP health, not merely a stale PID file.
+- `stop` scans Termux `ps -ef` output for the exact .NET child process command and excludes the PRoot wrapper and awk process.
+- Sends TERM, waits, and if necessary re-scans and sends KILL.
+- Confirms that the HTTP health endpoint no longer responds.
+- User confirmed this stop fix worked.
+
+Known process-debugging lesson:
+- An earlier broad process regex matched both the PRoot wrapper PID and the actual .NET child PID.
+- The actual process list showed a PRoot parent and a .NET child. The broad match made stop behavior unreliable.
+- Android's `ps -A -o PID,ARGS` format was not supported as expected; `ps -ef` worked.
+- Do not regress to a broad `pkill -f Sentinel.Api.dll` or a regex that kills the PRoot wrapper indiscriminately.
+
+### 6.2 Installer caveat — must fix before recommending a fresh install
+
+File: `install-termux.sh`
+
+This is the original installer and currently contains an **older embedded launcher**:
+- It uses `$HOME/.sentinel-termux.pid` and `$HOME/.sentinel-termux.log`.
+- Its stop branch uses a broad `pkill -f "[S]entinel.Api.dll"` inside Debian and is not the same as the verified latest `fix-launcher.sh`.
+- It does not embed the latest exact .NET-child process matching logic from `fix-launcher.sh`.
+
+Therefore:
+- Existing phone setup was corrected by running `fix-launcher.sh`.
+- **Do not tell the user to rerun the full installer as-is.**
+- Before calling the installer stable or recommending a clean reinstall, update its embedded launcher to match the latest tested `fix-launcher.sh` behavior, then test both fresh install and upgrade paths.
+
+### 6.3 Updater caveat
+
+File: `update-web.sh`
+
+Intended flow:
+1. Stop SENTINEL.
+2. Download main branch archive inside Debian.
+3. Copy API source to `/opt/sentinel/src`.
+4. Build Release.
+5. Copy web assets and build output into the runtime directories.
+6. Start SENTINEL.
+
+This updater was created during the dashboard deployment work but has **not been fully revalidated end-to-end after the content-root and launcher fixes**. Review its paths carefully before relying on it. Ensure it deploys the complete build output and static files to the exact runtime layout, preserves required configuration/data, checks build success, and does not leave a partially updated deployment if a step fails.
+
+### 6.4 Diagnostic script
+
+File: `test-com.sh`
+
+Keep this as the single evolving diagnostic script. Its current version is focused on stop/process diagnostics:
+- Prints Termux `ps -ef` entries matching Sentinel.Api.dll.
+- Shows matching process IDs/arguments.
+- Checks `/health` on port 8080.
+- Checks the launcher PID file.
+
+Next improvement: turn it into a compact general smoke test:
+1. Show process information.
+2. Check `/health`.
+3. Check `/api/node`.
+4. Check homepage HTTP status and Content-Type.
+5. Check homepage body contains the expected SENTINEL title/dashboard marker.
+6. Check deployed `/opt/sentinel/wwwroot/index.html` exists inside Debian.
+7. Report pass/fail clearly and avoid killing or changing the running service.
+
+### 6.5 Known install command pattern
+
+The user has previously run remote scripts in Termux with a pattern like:
+
+```bash
+curl -fsSL "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/fix-launcher.sh?v=$(date +%s)" | bash
+```
+
+The cache-busting query was used to avoid stale raw GitHub content. When giving a command, ensure it matches the actual script purpose and current repo state.
+
+---
+
+## 7. Network and hotspot constraints
+
+- SENTINEL binds to `0.0.0.0:8080`, so it listens on available IPv4 interfaces.
+- The server process does **not** create a Wi-Fi network by itself.
+- On the unrooted LG V20 / Android 8 setup, hotspot activation is currently a manual Android action.
+- The successful test was: user enabled Android hotspot → iPhone joined that Wi-Fi → iPhone opened the SENTINEL node IP and port.
+- The server and clients only need a shared reachable LAN; internet access is not required.
+- A LAN IP such as `192.168.111.3` can change after reconnecting or changing hotspot/router. Always read the current `/api/node` response or dashboard.
+- Do not claim automatic hotspot management, captive portal, automatic discovery, or mesh networking yet.
+
+---
+
+## 8. Work completed — chronological record
+
+### Foundation and device feasibility
+- Chose the name **SENTINEL** for the emergency offline communication/server project.
+- Created/used GitHub repository `denisgoksel/Sentinel`.
+- Established initial architecture and threat-model/roadmap documentation.
+- Set LG V20 (LG-H990) as the first experimental host.
+- Installed Termux, PRoot-Distro and Debian ARM64 userland.
+- Worked around PRoot assertion crashes with `PROOT_NO_SECCOMP=1`.
+- Installed .NET 10 in Debian.
+- Built the ASP.NET Core API successfully.
+
+### Network and runtime tests
+- Tested Python socket binding on several ports; binding worked in the PRoot environment.
+- Confirmed Kestrel can listen on `0.0.0.0:8080`.
+- Diagnosed background PRoot lifecycle behavior and changed launcher to use Termux-side nohup/background startup plus HTTP readiness checks.
+- Confirmed `/health` and `/api/node` responded.
+- User manually enabled the LG V20 hotspot and connected an iPhone.
+- Confirmed access from the iPhone over the local Wi-Fi network without internet.
+
+### Dashboard
+- Built the first responsive Turkish dashboard in `wwwroot/index.html`.
+- Diagnosed Safari serving/download behavior and explicitly mapped the root route to HTML.
+- Diagnosed missing static UI file caused by runtime content-root/deployment layout.
+- Updated launcher working directory to `/opt/sentinel`.
+- Latest user screenshot confirms the dashboard renders, shows SENTINEL online, version 0.1.0, port 8080 and the current local IP address.
+
+### Lifecycle / stop debugging
+- Diagnosed why the old stop command did not reliably stop the service.
+- Identified PRoot wrapper PID and .NET child PID separately.
+- Reworked `fix-launcher.sh` to target only the actual .NET child process.
+- User confirmed: **“Ok durdu kanka.”**
+- After that, the dashboard was shown live in Safari.
+
+---
+
+## 9. Task list — ordered from simple to complex
+
+### A. Stabilize the working prototype (next immediate work)
+
+- [ ] **A1 — Run the consolidated smoke test.** Update the existing `test-com.sh` to test process, `/health`, `/api/node`, root HTML, Content-Type, expected HTML marker and deployed index file. Do not create another diagnostic file.
+- [ ] **A2 — Verify lifecycle repeatedly.** Test `sentinel start`, `sentinel status`, `sentinel stop`, then `sentinel status` again. Confirm start is idempotent and stop leaves no responding health endpoint.
+- [ ] **A3 — Fix installer/launcher drift.** Make the embedded launcher in `install-termux.sh` consistent with the tested `fix-launcher.sh`. Preserve the user's existing installation and avoid a destructive reinstall.
+- [ ] **A4 — Validate `update-web.sh`.** Test update from source through build, deploy and restart. Check that static assets and DLLs land in the correct runtime paths. Preserve any future persistent data directory.
+- [ ] **A5 — Make port configuration coherent.** Current API reads `SENTINEL_PORT`, but the launcher hardcodes 8080 in both the process URL and health check. Decide whether to support configurable port end-to-end or explicitly document 8080 as the current fixed prototype port.
+- [ ] **A6 — Improve diagnostics/logging.** Ensure logs are useful and never expose future secrets or message content.
+
+### B. Make the phone node dependable
+
+- [ ] **B1 — Confirm current network address dynamically.** Use `/api/node`; do not assume a fixed IP.
+- [ ] **B2 — Test screen-off operation** for increasing periods (short, 30 minutes, several hours) and record failures.
+- [ ] **B3 — Test Android battery optimization/background restrictions** and document the minimum user settings needed.
+- [ ] **B4 — Test hotspot behavior** when the phone screen is off, when clients disconnect/reconnect, and after hotspot restart.
+- [ ] **B5 — Test recovery** after stopping/restarting the app, closing Termux, and rebooting the phone.
+- [ ] **B6 — Measure idle CPU/RAM, temperature, battery drain and storage use.**
+- [ ] **B7 — Add a safe persistent data directory** outside ephemeral build/source folders; document backup/export before storing real user data.
+- [ ] **B8 — Decide whether manual hotspot activation is acceptable for the first pilot.** Do not promise programmatic hotspot control without a tested Android permission/API path.
+
+### C. Establish a clean application foundation
+
+- [ ] **C1 — Review and update stale README statements** so repository docs match the now-existing API and tested phone deployment.
+- [ ] **C2 — Create a .NET solution structure** without prematurely splitting into many projects.
+- [ ] **C3 — Add configuration binding and validation** for node name, port, data path and environment.
+- [ ] **C4 — Add structured health/readiness checks.** Distinguish process alive from persistence/network readiness as components are introduced.
+- [ ] **C5 — Add automated unit/integration tests** for the endpoints and core services.
+- [ ] **C6 — Add version/build metadata** so the dashboard and diagnostics identify the deployed build/commit.
+- [ ] **C7 — Add SQLite only when a first durable data use case is ready.** Use migrations and a persistent location; test restart and backup/restore.
+
+### D. First useful communication feature (single node)
+
+- [ ] **D1 — Define a minimal domain model:** node, user, conversation, message and message status.
+- [ ] **D2 — Define API contracts and validation** before building UI interactions.
+- [ ] **D3 — Implement user enrollment/authentication** appropriate for an isolated emergency LAN.
+- [ ] **D4 — Implement server-side authorization**; joining the Wi-Fi must not grant message access.
+- [ ] **D5 — Implement direct text messaging** between two clients.
+- [ ] **D6 — Persist messages before returning an “accepted” acknowledgement.**
+- [ ] **D7 — Keep “accepted by server” distinct from “delivered to recipient”.**
+- [ ] **D8 — Add SignalR for live updates after the durable message path works.**
+- [ ] **D9 — Test two or more clients on the same LAN with WAN disconnected.**
+- [ ] **D10 — Verify messages survive server restart and clients can recover state.**
+
+### E. Offline client experience
+
+- [ ] **E1 — Build the web client as an installable PWA.**
+- [ ] **E2 — Cache only the app shell/static assets for offline launch.**
+- [ ] **E3 — Add a local outbox for messages composed while disconnected.**
+- [ ] **E4 — Synchronize queued messages safely after reconnect.**
+- [ ] **E5 — Display truthful states: queued locally, accepted by server, delivered, failed.**
+- [ ] **E6 — Protect sensitive data in browser storage; do not cache message bodies insecurely.**
+- [ ] **E7 — Test browser refresh, app restart, device restart and intermittent connectivity.**
+
+### F. Security and privacy
+
+- [ ] **F1 — Update the threat model against the implemented flows.**
+- [ ] **F2 — Establish node identity and a trusted enrollment/bootstrap process.**
+- [ ] **F3 — Add TLS/local certificate trust strategy where practical.**
+- [ ] **F4 — Design end-to-end encryption and key lifecycle before claiming E2EE.**
+- [ ] **F5 — Add rate limits, payload limits, replay protection and abuse controls.**
+- [ ] **F6 — Ensure logs never contain message bodies, passwords, tokens or private keys.**
+- [ ] **F7 — Add audit events for security-sensitive actions.**
+- [ ] **F8 — Test unauthorized access, revoked users, invalid tokens and malformed requests.**
+
+### G. Portable deployment
+
+- [ ] **G1 — Test publishing the same API for Linux ARM64.**
+- [ ] **G2 — Test the same application on a conventional Linux x64 server.**
+- [ ] **G3 — Add systemd service deployment and documented environment configuration.**
+- [ ] **G4 — Add Windows hosting/service instructions.**
+- [ ] **G5 — Add Dockerfile and Compose for hosts with a working container engine.**
+- [ ] **G6 — Test identical API and database behavior across deployment targets.**
+- [ ] **G7 — Document upgrades, rollback, persistent volumes and backup/restore.**
+
+### H. Multi-node resilience and emergency coordination
+
+- [ ] **H1 — Define stable node IDs and peer trust.**
+- [ ] **H2 — Implement local discovery (mDNS where available plus manual address fallback).**
+- [ ] **H3 — Treat discovery only as discovery, never as authentication.**
+- [ ] **H4 — Design durable store-and-forward between trusted nodes.**
+- [ ] **H5 — Add idempotent delivery, bounded retries, backoff and replay protection.**
+- [ ] **H6 — Test partitions, reconnection, duplicate delivery and clock skew.**
+- [ ] **H7 — Add incident creation, membership, roles and operator audit views.**
+- [ ] **H8 — Evaluate mesh routing only after node federation and store-and-forward are reliable.**
+
+### I. Pilot readiness
+
+- [ ] **I1 — Endurance/load testing on target hardware.**
+- [ ] **I2 — Power-loss, disk-full, corrupt database and recovery tests.**
+- [ ] **I3 — Backup/restore drill.**
+- [ ] **I4 — Independent security review.**
+- [ ] **I5 — Document supported device/server profiles and known limitations.**
+- [ ] **I6 — Do not call the system production-ready until these gates pass.**
+
+---
+
+## 10. Suggested next session — exact starting point
+
+Start with **A1: consolidate `test-com.sh` into a read-only smoke test**. The last visible user result proves the dashboard rendered, but a repeatable script should verify that the deployed files, API endpoints and HTTP response all agree.
+
+Recommended order for the next session:
+1. Fetch only `test-com.sh`, `Program.cs`, `index.html`, `fix-launcher.sh` and `install-termux.sh` if the task requires them.
+2. Update the existing `test-com.sh` rather than adding a new diagnostics file.
+3. Give the user one Termux command to download/run the script.
+4. Inspect the output before changing installer or updater.
+5. Then fix the installer drift and updater with minimal, testable changes.
+
+Do not start messaging, database or encryption implementation until the basic runtime/update/restart behavior is stable.
+
+---
+
+## 11. Technical cautions and decisions to preserve
+
+- .NET target is currently `net10.0`; do not silently change target framework.
+- Current runtime path on the phone: `/opt/dotnet/dotnet`.
+- Current app path: `/opt/sentinel`.
+- Current deployed DLL: `/opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll`.
+- Current deployed static content path expected by root handler: `/opt/sentinel/wwwroot/index.html`.
+- Current default port: `8080`.
+- Current listener: `http://0.0.0.0:8080`.
+- Current health check: `http://127.0.0.1:8080/health`.
+- PRoot commands/scripts must export `PROOT_NO_SECCOMP=1` on this device.
+- The latest tested stop logic is in `fix-launcher.sh`, not yet mirrored into the old installer.
+- The updater must not delete or overwrite future persistent data.
+- No real user data, credentials, tokens, certificates or private keys belong in Git.
+- No license has been selected yet; repository currently says all rights reserved until a license is added.
+
+---
+
+## 12. Session handoff rule
+
+At the start of a future SENTINEL session:
+1. Read this file first.
+2. Treat the **verified state** section as the current baseline unless the user reports a newer result.
+3. Check the exact relevant source file only when changing/debugging it; do not re-read the whole repository by default.
+4. After every meaningful implementation or test, update this file: mark completed items, add the test result/date, record changed paths and commit, and move the next task forward.
+5. Keep completed items as historical facts; never mark an item complete merely because code was written.
