@@ -3,6 +3,7 @@ using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using Sentinel.Api.Configuration;
+using Sentinel.Api.Health;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +15,8 @@ builder.WebHost.UseUrls($"http://0.0.0.0:{options.HttpPort}");
 // Keep framework request diagnostics quiet; SENTINEL writes a deliberately
 // limited request log below (method, path, status and duration only).
 builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
+
+builder.Services.AddSingleton<SentinelReadiness>();
 
 var app = builder.Build();
 var logger = app.Logger;
@@ -75,6 +78,33 @@ app.MapGet("/health", () => Results.Ok(new
     port = options.HttpPort,
     utc = DateTimeOffset.UtcNow
 }));
+
+ // Liveness only answers whether the process can serve an HTTP request.
+app.MapGet("/health/live", () => Results.Ok(new
+{
+    status = "alive",
+    application = "SENTINEL",
+    utc = DateTimeOffset.UtcNow
+}));
+
+// Readiness checks the runtime assets required for the current dashboard/API prototype.
+app.MapGet("/health/ready", (SentinelReadiness readiness) =>
+{
+    var result = readiness.Check();
+    var payload = new
+    {
+        status = result.IsReady ? "ready" : "not_ready",
+        application = "SENTINEL",
+        node = options.NodeName,
+        port = options.HttpPort,
+        checks = result.Checks,
+        utc = DateTimeOffset.UtcNow
+    };
+
+    return result.IsReady
+        ? Results.Ok(payload)
+        : Results.Json(payload, statusCode: StatusCodes.Status503ServiceUnavailable);
+});
 
 app.MapGet("/api/node", (HttpContext context) =>
 {
