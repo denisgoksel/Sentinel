@@ -134,3 +134,14 @@ SENTINEL'in mevcut LG V20 prototipinde port **8080 olarak sabitlenmiştir**. API
 - Node bilgisi: `http://127.0.0.1:8080/api/node`
 
 Şimdilik port değiştirmek için `SENTINEL_PORT` ayarlama; uygulama bunu kullanmaz. Farklı port desteği, merkezi yapılandırma ve çakışma kontrolleri ekleneceği zaman ayrıca ele alınacaktır.
+
+
+## 9. A5 — 8080 port kararini LG V20'de dogrula
+
+API kodu 8080 sabit port karariyla guncellendi. Yeni kodu telefona almak icin once 7. bolumdeki guvenli guncelleme komutunu calistir. Ardindan Termux'ta:
+
+```bash
+sentinel status && curl -fsS http://127.0.0.1:8080/health && echo && curl -fsS http://127.0.0.1:8080/api/node
+```
+
+Beklenti: `sentinel status` HTTP OK verir; iki endpoint de `port: 8080` dondurur.
