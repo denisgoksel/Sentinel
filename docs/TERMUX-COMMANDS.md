@@ -178,17 +178,14 @@ Log gizliligi:
 - Beklenmeyen istek hatalarinda TraceId ve exception turu kaydedilir; exception mesaji yazilmaz.
 - Log dosyasi Termux ana dizinindedir; paylasmadan once icerigini gozden gecir.
 
-## 11. Hotspot IP keşfi — salt okunur teşhis
+## 11. Hotspot IP keşfi — tek komutla teşhis
 
-Hotspot açıkken Android ağ tablosundaki yerel adresi incelemek için:
+Hotspot'u LG V20'de aç, ardından aşağıdaki **tek satırı** Termux'a yapıştır. Teşhis betiği GitHub'dan indirilir ve çalıştırılır; ayrıca paket kurmaz.
 
 ```bash
-echo "=== wlan0 interface ==="
-ifconfig wlan0
-echo "=== local IPv4 addresses ==="
-cat /proc/net/fib_trie
-echo "=== IPv4 routes ==="
-cat /proc/net/route
+curl -fsSL "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/diagnose-hotspot.sh?v=$(date +%s)" -o "$HOME/diagnose-hotspot.sh" && bash "$HOME/diagnose-hotspot.sh"
 ```
 
-Bu komutlar yalnızca bilgi okur; ağ ayarlarını veya SENTINEL servisini değiştirmez. `/proc/net/route` ağ aralığını gösterir; cihazın kendi IP adresini tek başına kanıtlamaz. Hotspot IP'sini belirlemek için arayüz ve `fib_trie` çıktısı birlikte değerlendirilmelidir.
+Betik Android model/sürümünü, hotspot/Wi-Fi sistem özelliklerini, erişilebilen arayüzleri, IPv4 adres tablosunu, yönlendirme tablosunu ve SENTINEL'in yerel `/api/node` yanıtını toplar. Salt okunurdur; ağ ayarlarını veya SENTINEL servisini değiştirmez.
+
+Çıktının tamamını buraya gönder. Betik dosyası: [diagnose-hotspot.sh](https://github.com/denisgoksel/Sentinel/blob/main/diagnose-hotspot.sh).
