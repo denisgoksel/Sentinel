@@ -48,3 +48,60 @@ IP adresi sabit değildir; komutun döndürdüğü `addresses` alanını kullan.
 - Sağlık testi salt okunurdur.
 - `sentinel stop` çalışan servisi kapatır; yalnızca özellikle durdurmak istediğinde kullan.
 - Kurulum/güncelleme komutları bu dosyaya doğrulanmadan eklenmez.
+
+
+## 6. A2 — Yaşam döngüsü testi
+
+Bu test servisi başlatır ve en sonunda durdurur. Yalnızca kontrollü test yaparken çalıştır.
+
+Komutları **tek tek** çalıştır ve her çıktıyı not et:
+
+### 6.1 Başlat
+
+```bash
+sentinel start
+```
+
+Beklenti: SENTINEL başlar veya zaten çalışıyorsa bunu bildirir.
+
+### 6.2 Durumu kontrol et
+
+```bash
+sentinel status
+```
+
+Beklenti: `/health` üzerinden HTTP OK.
+
+### 6.3 Başlatmayı tekrar dene (idempotency)
+
+```bash
+sentinel start
+```
+
+Beklenti: İkinci bir sunucu süreci oluşturmadan zaten çalıştığını bildirir.
+
+### 6.4 Tekrar durum kontrolü
+
+```bash
+sentinel status
+```
+
+Beklenti: Hâlâ HTTP OK.
+
+### 6.5 Durdur
+
+```bash
+sentinel stop
+```
+
+Beklenti: SENTINEL durdurulur ve health endpoint yanıt vermez.
+
+### 6.6 Son kontrol
+
+```bash
+sentinel status
+```
+
+Beklenti: Çalışmadığını bildirir. Bu son komutun servis durmuş olduğu için hata koduyla bitmesi normaldir.
+
+> Test tamamlandıktan sonra servisi tekrar kullanmak istersen `sentinel start` komutunu çalıştır.
