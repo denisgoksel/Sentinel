@@ -105,3 +105,21 @@ sentinel status
 Beklenti: Çalışmadığını bildirir. Bu son komutun servis durmuş olduğu için hata koduyla bitmesi normaldir.
 
 > Test tamamlandıktan sonra servisi tekrar kullanmak istersen `sentinel start` komutunu çalıştır.
+
+
+## 7. A4 — Guvenli guncelleme testi
+
+> **Dikkat:** Bu komut SENTINEL'i kisa sureligine durdurur ve yeni API/web surumunu kurar. Once yeni surumu indirip derler; derleme basarisiz olursa mevcut calisan surume dokunmaz. Dagitimdan sonra servis acilamazsa onceki dosyalari geri yuklemeyi dener. Geri donus yedegi Debian icinde `/opt/sentinel/.backup-...` dizininde korunur.
+
+Termux'a tek seferde yapistir:
+
+```bash
+curl -fsSL "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/update-web.sh?v=$(date +%s)" -o "$HOME/update-web.sh" && bash "$HOME/update-web.sh"
+```
+
+Beklenen sonuc:
+- Derleme basarili olur.
+- SENTINEL yeniden baslar.
+- `sentinel status` HTTP OK dondurur.
+
+Komut hata verirse ekranda gorunen tum ciktıyı paylas. Yedekleri ve loglari incelemeden elle dosya silme veya yeniden kurulum yapma. Bu guncelleyici henuz LG V20 uzerinde dogrulanmamistir; ilk calistirmayi kontrollu test olarak yap.
