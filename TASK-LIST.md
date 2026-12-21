@@ -571,6 +571,19 @@ Next immediate project task remains A1: improve the existing test-com.sh into a 
 
 ### A3 — Installer launcher alignment — implementation updated, device validation pending
 
+### A3 — Installer launcher source re-aligned — 2026-12-21
+
+- A fresh read of `main` showed that `install-termux.sh` still contained the older launcher despite the earlier handoff note saying it had been aligned. The checked-in file had the broad `pkill` stop implementation and lacked the current `logs`/rotation behavior.
+- Corrected the actual checked-in installer by replacing its embedded launcher with the current `fix-launcher.sh` implementation: exact .NET child-process matching, TERM/KILL fallback, HTTP readiness checks, timestamped logs, rotation and `sentinel logs`.
+- Commit: `7055b95c257dfdc1465851f4efb096c06071fd6a`.
+- **Still unverified:** do not run the installer on the working LG V20. A safe clean-install/upgrade test is still required before A3 is complete.
+
+### C1 — README prototype status corrected — 2026-12-21
+
+- Replaced the stale claim that the repository contains only an initial scaffold with the actual API/dashboard endpoints, experimental LG V20 deployment status, current limitations and basic .NET 10 development commands.
+- Commit: `a8b1d02730e018ed68e579da3a7d11a1e7c76c81`.
+
+
 - Updated the embedded launcher in `install-termux.sh` to match the tested `fix-launcher.sh` lifecycle behavior: `.sentinel-proot.pid` / `.sentinel-proot.log`, HTTP readiness checks, app working directory `/opt/sentinel`, and exact .NET child-process matching that excludes the PRoot wrapper and awk process.
 - Removed the old broad `pkill -f "[S]entinel.Api.dll"` stop behavior from the embedded launcher.
 - Commits: `abd90421cf7589596e29cd23d3c1830fb0e8faf4` and awk escaping correction `395f2286bb778a54e0f427f0d688ec6da7d27fba`.
