@@ -54,7 +54,7 @@ Docker is a packaging/deployment option for hosts with a working container engin
    Persistent app data
 ```
 
-Peer-to-peer node federation and automatic mesh routing are future capabilities, not assumptions of the first release.
+Peer-to-peer node federation and automatic relay expansion are planned capabilities. The user experience must be server-orchestrated: a nearby node asks the current SENTINEL server to expand the network; the server evaluates the request and coordinates the selected relay node. The relay node's local SENTINEL agent performs only the network operations that its operating system and hardware permit. The first release must not assume that the server can remotely bypass Android permissions or configure another device without a cooperating agent.
 
 ## 4. Main components
 
@@ -141,3 +141,47 @@ Only after this gate passes should the full API and realtime stack be implemente
 - What message types are in scope: text only, attachments, voice, location, or alerts?
 
 These questions must be answered before locking the wire protocol or claiming mesh-network capability.
+
+
+## 9. Server-orchestrated relay expansion
+
+### User experience
+
+A person near an existing SENTINEL coverage edge chooses "Expand the network" on their connected device. That request is sent to the current SENTINEL server. The user should not need to manually configure IP forwarding, routes, ports, NAT, or relay services.
+
+### Control plane and execution model
+
+1. The requesting node sends an authenticated network-expansion request to the current server.
+2. The server checks node identity, authorization, topology, and the requesting node's declared capabilities.
+3. The server selects or approves a relay candidate and sends it a scoped relay-activation instruction/configuration.
+4. The SENTINEL agent running locally on that relay device performs supported operations through the platform adapter (for example, requesting an OS-supported hotspot/AP mode, starting the relay service, and configuring app-level forwarding).
+5. The relay agent reports the actual interfaces, addresses, capabilities, and health state back to the server.
+6. The server updates the network topology and advertises the new attachment point to eligible nodes.
+7. If activation fails or connectivity is lost, the agent reports failure and the server withdraws the unavailable route.
+
+The server is the control plane: it decides, authorizes, coordinates, and distributes configuration. The relay device is the execution point for local operating-system and network operations. A server cannot remotely open ports, enable hotspot mode, or change Android routing on an uncooperative device merely by sending an HTTP request; a SENTINEL agent, platform permission, and supported hardware are required.
+
+### Relay capability model
+
+Each node advertises capabilities independently:
+- client: can connect to another node.
+- accessPoint: can create a local Wi-Fi network while maintaining the required upstream link (hardware/OS dependent).
+- relay: can forward SENTINEL application traffic between attached nodes and upstream peers.
+- ipForwarding: can route IP packets between interfaces (may require privileged OS support).
+- storeForward: can persist authorized messages/content and deliver them later.
+- cache: can store and serve permitted content.
+
+Do not infer relay or ipForwarding from accessPoint. An AP can exist without usable upstream forwarding. Do not require root for the baseline design: use supported Android APIs and app-level relay where possible, and report unsupported capabilities honestly. Advanced system-level routing may require privileged access or a dedicated router.
+
+### Security and safety
+
+- Relay activation is an authenticated, authorized, auditable operation.
+- A node must explicitly consent to being used as a relay and may revoke that consent.
+- Commands are scoped, time-limited, replay-protected, and bound to a node identity.
+- Private message contents are not exposed to intermediate relays; end-to-end encryption remains a protocol requirement.
+- The server must not advertise a relay as active until the agent confirms activation and an end-to-end reachability check succeeds.
+- The topology and route state must expire when a relay stops reporting health.
+
+### Important distinction
+
+The user-facing action is one tap, but the underlying operation is distributed: the server orchestrates; each participating node executes locally within its OS/hardware permissions. "Expand network" does not guarantee a specific physical range; actual reach depends on radio conditions, placement, interference, and supported interfaces.
