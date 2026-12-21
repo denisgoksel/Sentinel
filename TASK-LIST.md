@@ -502,3 +502,28 @@ These are research directions, not a decision to adopt a particular existing pro
 ### Next-session reminder
 
 When the user says **“yarın kaldığımız yerden devam edelim”** or asks to resume SENTINEL, read this task list and explicitly retain this requirement in the working plan. Do not continue as if SENTINEL were merely a central messaging server. Start with the existing stabilization tasks (A1 onward), but keep the node-to-node cooperative architecture as a first-class design constraint while stabilizing the prototype.
+
+
+---
+
+## 14. MacBook Air M4 development environment — verified 2026-12-21
+
+The user has now configured the MacBook Air M4 as a SENTINEL development/test machine.
+
+Verified by user-run commands:
+- .NET 10 SDK installed; project root contains a global.json pinning SDK 10.0.405 (the user ran dotnet new globaljson --sdk-version 10.0.405 --roll-forward latestFeature).
+- dotnet build apps/api/Sentinel.Api.csproj completed successfully for target net10.0; output DLL: apps/api/bin/Debug/net10.0/Sentinel.Api.dll.
+- Local API GET /health returned status ok, application SENTINEL, version 0.1.0, node Deniz-MacBook-Air, port 8080.
+- Local API GET /api/node returned name SENTINEL, version 0.1.0, address 192.168.111.5, port 8080, status running.
+- User opened the Mac-hosted dashboard successfully from another device using the Mac LAN address. This confirms cross-device LAN access to the dashboard from the Mac host.
+
+Important SDK note:
+- Homebrew has both casks listed: dotnet-sdk@10 and dotnet-sdk. Removing the unversioned cask caused the dotnet command link to disappear temporarily; reinstalling the .NET 10 cask restored a dotnet executable, but the user later observed dotnet --version returning 11.0.101.
+- The project was then pinned to SDK 10.0.405 using global.json, and the successful build confirms the intended .NET 10 SDK was selected in the repository.
+- Do not manually delete SDK directories or Homebrew-managed symlinks. Check dotnet --version from the repository root; the global.json pin should select 10.0.405 there.
+
+Mac verification scope:
+- Build, health endpoint, node endpoint and browser access over LAN are verified.
+- This does not yet prove Mac auto-start/service installation, deployment packaging, persistence, messaging, peer discovery, or multi-node data exchange.
+
+Next immediate project task remains A1: improve the existing test-com.sh into a read-only smoke test for the LG V20 deployment. Preserve the cooperative multi-node architecture requirement in section 13.
