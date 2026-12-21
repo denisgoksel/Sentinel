@@ -1,13 +1,56 @@
+using System.Diagnostics;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 
 var builder = WebApplication.CreateBuilder(args);
+
 // The LG V20 prototype currently uses one fixed port across the API,
- // Termux launcher, health checks and update scripts.
+// Termux launcher, health checks and update scripts.
 const int port = 8080;
 builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+
+// Keep framework request diagnostics quiet; SENTINEL writes a deliberately
+// limited request log below (method, path, status and duration only).
+builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
+
 var app = builder.Build();
+var logger = app.Logger;
+
+app.Use(async (context, next) =>
+{
+    var started = Stopwatch.GetTimestamp();
+    try
+    {
+        await next();
+        var elapsedMs = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+        // Do not log query strings, headers, bodies, cookies or message content.
+        logger.LogInformation(
+            "HTTP {Method} {Path} responded {StatusCode} in {ElapsedMs:F1} ms",
+            context.Request.Method,
+            context.Request.Path.Value,
+            context.Response.StatusCode,
+            elapsedMs);
+    }
+    catch (Exception exception)
+    {
+        var elapsedMs = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+        logger.LogError(
+            "HTTP {Method} {Path} failed after {ElapsedMs:F1} ms. TraceId={TraceId}; ExceptionType={ExceptionType}",
+            context.Request.Method,
+            context.Request.Path.Value,
+            elapsedMs,
+            context.TraceIdentifier,
+            exception.GetType().Name);
+        throw;
+    }
+});
+
+app.Lifetime.ApplicationStarted.Register(() =>
+    logger.LogInformation("SENTINEL started. Port={Port}; Environment={Environment}", port, app.Environment.EnvironmentName));
+
+app.Lifetime.ApplicationStopping.Register(() =>
+    logger.LogInformation("SENTINEL stopping. Port={Port}", port));
 
 app.UseDefaultFiles();
 app.UseStaticFiles();
