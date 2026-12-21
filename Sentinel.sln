@@ -4,12 +4,18 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sentinel.Api", "apps\api\Sentinel.Api.csproj", "{6B0B6B3D-9D2A-4A3D-AF75-5A0C6A5D20A1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sentinel.Api.Tests", "tests\Sentinel.Api.Tests\Sentinel.Api.Tests.csproj", "{A2E6C2C7-2D52-4E35-9A7C-7C7E0A8A5D41}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A2E6C2C7-2D52-4E35-9A7C-7C7E0A8A5D41}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A2E6C2C7-2D52-4E35-9A7C-7C7E0A8A5D41}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A2E6C2C7-2D52-4E35-9A7C-7C7E0A8A5D41}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A2E6C2C7-2D52-4E35-9A7C-7C7E0A8A5D41}.Release|Any CPU.Build.0 = Release|Any CPU
 		{6B0B6B3D-9D2A-4A3D-AF75-5A0C6A5D20A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{6B0B6B3D-9D2A-4A3D-AF75-5A0C6A5D20A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6B0B6B3D-9D2A-4A3D-AF75-5A0C6A5D20A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
