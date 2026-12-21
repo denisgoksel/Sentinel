@@ -47,55 +47,71 @@ cat > "$BIN_DIR/sentinel" <<'SENTINEL_COMMAND'
 set -euo pipefail
 export PROOT_NO_SECCOMP=1
 ACTION="${1:-status}"
-PID_FILE="$HOME/.sentinel-termux.pid"
-LOG_FILE="$HOME/.sentinel-termux.log"
+PID_FILE="$HOME/.sentinel-proot.pid"
+LOG_FILE="$HOME/.sentinel-proot.log"
 PORT=8080
 
 case "$ACTION" in
   start)
-    if [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
-      if curl -fsS "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
-        echo "SENTINEL zaten çalışıyor. Port: $PORT"
-        echo "Adres: http://127.0.0.1:$PORT"
-        exit 0
-      fi
+    if curl -fsS --max-time 2 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
+      echo "SENTINEL zaten calisiyor: http://127.0.0.1:$PORT"
+      exit 0
     fi
     rm -f "$PID_FILE"
-    echo "SENTINEL Termux tarafindan arka planda baslatiliyor..."
-    nohup proot-distro login debian -- bash -lc '
-      cd /opt/sentinel
-      export SENTINEL_PORT=8080
-      exec /opt/dotnet/dotnet /opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll --urls http://0.0.0.0:8080
-    ' > "$LOG_FILE" 2>&1 &
+    echo "SENTINEL baslatiliyor..."
+    nohup proot-distro login debian -- bash -lc 'cd /opt/sentinel && exec /opt/dotnet/dotnet /opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll --urls http://0.0.0.0:8080' </dev/null >"$LOG_FILE" 2>&1 &
     echo $! > "$PID_FILE"
-    sleep 4
-    if curl -fsS "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
-      echo "SENTINEL CALISIYOR. Port: $PORT"
-      echo "Yerel adres: http://127.0.0.1:$PORT"
-      echo "Log: $LOG_FILE"
+    for i in $(seq 1 15); do
+      if curl -fsS --max-time 2 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
+        echo "SENTINEL HTTP olarak dogrulandi."
+        echo "Port: $PORT"
+        echo "Yerel: http://127.0.0.1:$PORT"
+        echo "Log: $LOG_FILE"
+        exit 0
+      fi
+      sleep 1
+    done
+    echo "SENTINEL HTTP yaniti vermedi. Log:"
+    tail -60 "$LOG_FILE" || true
+    exit 1
+    ;;
+  status)
+    if curl -fsS --max-time 3 "http://127.0.0.1:$PORT/health"; then
+      echo
+      echo "SENTINEL calisiyor (HTTP OK), port $PORT."
     else
-      echo "SENTINEL henuz HTTP yaniti vermedi. Son loglar:"
-      tail -60 "$LOG_FILE" 2>/dev/null || true
+      echo "SENTINEL calismiyor (HTTP yaniti yok)."
+      echo "Log: $LOG_FILE"
       exit 1
     fi
     ;;
   stop)
-    proot-distro login debian -- bash -lc 'pkill -f "[S]entinel.Api.dll" || true' >/dev/null 2>&1 || true
-    if [ -f "$PID_FILE" ]; then
-      PID=$(cat "$PID_FILE")
-      kill "$PID" 2>/dev/null || true
-      rm -f "$PID_FILE"
-    fi
-    echo "SENTINEL durduruldu."
-    ;;
-  status)
-    if curl -fsS "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
-      echo "SENTINEL CALISIYOR. Port: $PORT"
-      echo "Yerel adres: http://127.0.0.1:$PORT"
+    echo "Termux uzerinden SENTINEL surecleri durduruluyor..."
+    PIDS=$(ps -ef | awk '$0 ~ /\\/opt\\/dotnet\\/dotnet \\/opt\\/sentinel\\/bin\\/Release\\/net10.0\\/Sentinel.Api.dll/ && $0 !~ /\\/usr\\/bin\\/proot/ && $0 !~ /awk/ {print $2}')
+    if [ -n "$PIDS" ]; then
+      echo "Bulunan PID'ler: $PIDS"
+      for PID in $PIDS; do kill -TERM "$PID" 2>/dev/null || true; done
     else
-      echo "SENTINEL calismiyor veya HTTP yaniti vermiyor."
-      echo "Log: $LOG_FILE"
+      echo "Calisan SENTINEL .NET sureci bulunamadi."
     fi
+    for i in $(seq 1 6); do
+      if ! curl -fsS --max-time 1 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
+        break
+      fi
+      sleep 1
+    done
+    if curl -fsS --max-time 1 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
+      echo "Normal kapatma yetmedi; ilgili .NET sureci zorla kapatiliyor..."
+      PIDS=$(ps -ef | awk '$0 ~ /\\/opt\\/dotnet\\/dotnet \\/opt\\/sentinel\\/bin\\/Release\\/net10.0\\/Sentinel.Api.dll/ && $0 !~ /\\/usr\\/bin\\/proot/ && $0 !~ /awk/ {print $2}')
+      for PID in $PIDS; do kill -KILL "$PID" 2>/dev/null || true; done
+      sleep 1
+    fi
+    rm -f "$PID_FILE"
+    if curl -fsS --max-time 2 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
+      echo "HATA: SENTINEL hala HTTP yaniti veriyor."
+      exit 1
+    fi
+    echo "SENTINEL durduruldu; HTTP portu yanit vermiyor."
     ;;
   *)
     echo "Kullanim: sentinel start | sentinel status | sentinel stop"
