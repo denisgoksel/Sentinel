@@ -75,14 +75,33 @@ app.MapGet("/health", () => Results.Ok(new
     utc = DateTimeOffset.UtcNow
 }));
 
-app.MapGet("/api/node", () => Results.Ok(new
+app.MapGet("/api/node", (HttpContext context) =>
 {
-    name = "SENTINEL",
-    version = "0.1.0",
-    addresses = GetLanAddresses(),
-    port,
-    status = "running"
-}));
+    // The request host is the address the current client actually used.
+    // This is important on Android: hotspot interfaces may be hidden from
+    // an unprivileged Termux/PRoot process even though clients can reach them.
+    var requestAddress = context.Request.Host.Host;
+    var addresses = GetLanAddresses()
+        .Prepend(requestAddress)
+        .Where(value => IPAddress.TryParse(value, out var parsed) &&
+                        !IPAddress.IsLoopback(parsed) &&
+                        !parsed.IsIPv6LinkLocal)
+        .Distinct()
+        .ToArray();
+
+    return Results.Ok(new
+    {
+        name = "SENTINEL",
+        version = "0.1.0",
+        addresses,
+        requestAddress = IPAddress.TryParse(requestAddress, out var requestedIp) &&
+                         !IPAddress.IsLoopback(requestedIp)
+            ? requestAddress
+            : null,
+        port,
+        status = "running"
+    });
+});
 
 app.Run();
 
