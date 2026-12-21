@@ -87,7 +87,7 @@ case "$ACTION" in
     ;;
   stop)
     echo "Termux uzerinden SENTINEL surecleri durduruluyor..."
-    PIDS=$(ps -ef | awk '$0 ~ /\\/opt\\/dotnet\\/dotnet \\/opt\\/sentinel\\/bin\\/Release\\/net10.0\\/Sentinel.Api.dll/ && $0 !~ /\\/usr\\/bin\\/proot/ && $0 !~ /awk/ {print $2}')
+    PIDS=$(ps -ef | awk '$0 ~ /\/opt\/dotnet\/dotnet \/opt\/sentinel\/bin\/Release\/net10.0\/Sentinel.Api.dll/ && $0 !~ /\/usr\/bin\/proot/ && $0 !~ /awk/ {print $2}')
     if [ -n "$PIDS" ]; then
       echo "Bulunan PID'ler: $PIDS"
       for PID in $PIDS; do kill -TERM "$PID" 2>/dev/null || true; done
@@ -102,7 +102,7 @@ case "$ACTION" in
     done
     if curl -fsS --max-time 1 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
       echo "Normal kapatma yetmedi; ilgili .NET sureci zorla kapatiliyor..."
-      PIDS=$(ps -ef | awk '$0 ~ /\\/opt\\/dotnet\\/dotnet \\/opt\\/sentinel\\/bin\\/Release\\/net10.0\\/Sentinel.Api.dll/ && $0 !~ /\\/usr\\/bin\\/proot/ && $0 !~ /awk/ {print $2}')
+      PIDS=$(ps -ef | awk '$0 ~ /\/opt\/dotnet\/dotnet \/opt\/sentinel\/bin\/Release\/net10.0\/Sentinel.Api.dll/ && $0 !~ /\/usr\/bin\/proot/ && $0 !~ /awk/ {print $2}')
       for PID in $PIDS; do kill -KILL "$PID" 2>/dev/null || true; done
       sleep 1
     fi
