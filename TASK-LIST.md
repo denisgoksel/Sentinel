@@ -320,7 +320,7 @@ The cache-busting query was used to avoid stale raw GitHub content. When giving 
 
 - [x] **C1 — Review and update stale README statements** so repository docs match the now-existing API and tested phone deployment.
 - [x] **C2 — Create a .NET solution structure** without prematurely splitting into many projects.
-- [x] **C3 — Add configuration binding and validation** for node name, port, data path and environment.
+- [ ] **C3 — Add configuration binding and validation** for node name, port, data path and environment.
 - [ ] **C4 — Add structured health/readiness checks.** Distinguish process alive from persistence/network readiness as components are introduced.
 - [ ] **C5 — Add automated unit/integration tests** for the endpoints and core services.
 - [ ] **C6 — Add version/build metadata** so the dashboard and diagnostics identify the deployed build/commit.
