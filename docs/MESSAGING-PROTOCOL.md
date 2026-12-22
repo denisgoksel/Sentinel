@@ -143,3 +143,30 @@ Committed to `main` on 2026-12-22:
 ## 7. Security gate
 
 This first slice is for controlled development testing only. `SenderId` and `RecipientId` are identifiers, not proof of identity. The current HTTP endpoints are unauthenticated: do not expose them to untrusted LAN users or use them for private/sensitive communication. Before using this prototype with real users or private content, select and verify a transport-security approach suitable for ordinary iOS/Android clients, then implement invitation-based enrollment, authentication, per-device session expiry/revocation, server-side conversation authorization and rate limits. The current HTTP API is limited to controlled testing on the local hotspot and is not suitable for sensitive communication. See ADR 0002.
+
+## 8. Human-friendly device directory and open inbox — implementation added 2026-12-22
+
+The first UUID exchange was technically functional but not usable for people. The web client now keeps UUIDs internal and uses a short numeric device address.
+
+### Device directory
+
+- On first page load, each browser installation registers its persistent internal `DeviceId` with `POST /api/devices/register`.
+- The node allocates a unique, eight-digit numeric `Code` and stores it in the existing SQLite database.
+- Re-registering the same `DeviceId` preserves its code and updates its display name.
+- `GET /api/devices/code/{code}` resolves a numeric code to the internal device identity.
+- The code is a public address on this SENTINEL node, not a password, phone number, secret, or authentication factor. It is not globally portable between different SENTINEL nodes.
+- Existing message UUIDs and the Messages table are retained; the Devices table is added with `CREATE TABLE IF NOT EXISTS`, so this is an additive startup schema change.
+
+### Inbox and multiple conversations
+
+- The client polls its own inbox and groups messages into separate one-to-one conversations.
+- A sender does not need to be in the recipient's saved contacts before sending a message.
+- Messages from an unknown sender still appear as a new conversation. The recipient can reply directly or save that sender to contacts afterward.
+- Contacts are a local convenience list; they are not an allow-list and do not control who can message the device.
+- This slice supports multiple separate one-to-one conversations. Group conversations are not implemented yet.
+
+### Current validation status
+
+- Added store tests for stable eight-digit code allocation, code lookup, display-name update and sender metadata on incoming messages.
+- These changes are committed but still require `dotnet test Sentinel.sln -c Release`, deployment to the LG V20, and two-device verification.
+- The existing HTTP prototype remains unauthenticated. Numeric codes are intentionally easy to share and must never be treated as identity proof. Rate limiting, spam controls, authenticated ownership, and secure transport remain required before untrusted/public use.
