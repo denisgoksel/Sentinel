@@ -771,3 +771,14 @@ Architecture boundaries:
 - Updated `fix-launcher.sh` to load secrets from the untracked, protected `/opt/sentinel/secrets/tls.env` file. The updater does not replace this secrets directory.
 - Added `scripts/tls/create-node-certificate.sh` and `docs/TLS-BOOTSTRAP.md`. The CA private key remains on the Mac; only the CA public certificate goes to clients and the password-protected node PFX goes to the LG V20.
 - **Not yet verified:** Mac build/test, certificate generation, iPhone Safari trust, Android browser trust, LG V20 HTTPS listener, and confirmation that LAN HTTP 8080 is unreachable. Do not enable authentication endpoints until these checks pass.
+
+
+### 2026-12-22 — Ağ kapsamı daraltıldı; TLS/relay denemesi ertelendi
+
+- Kullanıcı kararı: İlk SENTINEL sürümü yalnızca LG V20'nin yayınladığı tek hotspot kapsama alanındaki istemcilere hizmet verecek.
+- Kapsam dışı: telefonlar arası hotspot zinciri, STA+AP eşzamanlılığına dayalı repeater, genel IP forwarding, multi-hop/mesh ve otomatik relay. Root'suz Android/iOS cihazlarda bunlar varsayılan özellik olarak kabul edilmeyecek.
+- LG V20 ana sunucu + hotspot olarak kalır. Diğer cihazlar doğrudan bu hotspot'a bağlanan istemcilerdir.
+- Yerel özel CA ve her istemciye sertifika kurma yaklaşımı iptal edildi. TLS listener, TLS yapılandırması, Termux TLS secret yükleme ve TLS bootstrap dosyaları kaldırıldı.
+- API yeniden tek HTTP portu 8080'de tüm hotspot arayüzlerinde dinleyecek. Bu yalnızca kontrollü yerel ağ prototipidir; kimlik bilgileri veya hassas/özel mesajlar için kullanılmamalıdır.
+- Kimlik doğrulama ve özel mesajlaşmadan önce sıradan iOS/Android istemcilerinde kullanıcıya CA yükletmeyen, uygulanabilir bir taşıma güvenliği yöntemi ayrıca seçilip gerçek cihazlarda doğrulanacak.
+- Oluşturulmuş yerel CA/PFX dosyaları GitHub'a hiç eklenmedi. Mac'teki `~/.sentinel-tls` klasörü kullanıcı tarafından istenirse ayrıca silinebilir; repo değişikliği bu yerel dosyalara dokunmaz.
