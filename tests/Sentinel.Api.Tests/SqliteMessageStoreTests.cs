@@ -91,7 +91,7 @@ public sealed class SqliteMessageStoreTests
             var second = await store.RegisterDeviceAsync(new RegisterDeviceRequest(deviceId, "Deniz iPhone yeni"));
             var found = await store.GetDeviceByCodeAsync(first.Code);
 
-            Assert.Matches(@"^\\d{8}$", first.Code);
+            Assert.Matches(@"^\d{8}$", first.Code);
             Assert.Equal(first.Code, second.Code);
             Assert.Equal("Deniz iPhone yeni", second.DisplayName);
             Assert.Equal(deviceId, found!.DeviceId);
