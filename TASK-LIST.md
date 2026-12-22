@@ -832,7 +832,7 @@ Sprint 1'in amacı: Yeni modüllerin hepsinin kullanacağı ortak içerik altyap
 ### Sprint 1 görevleri
 
 - [x] **S1-01 — Mevcut mesajlaşma sürümünü sabitle ve regresyon testlerini tamamla (Mac doğrulaması).** Kullanıcı 2026-12-22 tarihinde LG V20/iPhone mesajlaşma akışını çalışır olarak doğruladı. MacBook Air M4 üzerinde `dotnet test Sentinel.sln -c Release` başarılı: 14 toplam, 14 başarılı, 0 başarısız, 0 atlanan. Bu, mevcut otomatik test kapsamını doğrular; yeni GitHub Actions hosted run ayrıca bekleniyor.
-- [ ] **S1-02 — SQLite yedekleme ve geri yükleme mekanizması.** Çalışan veritabanını güvenli biçimde yedekle; tutarlılık kontrolü, geri yükleme prosedürü ve açık kullanıcı onayı/koruma adımları ekle. Yedekler otomatik silinmemeli.
+- [ ] **S1-02 — SQLite yedekleme ve geri yükleme mekanizması (Mac testleri geçti; LG V20 testi bekliyor).** `SqliteDatabaseBackup` uygulandı; SQLite online backup, `PRAGMA integrity_check` ve yeni dizine aşamalı restore kullanılıyor. Kullanıcının MacBook Air M4 üzerinde çalıştırdığı Release testleri: 17/17 başarılı. LG V20 üzerinde yalnızca geçici/test verisiyle cihaz doğrulaması henüz yapılmadı. Yedekler otomatik silinmemeli.
 - [ ] **S1-03 — Ortak içerik kataloğu veri modelini tasarla ve uygula.** İçerik kimliği, tür, başlık, açıklama, kategori, etiketler, kaynak/lisans bilgisi, dosya boyutu, MIME türü, checksum, oluşturulma/eklenme zamanı ve içerik sürümü.
 - [ ] **S1-04 — Dosya depolama altyapısı.** Metadata SQLite'ta; büyük dosyalar veritabanı dışında dosya sisteminde. Depolama kökü yapılandırılabilir olmalı; dahili hafıza ve microSD yolu desteklenmeli. Dosyalar belleğe tamamen alınmadan akış/indirme yapılmalı.
 - [ ] **S1-05 — İçerik yönetimi API sözleşmesi.** Listeleme, detay, kategori, yükleme, indirme/akış ve silme davranışlarını tanımla. Kimlik doğrulama/yetkilendirme henüz tamamlanmadığı için yönetici yazma/silme uçlarını herkese açık ağa açma; güvenli yetki modeli gelene kadar bu uçları kapalı tut veya yalnızca tasarım/test seviyesinde bırak.
@@ -884,4 +884,13 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - Restore is staged into a new data directory and refuses to overwrite an existing `sentinel.db`. The operator must stop SENTINEL and switch `SENTINEL_DATA_DIR` only after verifying the staged restore.
 - Added `tests/Sentinel.Api.Tests/SqliteDatabaseBackupTests.cs` for message preservation across backup/restore and refusal to overwrite existing backup/database files.
 - Added `docs/SQLITE-BACKUP-RESTORE.md`. Backup/restore is intentionally not exposed as an HTTP endpoint because authenticated administrator authorization is not implemented.
-- **Status: implementation committed; compile/test and LG V20 disposable-data verification pending.** Do not mark S1-02 complete until the user runs the tests and the target-device test is reviewed.
+- **Mac doğrulaması başarılı:** Kullanıcı `git pull && dotnet test Sentinel.sln -c Release` çalıştırdı; restore ve Release derlemesi başarılı, xUnit 17/17 geçti (0 başarısız, 0 atlanan; test süresi 0,9 sn, toplam işlem yaklaşık 3,2 sn).
+- **Açık kalan:** LG V20 üzerinde yalnızca disposable/test verisiyle backup → integrity check → yeni dizine restore akışını doğrula. Canlı `SENTINEL_DATA_DIR` veya gerçek mesaj verisi üzerinde deneme yapma. S1-02, hedef cihaz testi tamamlanana kadar açık kalır.
+
+
+### S1-02 — Mac testleri başarılı — 2026-12-22
+
+- Kullanıcı `git pull` ile `0168af2` commit'ine güncelledi.
+- `dotnet test Sentinel.sln -c Release`: restore ve Release derlemesi başarılı; xUnit 17 toplam, 17 başarılı, 0 başarısız, 0 atlanan.
+- Test süresi 0,9 saniye; kullanıcı toplam işlem süresini yaklaşık 3,2 saniye olarak bildirdi.
+- Mac üzerindeki otomatik test doğrulaması tamamlandı. LG V20 üzerinde disposable/test verisiyle gerçek cihaz doğrulaması bekliyor; canlı veriye dokunulmayacak.
