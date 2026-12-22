@@ -142,4 +142,4 @@ Committed to `main` on 2026-12-22:
 
 ## 7. Security gate
 
-This first slice is for controlled development testing only. `SenderId` and `RecipientId` are identifiers, not proof of identity. Do not deploy it for sensitive use until enrollment, authentication, authorization, transport protection/trust bootstrap, rate limits and an end-to-end encryption/key-management design are implemented and tested.
+This first slice is for controlled development testing only. `SenderId` and `RecipientId` are identifiers, not proof of identity. The current HTTP endpoints are unauthenticated: do not expose them to untrusted LAN users or use them for private/sensitive communication. Before a pilot, implement HTTPS with a usable offline client-trust bootstrap, invitation-based enrollment, authentication, per-device session expiry/revocation, server-side conversation authorization and rate limits. HTTPS protects client-to-node transport but is not end-to-end encryption; E2EE and its key lifecycle require a separate reviewed design. See ADR 0002.
