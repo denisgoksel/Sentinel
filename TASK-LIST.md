@@ -324,7 +324,7 @@ The cache-busting query was used to avoid stale raw GitHub content. When giving 
 - [ ] **C4 — Add structured health/readiness checks.** Distinguish process alive from persistence/network readiness as components are introduced.
 - [x] **C5 — Add automated unit/integration tests** for the endpoints and core services. Initial xUnit suite passed on MacBook Air M4 on 2026-12-22; this verifies the current configuration/readiness tests, not future messaging behavior.
 - [ ] **C6 — Add version/build metadata** so the dashboard and diagnostics identify the deployed build/commit.
-- [ ] **C7 — Add SQLite only when a first durable data use case is ready.** Use migrations and a persistent location; test restart and backup/restore.
+- [ ] **C7 — Complete SQLite persistence hardening.** Initial Microsoft.Data.Sqlite store and schema initialization are committed; verify restore/build/tests, process-restart durability, backup/restore and LG V20 behavior before marking complete.
 
 ### D. First useful communication feature (single node)
 
@@ -721,6 +721,16 @@ Architecture boundaries:
 - Added `tests/Sentinel.Api.Tests/Usings.cs` with `global using Xunit;` after the first compile exposed missing xUnit namespace imports.
 - User confirmed `dotnet test Sentinel.sln -c Release` completed successfully on the MacBook Air M4 on 2026-12-22.
 - Scope of this verification: the current configuration/readiness test suite only. It does not verify the future messaging or SQLite implementation.
+
+### D6 implementation — SQLite-backed message acceptance — 2026-12-22
+
+- Added Microsoft.Data.Sqlite 10.0.0 to apps/api/Sentinel.Api.csproj.
+- Added apps/api/Persistence/SqliteMessageStore.cs; startup initializes sentinel.db in the configured SENTINEL_DATA_DIR, creates the Messages table and recipient index.
+- Added POST /api/messages: validates IDs/body, persists before acknowledgement, returns 201 for a new row, 200 for an identical retry and 409 when an existing ID is reused with a different payload.
+- Added GET /api/messages with recipient filter, optional ISO-8601 after cursor and limit 1–100 (default 50).
+- Added tests/Sentinel.Api.Tests/SqliteMessageStoreTests.cs for exact retry, conflicting payload and recipient filtering.
+- Verification pending: user must pull latest main and run restore/build/tests. API HTTP behavior, process restart durability and LG V20 compatibility are not yet verified. Do not mark D5/D6/D10 complete until those checks pass.
+- Security warning: these endpoints currently accept caller-supplied sender/recipient UUIDs without authentication or authorization. Controlled development only; do not expose to untrusted LAN users or use for sensitive communications.
 
 ### D1–D2 — İlk mesajlaşma sözleşmesi tanımlandı — 2026-12-22
 
