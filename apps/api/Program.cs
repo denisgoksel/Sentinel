@@ -149,6 +149,53 @@ app.MapGet("/api/node", (HttpContext context) =>
 });
 
 
+// Device registration gives each browser installation a short, human-friendly
+// numeric code. The code is an address, NOT a password or proof of identity.
+app.MapPost("/api/devices/register", async (RegisterDeviceRequest request, HttpContext context) =>
+{
+    if (request.DeviceId == Guid.Empty ||
+        (request.DisplayName?.Length > 32) ||
+        request.DisplayName?.Any(char.IsControl) == true)
+    {
+        return Results.ValidationProblem(new Dictionary<string, string[]>
+        {
+            ["device"] = ["A valid device UUID and a display name of at most 32 printable characters are required."]
+        });
+    }
+
+    try
+    {
+        var device = await messageStore.RegisterDeviceAsync(request, context.RequestAborted);
+        return Results.Ok(device);
+    }
+    catch (SqliteException exception)
+    {
+        logger.LogError("Device registration failed. TraceId={TraceId}; SqliteErrorCode={SqliteErrorCode}",
+            context.TraceIdentifier, exception.SqliteErrorCode);
+        return Results.Problem(title: "Device registration is temporarily unavailable.",
+            statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+});
+
+app.MapGet("/api/devices/code/{code}", async (string code, HttpContext context) =>
+{
+    if (code.Length != 8 || code.Any(character => !char.IsAsciiDigit(character)))
+        return Results.BadRequest(new { error = "invalid_device_code" });
+
+    try
+    {
+        var device = await messageStore.GetDeviceByCodeAsync(code, context.RequestAborted);
+        return device is null ? Results.NotFound(new { error = "device_not_found" }) : Results.Ok(device);
+    }
+    catch (SqliteException exception)
+    {
+        logger.LogError("Device lookup failed. TraceId={TraceId}; SqliteErrorCode={SqliteErrorCode}",
+            context.TraceIdentifier, exception.SqliteErrorCode);
+        return Results.Problem(title: "Device lookup is temporarily unavailable.",
+            statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+});
+
  // Messaging endpoints are a controlled-development prototype. SenderId and
  // RecipientId are identifiers only; authentication/authorization are not implemented.
 app.MapPost("/api/messages", async (SubmitMessageRequest request, HttpContext context) =>
