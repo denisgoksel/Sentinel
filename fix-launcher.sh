@@ -42,7 +42,7 @@ case "$ACTION" in
     rotate_log_if_needed
     write_log "SENTINEL start requested."
     echo "SENTINEL baslatiliyor..."
-    nohup proot-distro login debian -- bash -lc 'cd /opt/sentinel && if [ -f /opt/sentinel/secrets/tls.env ]; then set -a; . /opt/sentinel/secrets/tls.env; set +a; fi && exec /opt/dotnet/dotnet /opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll' </dev/null >>"$LOG_FILE" 2>&1 &
+    nohup proot-distro login debian -- bash -lc 'cd /opt/sentinel && exec /opt/dotnet/dotnet /opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll' </dev/null >>"$LOG_FILE" 2>&1 &
     echo $! > "$PID_FILE"
     for i in $(seq 1 15); do
       if curl -fsS --max-time 2 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
