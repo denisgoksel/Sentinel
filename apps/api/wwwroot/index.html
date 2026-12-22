@@ -35,6 +35,6 @@ footer{color:#7890a9;font-size:11px;line-height:1.6;margin:16px 4px 0}
 (async()=>{const state=document.querySelector('#state');try{
 const [h,n]=await Promise.all([fetch('/health',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('/api/node',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()})]);
 state.textContent='SENTINEL çevrimiçi';document.querySelector('#health').textContent=h.status==='ok'?'ÇALIŞIYOR':'BİLİNMİYOR';document.querySelector('#version').textContent=n.version||'—';document.querySelector('#port').textContent=n.port||'—';document.querySelector('#node').textContent=n.name||'—';
-const ips=[...new Set([location.hostname,...(n.addresses||[])])],box=document.querySelector('#addresses');box.replaceChildren();ips.forEach(ip=>{const a=document.createElement('a');a.className='address';a.href='http://'+ip+':'+n.port;a.textContent='http://'+ip+':'+n.port;box.appendChild(a)});
+const ips=[...new Set([location.hostname,...(n.addresses||[])])],box=document.querySelector('#addresses');box.replaceChildren();ips.forEach(ip=>{const a=document.createElement('a');a.className='address';a.href=location.protocol+'//'+ip+':'+n.port;a.textContent=location.protocol+'//'+ip+':'+n.port;box.appendChild(a)});
 }catch(e){state.textContent='Sunucu verisi alınamadı';document.querySelector('#health').textContent='BAĞLANTI HATASI';document.querySelector('#addresses').textContent='API uç noktalarına erişilemiyor.'}})();
 </script></body></html>
