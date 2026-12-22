@@ -77,7 +77,7 @@ The phone is unrooted. PRoot is a Linux userland, **not** a virtual machine, a s
 - Reliable operation with screen off, after long idle periods, or after Android kills background processes.
 - Auto-start after phone reboot.
 - Stable IP / DHCP reservation / automatic client discovery.
-- SQLite-backed message persistence is now verified on both MacBook Air M4 and LG V20, including reading a message after an API process restart on each platform. Backup/restore remains unverified.
+- SQLite-backed message persistence is verified on both MacBook Air M4 and LG V20, including reading a message after an API process restart. SQLite backup/restore is also now verified on the LG V20 using isolated disposable test data; live SENTINEL data was not touched.
 - User enrollment/authentication and message authorization are not implemented. The current HTTP message endpoints remain development-only.
 - Authenticated client-to-client messaging, attachments and message delivery acknowledgements. The current single-node HTTP storage endpoints are not a secure client experience.
 - SignalR/realtime messaging.
@@ -324,7 +324,7 @@ The cache-busting query was used to avoid stale raw GitHub content. When giving 
 - [ ] **C4 — Add structured health/readiness checks.** Distinguish process alive from persistence/network readiness as components are introduced.
 - [x] **C5 — Add automated unit/integration tests** for the endpoints and core services. The 12-test xUnit suite passed on MacBook Air M4 on 2026-12-22, including SQLite message-store tests.
 - [ ] **C6 — Add version/build metadata** so the dashboard and diagnostics identify the deployed build/commit.
-- [ ] **C7 — Complete SQLite persistence hardening.** Mac restore/build and vulnerability scan are clean; 12 tests pass; message write/read and API process-restart durability are verified on Mac and LG V20. Backup/restore, crash/power-loss behavior and longer endurance remain open.
+- [ ] **C7 — Complete SQLite persistence hardening.** Message write/read and API process-restart durability are verified on Mac and LG V20. Backup/restore implementation and isolated LG V20 backup → integrity check → staged restore are verified; 17 automated tests pass on Mac. Crash/power-loss behavior and longer endurance remain open.
 
 ### D. First useful communication feature (single node)
 
@@ -832,7 +832,7 @@ Sprint 1'in amacı: Yeni modüllerin hepsinin kullanacağı ortak içerik altyap
 ### Sprint 1 görevleri
 
 - [x] **S1-01 — Mevcut mesajlaşma sürümünü sabitle ve regresyon testlerini tamamla (Mac doğrulaması).** Kullanıcı 2026-12-22 tarihinde LG V20/iPhone mesajlaşma akışını çalışır olarak doğruladı. MacBook Air M4 üzerinde `dotnet test Sentinel.sln -c Release` başarılı: 14 toplam, 14 başarılı, 0 başarısız, 0 atlanan. Bu, mevcut otomatik test kapsamını doğrular; yeni GitHub Actions hosted run ayrıca bekleniyor.
-- [ ] **S1-02 — SQLite yedekleme ve geri yükleme mekanizması (Mac testleri geçti; LG V20 testi bekliyor).** `SqliteDatabaseBackup` uygulandı; SQLite online backup, `PRAGMA integrity_check` ve yeni dizine aşamalı restore kullanılıyor. Kullanıcının MacBook Air M4 üzerinde çalıştırdığı Release testleri: 17/17 başarılı. LG V20 üzerinde yalnızca geçici/test verisiyle cihaz doğrulaması henüz yapılmadı. Yedekler otomatik silinmemeli.
+- [x] **S1-02 — SQLite yedekleme ve geri yükleme mekanizması (Mac + LG V20 doğrulandı).** `SqliteDatabaseBackup` SQLite online backup, `PRAGMA integrity_check` ve yeni dizine aşamalı restore kullanıyor. MacBook Air M4 Release testleri 17/17 başarılı. LG V20 Debian/ARM64 üzerinde gerçek sınıfla izole `/tmp/sentinel-backup-test` veritabanında yedek oluşturma, bütünlük kontrolü, yeni dizine geri yükleme ve kayıt okuma başarılı. Canlı SENTINEL verisine dokunulmadı. Yedekler otomatik silinmemeli.
 - [ ] **S1-03 — Ortak içerik kataloğu veri modelini tasarla ve uygula.** İçerik kimliği, tür, başlık, açıklama, kategori, etiketler, kaynak/lisans bilgisi, dosya boyutu, MIME türü, checksum, oluşturulma/eklenme zamanı ve içerik sürümü.
 - [ ] **S1-04 — Dosya depolama altyapısı.** Metadata SQLite'ta; büyük dosyalar veritabanı dışında dosya sisteminde. Depolama kökü yapılandırılabilir olmalı; dahili hafıza ve microSD yolu desteklenmeli. Dosyalar belleğe tamamen alınmadan akış/indirme yapılmalı.
 - [ ] **S1-05 — İçerik yönetimi API sözleşmesi.** Listeleme, detay, kategori, yükleme, indirme/akış ve silme davranışlarını tanımla. Kimlik doğrulama/yetkilendirme henüz tamamlanmadığı için yönetici yazma/silme uçlarını herkese açık ağa açma; güvenli yetki modeli gelene kadar bu uçları kapalı tut veya yalnızca tasarım/test seviyesinde bırak.
@@ -885,7 +885,7 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - Added `tests/Sentinel.Api.Tests/SqliteDatabaseBackupTests.cs` for message preservation across backup/restore and refusal to overwrite existing backup/database files.
 - Added `docs/SQLITE-BACKUP-RESTORE.md`. Backup/restore is intentionally not exposed as an HTTP endpoint because authenticated administrator authorization is not implemented.
 - **Mac doğrulaması başarılı:** Kullanıcı `git pull && dotnet test Sentinel.sln -c Release` çalıştırdı; restore ve Release derlemesi başarılı, xUnit 17/17 geçti (0 başarısız, 0 atlanan; test süresi 0,9 sn, toplam işlem yaklaşık 3,2 sn).
-- **Açık kalan:** LG V20 üzerinde yalnızca disposable/test verisiyle backup → integrity check → yeni dizine restore akışını doğrula. Canlı `SENTINEL_DATA_DIR` veya gerçek mesaj verisi üzerinde deneme yapma. S1-02, hedef cihaz testi tamamlanana kadar açık kalır.
+- **LG V20 cihaz doğrulaması tamamlandı:** Kullanıcı, Debian/ARM64 üzerinde gerçek `SqliteDatabaseBackup` kaynak dosyasını kullanan ayrı .NET 10 test harness'ini çalıştırdı. İzole `/tmp/sentinel-backup-test/source/sentinel.db` içindeki `1|SENTINEL BACKUP TEST OK` kaydı yedeklendi, `PRAGMA integrity_check` doğrulamasından geçti, `/tmp/sentinel-backup-test/restored` dizinine geri yüklendi ve aynı kayıt geri okundu. Terminal sonucu: `BAŞARILI: Yedekleme ve geri yükleme testi geçti.` Canlı `/opt/sentinel` kurulumu ve gerçek kullanıcı verisi kullanılmadı.
 
 
 ### S1-02 — Mac testleri başarılı — 2026-12-22
@@ -893,4 +893,5 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - Kullanıcı `git pull` ile `0168af2` commit'ine güncelledi.
 - `dotnet test Sentinel.sln -c Release`: restore ve Release derlemesi başarılı; xUnit 17 toplam, 17 başarılı, 0 başarısız, 0 atlanan.
 - Test süresi 0,9 saniye; kullanıcı toplam işlem süresini yaklaşık 3,2 saniye olarak bildirdi.
-- Mac üzerindeki otomatik test doğrulaması tamamlandı. LG V20 üzerinde disposable/test verisiyle gerçek cihaz doğrulaması bekliyor; canlı veriye dokunulmayacak.
+- Mac üzerindeki otomatik test ve LG V20 üzerindeki izole cihaz doğrulaması tamamlandı. Test harness'i gerçek `SqliteDatabaseBackup.cs` dosyasını kullandı; backup oluşturma, bütünlük kontrolü, yeni dizine restore ve kayıt okuma başarılı oldu. Canlı `/opt/sentinel` kurulumu ve gerçek mesaj verisi kullanılmadı.
+- **S1-02 tamamlandı.**
