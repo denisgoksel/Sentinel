@@ -875,3 +875,13 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - xUnit sonucu: 14 toplam, 14 başarılı, 0 başarısız, 0 atlanan; toplam terminal süresi 4,7 saniye.
 - Kullanıcı mesajlaşma bölümünün cihazlar arasında çalıştığını daha önce doğruladı.
 - **S1-01 tamamlandı (Mac otomatik testleri + kullanıcı cihaz smoke doğrulaması).** GitHub Actions hosted runner sonucu ayrı takip edilecek; bu yerel doğrulama onun yerine geçmez.
+
+### S1-02 — SQLite yedekleme/geri yükleme ilk uygulaması — 2026-12-22
+
+- Added `apps/api/Persistence/SqliteDatabaseBackup.cs`.
+- Backup uses SQLite `BackupDatabase` online backup API so the snapshot is consistent with WAL-mode operation; raw `File.Copy` is explicitly avoided.
+- Backup destination files are never overwritten. `VerifyBackup` runs `PRAGMA integrity_check`.
+- Restore is staged into a new data directory and refuses to overwrite an existing `sentinel.db`. The operator must stop SENTINEL and switch `SENTINEL_DATA_DIR` only after verifying the staged restore.
+- Added `tests/Sentinel.Api.Tests/SqliteDatabaseBackupTests.cs` for message preservation across backup/restore and refusal to overwrite existing backup/database files.
+- Added `docs/SQLITE-BACKUP-RESTORE.md`. Backup/restore is intentionally not exposed as an HTTP endpoint because authenticated administrator authorization is not implemented.
+- **Status: implementation committed; compile/test and LG V20 disposable-data verification pending.** Do not mark S1-02 complete until the user runs the tests and the target-device test is reviewed.
