@@ -858,3 +858,11 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - Kullanıcı 2026-12-22 tarihinde mevcut mesajlaşma bölümünün çalıştığını doğruladı ve şimdilik kapsamını sabit tutmamızı istedi.
 - Yukarıdaki ürün modülleri ve öncelik sırası kullanıcı tarafından onaylandı.
 - Sprint 1 henüz başlamış plan durumundadır; görevler test/uygulama sonuçları görülmeden tamamlandı işaretlenmemelidir.
+
+### Sprint 1 başlangıç kaydı — 2026-12-22
+
+- Sprint 1 başlatıldı.
+- `.github/workflows/dotnet-ci.yml` eklendi. main push'larında, pull request'lerde ve manuel tetiklemede .NET 10 kurulumu, solution restore, Release test/build ve transitif paket güvenlik denetimi çalışacak.
+- CI workflow commit: `775c5121ebca7d61aef299e8397164a669947be3`.
+- GitHub Actions çalışması henüz doğrulanmadı; S1-01 otomatik test sonucu bekleniyor. Kullanıcı mevcut mesajlaşma akışının LG V20/iPhone üzerinde çalıştığını ayrıca doğruladı.
+- Sonraki teknik iş: S1-02 yedekleme/geri yükleme tasarımına geçmeden önce CI test sonucunu ve SQLite bağlantı/yaşam döngüsü varsayımlarını doğrula.
