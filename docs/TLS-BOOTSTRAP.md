@@ -70,7 +70,7 @@ ls -l "$HOME/storage/downloads"/server-*.pfx
 PFX'i Debian PRoot içine kopyala (aşağıdaki örnekte dosya adını kendi dosyanla değiştir):
 
 ```bash
-proot-distro login debian --bind "$HOME/storage/downloads:/mnt/termux-downloads" -- bash -lc '
+proot-distro login --bind "$HOME/storage/downloads:/mnt/termux-downloads" debian -- bash -lc '
 mkdir -p /opt/sentinel/secrets
 cp /mnt/termux-downloads/server-192.168.43.1.pfx /opt/sentinel/secrets/server.pfx
 chmod 600 /opt/sentinel/secrets/server.pfx
