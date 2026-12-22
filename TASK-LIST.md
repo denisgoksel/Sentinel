@@ -831,7 +831,7 @@ Sprint 1'in amacı: Yeni modüllerin hepsinin kullanacağı ortak içerik altyap
 
 ### Sprint 1 görevleri
 
-- [ ] **S1-01 — Mevcut mesajlaşma sürümünü sabitle ve regresyon testlerini tamamla.** Kullanıcı 2026-12-22 tarihinde LG V20/iPhone akışında mesajlaşmanın çalıştığını doğruladı. Otomatik testler ve mevcut sohbet/veritabanı geriye dönük uyumluluk kontrolleri ayrıca çalıştırılmalı.
+- [x] **S1-01 — Mevcut mesajlaşma sürümünü sabitle ve regresyon testlerini tamamla (Mac doğrulaması).** Kullanıcı 2026-12-22 tarihinde LG V20/iPhone mesajlaşma akışını çalışır olarak doğruladı. MacBook Air M4 üzerinde `dotnet test Sentinel.sln -c Release` başarılı: 14 toplam, 14 başarılı, 0 başarısız, 0 atlanan. Bu, mevcut otomatik test kapsamını doğrular; yeni GitHub Actions hosted run ayrıca bekleniyor.
 - [ ] **S1-02 — SQLite yedekleme ve geri yükleme mekanizması.** Çalışan veritabanını güvenli biçimde yedekle; tutarlılık kontrolü, geri yükleme prosedürü ve açık kullanıcı onayı/koruma adımları ekle. Yedekler otomatik silinmemeli.
 - [ ] **S1-03 — Ortak içerik kataloğu veri modelini tasarla ve uygula.** İçerik kimliği, tür, başlık, açıklama, kategori, etiketler, kaynak/lisans bilgisi, dosya boyutu, MIME türü, checksum, oluşturulma/eklenme zamanı ve içerik sürümü.
 - [ ] **S1-04 — Dosya depolama altyapısı.** Metadata SQLite'ta; büyük dosyalar veritabanı dışında dosya sisteminde. Depolama kökü yapılandırılabilir olmalı; dahili hafıza ve microSD yolu desteklenmeli. Dosyalar belleğe tamamen alınmadan akış/indirme yapılmalı.
@@ -857,7 +857,7 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 
 - Kullanıcı 2026-12-22 tarihinde mevcut mesajlaşma bölümünün çalıştığını doğruladı ve şimdilik kapsamını sabit tutmamızı istedi.
 - Yukarıdaki ürün modülleri ve öncelik sırası kullanıcı tarafından onaylandı.
-- Sprint 1 henüz başlamış plan durumundadır; görevler test/uygulama sonuçları görülmeden tamamlandı işaretlenmemelidir.
+- Sprint 1 başlatıldı. S1-01 Mac testleri ve kullanıcı cihaz doğrulamasıyla tamamlandı; GitHub Actions hosted run ayrıca bekleniyor. Diğer görevler açık.
 
 ### Sprint 1 başlangıç kaydı — 2026-12-22
 
@@ -866,3 +866,12 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - CI workflow commit: `775c5121ebca7d61aef299e8397164a669947be3`.
 - GitHub Actions çalışması henüz doğrulanmadı; S1-01 otomatik test sonucu bekleniyor. Kullanıcı mevcut mesajlaşma akışının LG V20/iPhone üzerinde çalıştığını ayrıca doğruladı.
 - Sonraki teknik iş: S1-02 yedekleme/geri yükleme tasarımına geçmeden önce CI test sonucunu ve SQLite bağlantı/yaşam döngüsü varsayımlarını doğrula.
+
+
+### S1-01 — Mac testleri başarılı — 2026-12-22
+
+- Kullanıcı `git pull` sonrasında `dotnet test Sentinel.sln -c Release` çalıştırdı.
+- Restore ve Release derlemesi başarılı.
+- xUnit sonucu: 14 toplam, 14 başarılı, 0 başarısız, 0 atlanan; toplam terminal süresi 4,7 saniye.
+- Kullanıcı mesajlaşma bölümünün cihazlar arasında çalıştığını daha önce doğruladı.
+- **S1-01 tamamlandı (Mac otomatik testleri + kullanıcı cihaz smoke doğrulaması).** GitHub Actions hosted runner sonucu ayrı takip edilecek; bu yerel doğrulama onun yerine geçmez.
