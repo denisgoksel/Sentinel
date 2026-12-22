@@ -27,10 +27,13 @@ builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.W
 
 builder.Services.AddSingleton<SentinelReadiness>();
 builder.Services.AddSingleton(new SqliteMessageStore(options.DataDirectory));
+builder.Services.AddSingleton(new SqliteContentCatalogStore(options.DataDirectory));
 
 var app = builder.Build();
 var messageStore = app.Services.GetRequiredService<SqliteMessageStore>();
+var contentCatalogStore = app.Services.GetRequiredService<SqliteContentCatalogStore>();
 await messageStore.InitializeAsync();
+await contentCatalogStore.InitializeAsync();
 var logger = app.Logger;
 
 app.Use(async (context, next) =>
