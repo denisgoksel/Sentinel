@@ -1,40 +1,102 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f">
-<title>SENTINEL | Yerel Acil Durum Ağı</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081321">
+<title>SENTINEL | Yerel Mesajlaşma</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#07111f;color:#edf4ff}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#1b4267 0,transparent 58%),#07111f}
-.wrap{width:min(100% - 28px,720px);margin:auto;padding:28px 0 44px}
-header{display:flex;align-items:center;gap:13px;margin-bottom:24px}.logo{width:46px;height:46px;border:1px solid #31577b;border-radius:14px;display:grid;place-items:center;background:#10243a;color:#79c7ff;font-weight:900;font-size:22px}
-.eyebrow{font-size:10px;letter-spacing:.19em;color:#83b8df;font-weight:800}h1{font-size:24px;letter-spacing:.12em;margin:3px 0}
-main{padding:24px;border:1px solid #23415e;border-radius:22px;background:linear-gradient(145deg,#122943,#0d1b2d);box-shadow:0 18px 55px #0005}
-.pill{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border-radius:999px;background:#12392f;color:#a7f3d0;font-size:13px;font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:#45e0a0;box-shadow:0 0 12px #45e0a0}
-h2{font-size:clamp(30px,8vw,42px);line-height:1.08;margin:20px 0 10px}.lead{color:#b8c9dc;line-height:1.65;margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:20px}.card{padding:16px;border:1px solid #203a54;border-radius:15px;background:#0c1b2b}.wide{grid-column:1/-1}
-.label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8da8c2}.value{font-size:21px;font-weight:750;margin-top:8px;overflow-wrap:anywhere}
-.addresses{display:grid;gap:8px;margin-top:10px}.address{display:block;padding:12px;border-radius:10px;background:#071421;color:#9bd5ff;text-decoration:none;overflow-wrap:anywhere}
-footer{color:#7890a9;font-size:11px;line-height:1.6;margin:16px 4px 0}
-@media(max-width:420px){.wrap{width:calc(100% - 20px);padding-top:18px}main{padding:18px}.card{padding:13px}.value{font-size:18px}}
-</style></head>
-<body><div class="wrap">
-<header><div class="logo">S</div><div><div class="eyebrow">OFFLINE-FIRST EMERGENCY NETWORK</div><h1>SENTINEL</h1></div></header>
-<main><div class="pill"><span class="dot"></span><span id="state">Düğüm kontrol ediliyor…</span></div>
-<h2>Yerel ağın<br>hazır olsun.</h2><p class="lead">SENTINEL bu cihazda çalışan yerel iletişim düğümüdür. Aynı Wi-Fi ağına bağlı cihazlar, internet olmadan bu sunucuya erişebilir.</p>
-<section class="grid">
-<div class="card"><div class="label">Sunucu durumu</div><div class="value" id="health">Kontrol ediliyor</div></div>
-<div class="card"><div class="label">Sürüm</div><div class="value" id="version">—</div></div>
-<div class="card"><div class="label">Port</div><div class="value" id="port">—</div></div>
-<div class="card"><div class="label">Düğüm</div><div class="value" id="node">—</div></div>
-<div class="card wide"><div class="label">Yerel erişim adresleri</div><div class="addresses" id="addresses"><span class="address">Adresler alınıyor…</span></div></div>
-</section></main>
-<footer>İlk test sürümü. Bu ekran sunucu durumunu gösterir; uçtan uca mesajlaşma ve şifreleme henüz etkin değildir.</footer>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#081321;color:#edf4ff;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,#173b5c 0,transparent 55%),#081321}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.shell{width:min(100% - 24px,760px);margin:auto;padding:22px 0 calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;margin:0 2px 18px}.logo{width:44px;height:44px;border:1px solid #31577b;border-radius:14px;display:grid;place-items:center;background:#10243a;color:#83d0ff;font-size:22px;font-weight:900}
+.brand{font-size:10px;letter-spacing:.2em;color:#8eb9db;font-weight:800}.brand-name{font-size:22px;letter-spacing:.12em;font-weight:850;margin-top:2px}
+.status{margin-left:auto;display:flex;align-items:center;gap:8px;color:#9ee8c5;font-size:12px;font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:#43dfa0;box-shadow:0 0 12px #43dfa0}.dot.off{background:#ffb86b;box-shadow:none}
+.panel{border:1px solid #24415e;border-radius:20px;background:linear-gradient(145deg,#11263c,#0d1b2c);box-shadow:0 18px 55px #0004;overflow:hidden}
+.section{padding:19px;border-bottom:1px solid #203950}.section:last-child{border-bottom:0}
+h1{font-size:23px;margin:0 0 6px}.sub{color:#9fb4ca;font-size:13px;line-height:1.55;margin:0}
+.device{display:flex;gap:10px;align-items:center;margin-top:15px;padding:12px;border-radius:13px;background:#091725;border:1px solid #1e3a54}
+.device-info{min-width:0;flex:1}.kicker{font-size:10px;letter-spacing:.13em;color:#87a5c0;text-transform:uppercase}.device-id{font-size:12px;color:#bfe4ff;overflow-wrap:anywhere;margin-top:5px;font-family:ui-monospace,monospace}
+button{border:1px solid #315878;background:#15334e;color:#dff2ff;border-radius:11px;padding:10px 12px;font-size:12px;font-weight:750}
+button:active{transform:translateY(1px)}button.primary{background:#137b70;border-color:#199b88;color:#fff}button:disabled{opacity:.55;cursor:not-allowed}
+label{display:block;font-size:11px;font-weight:750;color:#a9bfd4;margin:0 0 7px}
+input,textarea{width:100%;border:1px solid #294660;border-radius:11px;background:#081725;color:#edf6ff;padding:12px;outline:none;font-size:14px}
+input:focus,textarea:focus{border-color:#59b9ec;box-shadow:0 0 0 3px #59b9ec20}
+.peer-row{display:grid;grid-template-columns:1fr auto;gap:8px}.hint{font-size:11px;color:#829bb3;line-height:1.5;margin:8px 0 0}
+.chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.chat-head h2{font-size:16px;margin:0}.chat-head span{font-size:11px;color:#88a4bd}
+.messages{display:flex;flex-direction:column;gap:10px;min-height:180px;max-height:48vh;overflow:auto;padding:16px 19px;background:#091725}
+.empty{margin:auto;text-align:center;color:#839bb3;font-size:13px;line-height:1.6;padding:25px 10px}
+.msg{max-width:88%;padding:10px 12px;border:1px solid #29435b;border-radius:14px;background:#12263a;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.mine{align-self:flex-end;background:#10453f;border-color:#1b6b60}.msg-body{font-size:14px;line-height:1.5}.msg-meta{font-size:10px;color:#91a9bd;margin-top:6px}.mine .msg-meta{text-align:right;color:#a4d5ca}
+.composer{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end}.composer textarea{resize:vertical;min-height:46px;max-height:130px}.send{height:46px;min-width:82px}
+.notice{font-size:11px;color:#e6bd83;line-height:1.5;margin-top:12px;padding:10px 12px;border-radius:10px;background:#332719;border:1px solid #5a4328}
+.toast{min-height:18px;font-size:12px;color:#9fe6c8;margin-top:9px}
+footer{color:#718ba5;font-size:10px;line-height:1.6;text-align:center;padding:15px 10px}
+@media(max-width:460px){.shell{width:calc(100% - 16px);padding-top:14px}.section{padding:15px}.messages{padding:13px;max-height:45vh}.status{font-size:11px}.device{align-items:flex-start}.peer-row{grid-template-columns:1fr auto}.send{min-width:72px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="logo">S</div><div><div class="brand">OFFLINE-FIRST EMERGENCY NETWORK</div><div class="brand-name">SENTINEL</div></div><div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Bağlanıyor…</span></div></header>
+<main class="panel">
+<section class="section">
+<h1>Yerel mesajlaşma</h1>
+<p class="sub">Aynı Wi-Fi / hotspot ağına bağlı cihazlar arasında, internet gerektirmeden mesaj gönderip al.</p>
+<div class="device"><div class="device-info"><div class="kicker">Bu cihazın kimliği</div><div class="device-id" id="myId">Kimlik hazırlanıyor…</div></div><button id="copyId" type="button">Kopyala</button></div>
+</section>
+<section class="section">
+<label for="peerId">Mesaj göndereceğin cihazın kimliği</label>
+<div class="peer-row"><input id="peerId" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Diğer cihazın UUID kimliğini yapıştır"><button id="savePeer" type="button">Kaydet</button></div>
+<p class="hint">İki cihazda da bu sayfayı açın. Her cihaz kendi kimliğini diğer cihaza göndersin; karşı tarafın kimliğini yukarıya yapıştırıp Kaydet'e basın.</p>
+</section>
+<section class="section chat-head"><h2>Mesajlar</h2><span id="syncState">Henüz eşitlenmedi</span></section>
+<div class="messages" id="messages" aria-live="polite"><div class="empty">Sohbeti başlatmak için diğer cihazın kimliğini gir.<br>Gelen mesajlar otomatik kontrol edilir.</div></div>
+<section class="section">
+<label for="messageInput">Mesajın</label>
+<div class="composer"><textarea id="messageInput" maxlength="4000" rows="2" placeholder="Test mesajını yaz…"></textarea><button class="primary send" id="sendButton" type="button">Gönder</button></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="notice">Test sürümü: Mesajlar şu anda HTTP üzerinden gönderilir; uçtan uca şifreleme ve kimlik doğrulama henüz yoktur. Gizli veya kişisel bilgi göndermeyin.</div>
+</section>
+</main>
+<footer>SENTINEL 0.1.0 · Yerel ağ prototipi · Mesajlar bu düğümün SQLite veritabanında saklanır.</footer>
 </div>
 <script>
-(async()=>{const state=document.querySelector('#state');try{
-const [h,n]=await Promise.all([fetch('/health',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('/api/node',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()})]);
-state.textContent='SENTINEL çevrimiçi';document.querySelector('#health').textContent=h.status==='ok'?'ÇALIŞIYOR':'BİLİNMİYOR';document.querySelector('#version').textContent=n.version||'—';document.querySelector('#port').textContent=n.port||'—';document.querySelector('#node').textContent=n.name||'—';
-const ips=[...new Set([location.hostname,...(n.addresses||[])])],box=document.querySelector('#addresses');box.replaceChildren();ips.forEach(ip=>{const a=document.createElement('a');a.className='address';a.href=location.protocol+'//'+ip+':'+n.port;a.textContent=location.protocol+'//'+ip+':'+n.port;box.appendChild(a)});
-}catch(e){state.textContent='Sunucu verisi alınamadı';document.querySelector('#health').textContent='BAĞLANTI HATASI';document.querySelector('#addresses').textContent='API uç noktalarına erişilemiyor.'}})();
-</script></body></html>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const MY_KEY='sentinel.device.id.v1',PEER_KEY='sentinel.peer.id.v1',HISTORY_KEY='sentinel.chat.history.v1';
+const CONVERSATION_ID='00000000-0000-4000-8000-000000000001';
+const UUID_RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+function uuid(){if(window.crypto&&typeof crypto.randomUUID==='function')return crypto.randomUUID();return'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}
+function load(key,fallback){try{return localStorage.getItem(key)||fallback}catch{return fallback}}
+function save(key,value){try{localStorage.setItem(key,value)}catch{}}
+const myId=load(MY_KEY,uuid());save(MY_KEY,myId);
+let peerId=load(PEER_KEY,'').trim().toLowerCase();
+let history=[];try{history=JSON.parse(load(HISTORY_KEY,'[]'))||[]}catch{history=[]}
+let polling=false,lastSync=0;
+$('myId').textContent=myId;$('peerId').value=peerId;
+function toast(message,error=false){$('toast').textContent=message;$('toast').style.color=error?'#ffb4a8':'#9fe6c8'}
+function validPeer(value){return UUID_RE.test(value)&&value!==myId}
+function setStatus(online){$('statusText').textContent=online?'Sunucu çevrimiçi':'Sunucuya ulaşılamıyor';$('statusDot').classList.toggle('off',!online)}
+function persist(){history=history.slice(-150);save(HISTORY_KEY,JSON.stringify(history))}
+function visibleMessages(){return history.filter(m=>(m.senderId===myId&&m.recipientId===peerId)||(m.senderId===peerId&&m.recipientId===myId)).sort((a,b)=>new Date(a.createdAtUtc||0)-new Date(b.createdAtUtc||0))}
+function render(){const box=$('messages');box.replaceChildren();if(!validPeer(peerId)){const e=document.createElement('div');e.className='empty';e.textContent='Sohbete başlamak için diğer cihazın geçerli kimliğini gir.';box.append(e);return}
+const list=visibleMessages();if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent='Henüz mesaj yok. İlk test mesajını gönderebilirsin.';box.append(e);return}
+for(const m of list){const item=document.createElement('div');item.className='msg'+(m.senderId===myId?' mine':'');const body=document.createElement('div');body.className='msg-body';body.textContent=m.body||'';const meta=document.createElement('div');meta.className='msg-meta';const date=m.createdAtUtc?new Date(m.createdAtUtc):new Date();meta.textContent=(m.senderId===myId?'Sen':'Diğer cihaz')+' · '+date.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});item.append(body,meta);box.append(item)}box.scrollTop=box.scrollHeight}
+function merge(items){let changed=false;for(const item of items){if(!history.some(x=>x.id===item.id)){history.push(item);changed=true}}if(changed){persist();render()}}
+async function request(url,options){const response=await fetch(url,{cache:'no-store',...options});if(!response.ok){let detail='HTTP '+response.status;try{const data=await response.json();detail=data.title||data.error||detail}catch{}throw new Error(detail)}return response.status===204?null:response.json()}
+async function sync(){if(polling)return;polling=true;try{const h=await request('/health');setStatus(h.status==='ok');if(validPeer(peerId)){const incoming=await request('/api/messages?recipientId='+encodeURIComponent(myId)+'&limit=100');merge(Array.isArray(incoming)?incoming:[]);$('syncState').textContent='Son kontrol '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}else{$('syncState').textContent='Diğer cihaz bekleniyor'}lastSync=Date.now()}catch(e){setStatus(false);$('syncState').textContent='Eşitleme başarısız';if(!lastSync)toast('Sunucuya bağlanılamadı: '+e.message,true)}finally{polling=false}}
+$('copyId').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(myId);toast('Cihaz kimliği kopyalandı.')}catch{toast('Kimlik: '+myId)}});
+function savePeer(){const value=$('peerId').value.trim().toLowerCase();if(!value){peerId='';save(PEER_KEY,'');render();toast('Diğer cihazın kimliğini gir.',true);return}if(!validPeer(value)){toast('Geçerli ve bu cihazdan farklı bir UUID gir.',true);return}peerId=value;save(PEER_KEY,peerId);toast('Diğer cihaz kaydedildi. Mesajlar eşitleniyor.');render();sync()}
+$('savePeer').addEventListener('click',savePeer);
+$('peerId').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();savePeer()}});
+async function send(){const body=$('messageInput').value.trim();if(!validPeer(peerId)){toast('Önce diğer cihazın kimliğini kaydet.',true);return}if(!body){toast('Göndermek için bir mesaj yaz.',true);return}if([...body].length>4000){toast('Mesaj en fazla 4000 karakter olabilir.',true);return}
+const button=$('sendButton');button.disabled=true;toast('Mesaj gönderiliyor…');const payload={id:uuid(),conversationId:CONVERSATION_ID,senderId:myId,recipientId:peerId,body};
+try{const result=await request('/api/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});history.push({...payload,createdAtUtc:result.createdAtUtc||new Date().toISOString(),acceptedAtUtc:result.acceptedAtUtc,status:result.status||'accepted'});persist();$('messageInput').value='';render();toast('Mesaj sunucuya kaydedildi.');$('messageInput').focus();sync()}catch(e){toast('Gönderilemedi: '+e.message,true)}finally{button.disabled=false}}
+$('sendButton').addEventListener('click',send);
+$('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+render();sync();setInterval(sync,3000);
+})();
+</script>
+</body></html>
