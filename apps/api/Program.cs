@@ -3,6 +3,7 @@ using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Globalization;
+using System.Text;
 using Microsoft.Data.Sqlite;
 using Sentinel.Api.Messaging;
 using Sentinel.Api.Persistence;
@@ -152,7 +153,7 @@ app.MapPost("/api/messages", async (SubmitMessageRequest request, HttpContext co
         request.SenderId == Guid.Empty ||
         request.RecipientId == Guid.Empty ||
         string.IsNullOrWhiteSpace(request.Body) ||
-        request.Body.Length > 4000)
+        CountUnicodeScalars(request.Body) > 4000)
     {
         return Results.ValidationProblem(new Dictionary<string, string[]>
         {
@@ -266,4 +267,19 @@ static string[] GetLanAddresses()
         .Select(a => a.Address.ToString())
         .Distinct()
         .ToArray();
+}
+
+static int CountUnicodeScalars(string value)
+{
+    var count = 0;
+    foreach (var rune in value.EnumerateRunes())
+    {
+        count++;
+        if (count > 4000)
+        {
+            return count;
+        }
+    }
+
+    return count;
 }
