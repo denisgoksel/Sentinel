@@ -781,3 +781,17 @@ Architecture boundaries:
 - API yeniden tek HTTP portu 8080'de tüm hotspot arayüzlerinde dinleyecek. Bu yalnızca kontrollü yerel ağ prototipidir; kimlik bilgileri veya hassas/özel mesajlar için kullanılmamalıdır.
 - Kimlik doğrulama ve özel mesajlaşmadan önce sıradan iOS/Android istemcilerinde kullanıcıya CA yükletmeyen, uygulanabilir bir taşıma güvenliği yöntemi ayrıca seçilip gerçek cihazlarda doğrulanacak.
 - Oluşturulmuş yerel CA/PFX dosyaları GitHub'a hiç eklenmedi. Mac'teki `~/.sentinel-tls` klasörü kullanıcı tarafından istenirse ayrıca silinebilir; repo değişikliği bu yerel dosyalara dokunmaz.
+
+## 2026-12-22 — Human-friendly device codes and open multi-chat inbox
+
+- Replaced the user-facing UUID exchange with an eight-digit numeric SENTINEL code allocated by the node and persisted in SQLite `Devices`.
+- Added `POST /api/devices/register` and `GET /api/devices/code/{code}`. Re-registering the same browser/device UUID preserves its numeric code and updates its display name.
+- Extended inbox message responses with sender display name and numeric code when the sender has registered.
+- Replaced the single-peer chat page with a conversation list supporting multiple separate one-to-one chats.
+- Unknown senders are allowed to message a recipient without being saved as a contact; their messages appear as new conversations and can be replied to or saved afterward.
+- Saved contacts are a local convenience, not an allow-list. Group chats are not implemented.
+- Added SQLite tests for stable code allocation, code lookup, display-name update, and sender metadata on inbox messages.
+- Updated messaging protocol and README to describe the new model.
+- Commits include: API contracts `ccced3e`, SQLite device directory `e8b5e45`, API routes `4a75775`, messaging UI `8eb69d8`, browser compatibility fix `0758749`, store tests `dd91e6f` / regex correction `43e7343`, protocol `762c610`, README `77a8cbd`.
+- **Not yet verified:** build/test suite, update-web deployment on LG V20, existing database migration at runtime, numeric code display on both devices, add-contact lookup, unknown-sender inbox, and multi-contact conversations. Run `dotnet test Sentinel.sln -c Release` on Mac first, then deploy using the existing `update-web.sh` and verify on LG V20 + iPhone.
+- Security remains prototype-only: numeric codes are public addresses, not secrets/authentication. HTTP messaging remains unauthenticated and needs rate limits/spam controls before untrusted use.
