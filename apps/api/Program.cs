@@ -15,8 +15,25 @@ var builder = WebApplication.CreateBuilder(args);
 // Centralized, validated settings. Defaults preserve the current LG V20 setup.
 var options = SentinelOptions.Load(builder.Configuration, builder.Environment);
 builder.Logging.SetMinimumLevel(options.LogLevel);
-builder.WebHost.UseUrls($"http://0.0.0.0:{options.HttpPort}");
-builder.WebHost.ConfigureKestrel(serverOptions => serverOptions.Limits.MaxRequestBodySize = 32 * 1024);
+builder.WebHost.ConfigureKestrel(serverOptions =>
+{
+    serverOptions.Limits.MaxRequestBodySize = 32 * 1024;
+
+    if (options.HttpsEnabled)
+    {
+        // Keep the HTTP listener loopback-only for local launcher health checks.
+        // All LAN/browser traffic must use the certificate-protected HTTPS listener.
+        serverOptions.ListenLocalhost(options.HttpPort);
+        serverOptions.ListenAnyIP(options.HttpsPort, listenOptions =>
+            listenOptions.UseHttps(options.TlsCertificatePath!, options.TlsCertificatePassword));
+    }
+    else
+    {
+        // Temporary compatibility mode for the existing prototype. This is not
+        // suitable for credentials, sessions or private messaging.
+        serverOptions.ListenAnyIP(options.HttpPort);
+    }
+});
 
 // Keep framework request diagnostics quiet; SENTINEL writes a deliberately
 // limited request log below (method, path, status and duration only).
@@ -60,7 +77,7 @@ app.Use(async (context, next) =>
 });
 
 app.Lifetime.ApplicationStarted.Register(() =>
-    logger.LogInformation("SENTINEL started. Node={NodeName}; Port={Port}; Environment={Environment}; DataDirectory={DataDirectory}", options.NodeName, options.HttpPort, options.EnvironmentName, options.DataDirectory));
+    logger.LogInformation("SENTINEL started. Node={NodeName}; HttpPort={HttpPort}; HttpsEnabled={HttpsEnabled}; HttpsPort={HttpsPort}; Environment={Environment}; DataDirectory={DataDirectory}", options.NodeName, options.HttpPort, options.HttpsEnabled, options.HttpsEnabled ? options.HttpsPort : null, options.EnvironmentName, options.DataDirectory));
 
 app.Lifetime.ApplicationStopping.Register(() =>
     logger.LogInformation("SENTINEL stopping. Node={NodeName}; Port={Port}", options.NodeName, options.HttpPort));
@@ -78,13 +95,14 @@ app.MapGet("/", () =>
     return Results.Content(File.ReadAllText(indexPath), "text/html; charset=utf-8");
 });
 
-app.MapGet("/health", () => Results.Ok(new
+app.MapGet("/health", (HttpContext context) => Results.Ok(new
 {
     status = "ok",
     application = "SENTINEL",
     version = "0.1.0",
     node = options.NodeName,
-    port = options.HttpPort,
+    scheme = context.Request.Scheme,
+    port = context.Request.Host.Port ?? (context.Request.IsHttps ? options.HttpsPort : options.HttpPort),
     utc = DateTimeOffset.UtcNow
 }));
 
@@ -138,7 +156,8 @@ app.MapGet("/api/node", (HttpContext context) =>
                          !IPAddress.IsLoopback(requestedIp)
             ? requestAddress
             : null,
-        port = options.HttpPort,
+        scheme = context.Request.Scheme,
+        port = context.Request.Host.Port ?? (context.Request.IsHttps ? options.HttpsPort : options.HttpPort),
         status = "running"
     });
 });
