@@ -1,0 +1,109 @@
+using Microsoft.Data.Sqlite;
+
+namespace Sentinel.Api.Persistence;
+
+/// <summary>
+/// Creates the shared content-catalog schema in the existing SENTINEL database.
+/// This class deliberately exposes no network/API write operations; catalog CRUD
+/// and file storage are separate follow-up tasks.
+/// </summary>
+public sealed class SqliteContentCatalogStore
+{
+    private readonly string _connectionString;
+
+    public SqliteContentCatalogStore(string dataDirectory)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(dataDirectory);
+        Directory.CreateDirectory(dataDirectory);
+
+        _connectionString = new SqliteConnectionStringBuilder
+        {
+            DataSource = Path.Combine(dataDirectory, "sentinel.db"),
+            Mode = SqliteOpenMode.ReadWriteCreate,
+            Cache = SqliteCacheMode.Shared,
+            Pooling = true,
+            ForeignKeys = true
+        }.ToString();
+    }
+
+    public async Task InitializeAsync(CancellationToken cancellationToken = default)
+    {
+        await using var connection = new SqliteConnection(_connectionString);
+        await connection.OpenAsync(cancellationToken);
+
+        await using var command = connection.CreateCommand();
+        command.CommandText = """
+            CREATE TABLE IF NOT EXISTS ContentCategories (
+                Id TEXT NOT NULL PRIMARY KEY,
+                Name TEXT NOT NULL COLLATE NOCASE UNIQUE
+                    CHECK (length(trim(Name)) BETWEEN 1 AND 100),
+                Description TEXT NULL
+                    CHECK (Description IS NULL OR length(Description) <= 1000),
+                CreatedAtUtc TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS ContentItems (
+                Id TEXT NOT NULL PRIMARY KEY,
+                ContentType TEXT NOT NULL
+                    CHECK (length(trim(ContentType)) BETWEEN 1 AND 40),
+                Title TEXT NOT NULL
+                    CHECK (length(trim(Title)) BETWEEN 1 AND 200),
+                Description TEXT NULL
+                    CHECK (Description IS NULL OR length(Description) <= 4000),
+                CategoryId TEXT NULL,
+                SourceName TEXT NULL
+                    CHECK (SourceName IS NULL OR length(SourceName) <= 200),
+                SourceUri TEXT NULL
+                    CHECK (SourceUri IS NULL OR length(SourceUri) <= 2048),
+                LicenseCode TEXT NULL
+                    CHECK (LicenseCode IS NULL OR length(LicenseCode) <= 100),
+                LicenseUri TEXT NULL
+                    CHECK (LicenseUri IS NULL OR length(LicenseUri) <= 2048),
+                FileSizeBytes INTEGER NULL
+                    CHECK (FileSizeBytes IS NULL OR FileSizeBytes >= 0),
+                MimeType TEXT NULL
+                    CHECK (MimeType IS NULL OR length(MimeType) <= 255),
+                Sha256 TEXT NULL
+                    CHECK (Sha256 IS NULL OR
+                           (length(Sha256) = 64 AND Sha256 NOT GLOB '*[^0-9a-f]*')),
+                ContentVersion INTEGER NOT NULL DEFAULT 1
+                    CHECK (ContentVersion >= 1),
+                CreatedAtUtc TEXT NOT NULL,
+                AddedAtUtc TEXT NOT NULL,
+                FOREIGN KEY (CategoryId) REFERENCES ContentCategories(Id)
+                    ON DELETE SET NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS ContentTags (
+                Id TEXT NOT NULL PRIMARY KEY,
+                Name TEXT NOT NULL COLLATE NOCASE UNIQUE
+                    CHECK (length(trim(Name)) BETWEEN 1 AND 60),
+                CreatedAtUtc TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS ContentItemTags (
+                ContentId TEXT NOT NULL,
+                TagId TEXT NOT NULL,
+                CreatedAtUtc TEXT NOT NULL,
+                PRIMARY KEY (ContentId, TagId),
+                FOREIGN KEY (ContentId) REFERENCES ContentItems(Id)
+                    ON DELETE CASCADE,
+                FOREIGN KEY (TagId) REFERENCES ContentTags(Id)
+                    ON DELETE CASCADE
+            );
+
+            CREATE INDEX IF NOT EXISTS IX_ContentItems_ContentType_AddedAtUtc
+                ON ContentItems (ContentType, AddedAtUtc DESC, Id);
+
+            CREATE INDEX IF NOT EXISTS IX_ContentItems_CategoryId_AddedAtUtc
+                ON ContentItems (CategoryId, AddedAtUtc DESC, Id);
+
+            CREATE INDEX IF NOT EXISTS IX_ContentItems_Title
+                ON ContentItems (Title COLLATE NOCASE);
+
+            CREATE INDEX IF NOT EXISTS IX_ContentItemTags_TagId_ContentId
+                ON ContentItemTags (TagId, ContentId);
+            """;
+        await command.ExecuteNonQueryAsync(cancellationToken);
+    }
+}
