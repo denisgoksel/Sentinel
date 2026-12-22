@@ -17,6 +17,8 @@ public sealed class SentinelOptionsTests
 
         Assert.Equal("SENTINEL", options.NodeName);
         Assert.Equal(8080, options.HttpPort);
+        Assert.Equal(8443, options.HttpsPort);
+        Assert.False(options.HttpsEnabled);
         Assert.Equal(LogLevel.Information, options.LogLevel);
     }
 
@@ -28,7 +30,8 @@ public sealed class SentinelOptionsTests
             {
                 ["SENTINEL_NODE_NAME"] = "  TEST-NODE  ",
                 ["SENTINEL_HTTP_PORT"] = "8181",
-                ["SENTINEL_LOG_LEVEL"] = "Debug"
+                ["SENTINEL_LOG_LEVEL"] = "Debug",
+                ["SENTINEL_HTTPS_PORT"] = "8444"
             })
             .Build();
 
@@ -36,6 +39,7 @@ public sealed class SentinelOptionsTests
 
         Assert.Equal("TEST-NODE", options.NodeName);
         Assert.Equal(8181, options.HttpPort);
+        Assert.Equal(8444, options.HttpsPort);
         Assert.Equal(LogLevel.Debug, options.LogLevel);
     }
 
