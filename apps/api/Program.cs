@@ -23,7 +23,7 @@ builder.WebHost.ConfigureKestrel(serverOptions =>
     {
         // Keep the HTTP listener loopback-only for local launcher health checks.
         // All LAN/browser traffic must use the certificate-protected HTTPS listener.
-        serverOptions.ListenLocalhost(options.HttpPort);
+        serverOptions.Listen(IPAddress.Loopback, options.HttpPort);
         serverOptions.ListenAnyIP(options.HttpsPort, listenOptions =>
             listenOptions.UseHttps(options.TlsCertificatePath!, options.TlsCertificatePassword));
     }
