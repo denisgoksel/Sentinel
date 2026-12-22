@@ -1,6 +1,6 @@
 # SENTINEL Messaging — First Slice Contract
 
-- Status: Initial single-node SQLite slice verified on Mac; LG V20 and security/client work pending
+- Status: Single-node SQLite write/read and process-restart persistence verified on Mac and LG V20; backup/restore and security/client work pending
 - Date: 2026-12-22
 - Scope: single-node, text-only, local-LAN messaging foundation
 - Explicitly out of scope: user authentication, multi-node federation, SignalR, attachments, end-to-end encryption, mesh routing
@@ -126,7 +126,9 @@ Committed to `main` on 2026-12-22:
 
 **Verified on MacBook Air M4 (2026-12-22):** NuGet restore and Release build succeed; `dotnet list Sentinel.sln package --vulnerable --include-transitive` reports no vulnerable packages; all 12 xUnit tests pass; a new POST returns 201; recipient GET returns the saved message; exact retry returns 200 without a duplicate; reuse of the same ID with a changed payload returns 409; after stopping and restarting the API with the same `SENTINEL_DATA_DIR`, GET still returns the original message.
 
-**Not yet verified:** LG V20 SQLite runtime/durability, backup/restore, authenticated client-to-client messaging, delivery acknowledgements, SignalR and multi-node forwarding. This remains a controlled-development foundation, not a secure or production-ready messenger.
+**Verified on LG V20 (2026-12-22):** The deployed API passed its health check; a test message was submitted and read back through the recipient GET endpoint. After `sentinel stop` followed by `sentinel start`, the recipient GET returned HTTP 200 and the original message JSON. This verifies the phone's SQLite runtime and persistence across a normal API process restart. The phone test does not establish backup/restore, abrupt power-loss durability or long-term endurance.
+
+**Not yet verified:** backup/restore, authenticated client-to-client messaging, delivery acknowledgements, SignalR and multi-node forwarding. This remains a controlled-development foundation, not a secure or production-ready messenger.
 
 ## 6. Implementation sequence
 
@@ -136,7 +138,7 @@ Committed to `main` on 2026-12-22:
 4. Add submit and recipient-read endpoints.
 5. Add unit/integration tests for validation, duplicate retry, conflicting retry, persistence failure and recipient filtering.
 6. [x] Verify messages survive API process restart on Mac with the same persistent data directory.
-7. Repeat the same persistence/restart test on LG V20 before marking the feature device-verified.
+7. [x] Repeat the persistence/restart test on LG V20; the original message was returned after `sentinel stop` / `sentinel start` on 2026-12-22.
 
 ## 7. Security gate
 
