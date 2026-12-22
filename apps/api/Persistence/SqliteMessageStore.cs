@@ -180,4 +180,4 @@ public sealed class SqliteMessageStore
     }
 }
 
-public sealed class MessageIdConflictException : Exception;
+public sealed class MessageIdConflictException : Exception { }
