@@ -27,13 +27,13 @@ A shared Wi-Fi or LAN is an untrusted transport. Physical access to an unattende
 
 | Threat | Initial mitigation |
 |---|---|
-| Unauthorized LAN user joins | HTTPS, operator-issued single-use enrollment invitations, authenticated sessions and rate limiting |
-| Credential or session interception | HTTPS with a documented local certificate-trust bootstrap; never send secrets over HTTP |
+| Unauthorized LAN user joins | Restrict the prototype to a controlled local hotspot; later add authenticated enrollment and authorization |
+| Credential or session interception | No credentials or sensitive content in the current HTTP prototype; choose a usable transport-security model before adding them |
 | Stolen device/session | Per-device opaque sessions, hashed token storage, expiry and operator/user revocation |
 | Sender spoofing or recipient enumeration | Derive sender from authenticated principal; authorize recipient and conversation membership server-side |
 | Stolen or guessed credentials | Strong password hashing, throttling, session revocation |
 | Privilege escalation | Server-side authorization on every protected operation |
-| Message tampering in transit | TLS where provisioned; authenticated peer channels |
+| Message tampering in transit | A future verified secure transport; current HTTP prototype is not suitable for sensitive content |
 | Duplicate or replayed submissions | Stable message IDs, idempotency, timestamps and replay policy |
 | Lost connectivity | Durable queues, local outbox, retry and clear status |
 | Malicious or compromised peer | Explicit node trust, scoped credentials, revocation |
@@ -43,10 +43,10 @@ A shared Wi-Fi or LAN is an untrusted transport. Physical access to an unattende
 
 ## Security requirements before pilot
 
-- Provision HTTPS and verify certificate trust from supported iOS/Android clients without internet access.
+- Select and verify a practical transport-security approach for ordinary iOS/Android clients before adding credentials or private messaging.
 - Define the account creation and recovery process for offline conditions.
 - Implement invitation expiry/one-time consumption, password hashing, session expiry and revocation.
-- Define node enrollment, trust, revocation, and key rotation.
+- Define user enrollment, trust, revocation, and key rotation for the single-node pilot.
 - Decide whether end-to-end encryption is mandatory.
 - Specify attachment scanning, size limits, and storage quotas.
 - Define retention, deletion, and backup encryption policies.
