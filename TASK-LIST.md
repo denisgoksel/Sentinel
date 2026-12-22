@@ -865,7 +865,7 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - `.github/workflows/dotnet-ci.yml` eklendi. main push'larında, pull request'lerde ve manuel tetiklemede .NET 10 kurulumu, solution restore, Release test/build ve transitif paket güvenlik denetimi çalışacak.
 - CI workflow commit: `775c5121ebca7d61aef299e8397164a669947be3`.
 - GitHub Actions çalışması henüz doğrulanmadı; S1-01 otomatik test sonucu bekleniyor. Kullanıcı mevcut mesajlaşma akışının LG V20/iPhone üzerinde çalıştığını ayrıca doğruladı.
-- Sonraki teknik iş: S1-02 yedekleme/geri yükleme tasarımına geçmeden önce CI test sonucunu ve SQLite bağlantı/yaşam döngüsü varsayımlarını doğrula.
+- S1-02 yedekleme/geri yükleme uygulaması ve Mac/LG V20 doğrulaması daha sonraki kayıtlarla tamamlandı. Sıradaki sprint görevi S1-03 ortak içerik kataloğu veri modelidir.
 
 
 ### S1-01 — Mac testleri başarılı — 2026-12-22
