@@ -1,0 +1,129 @@
+# SENTINEL Messaging — First Slice Contract
+
+- Status: Proposed contract for implementation
+- Date: 2026-12-22
+- Scope: single-node, text-only, local-LAN messaging foundation
+- Explicitly out of scope: user authentication, multi-node federation, SignalR, attachments, end-to-end encryption, mesh routing
+
+## 1. Design rules
+
+1. A message is not accepted until its database transaction commits.
+2. `accepted` means durable on this node; it does not mean delivered to a recipient.
+3. Every client-generated message has a stable UUID. Repeating the same submission must not create a second message.
+4. Message bodies must never appear in application logs.
+5. All timestamps are UTC.
+6. The first slice is a single-node local prototype. It must not be described as secure for real emergency/private communications until identity, authorization and encryption are implemented.
+
+## 2. Minimal domain model
+
+### Message
+
+| Field | Type | Rule |
+|---|---|---|
+| Id | UUID | Client-generated stable identifier; primary key |
+| ConversationId | UUID | Required conversation identifier |
+| SenderId | UUID | Required sender identifier; temporary trusted identity is not yet implemented |
+| RecipientId | UUID | Required recipient identifier |
+| Body | string | UTF-8 text; trim only for validation, preserve submitted content |
+| CreatedAtUtc | DateTimeOffset | Server-assigned UTC timestamp |
+| AcceptedAtUtc | DateTimeOffset | Server-assigned UTC timestamp after durable acceptance |
+| Status | enum | Initially `Accepted`; delivery states are added in a later slice |
+
+The first implementation stores one direct message per recipient. Group conversations and attachments are deferred.
+
+### Idempotency
+
+- `Message.Id` is the idempotency key.
+- First submission inserts the message and returns `201 Created`.
+- A retry with the same ID and identical immutable payload returns the existing message with `200 OK`.
+- Reuse of the same ID with a different sender, recipient, conversation or body returns `409 Conflict`.
+- A database uniqueness constraint, not an in-memory check, enforces this rule.
+
+## 3. Initial HTTP contract
+
+### Submit a message
+
+`POST /api/messages`
+
+Request:
+
+```json
+{
+  "id": "8b9f35e2-4a1a-4e0d-9a1b-0f4a5a7c1001",
+  "conversationId": "6c8e9f10-1112-4131-8415-161718192021",
+  "senderId": "1c2d3e4f-5051-4234-8567-8899aabbccdd",
+  "recipientId": "9a8b7c6d-5e4f-4321-8765-43210fedcba9",
+  "body": "Buradayım, güvendeyim."
+}
+```
+
+Validation:
+- IDs must be non-empty UUIDs.
+- Body must contain non-whitespace text and be at most 4,000 UTF-8 characters.
+- Reject malformed JSON and missing fields with `400 Bad Request`.
+- Do not silently truncate content.
+
+Responses:
+- `201 Created`: new message committed.
+- `200 OK`: exact duplicate retry; return the previously accepted message.
+- `409 Conflict`: message ID already exists with a different payload.
+- `413 Payload Too Large`: request exceeds configured request/body limit.
+- `503 Service Unavailable`: persistence is unavailable; do not acknowledge acceptance.
+
+Accepted response:
+
+```json
+{
+  "id": "8b9f35e2-4a1a-4e0d-9a1b-0f4a5a7c1001",
+  "status": "accepted",
+  "createdAtUtc": "2026-12-22T08:00:00Z",
+  "acceptedAtUtc": "2026-12-22T08:00:00Z"
+}
+```
+
+### Read messages for a recipient
+
+`GET /api/messages?recipientId={uuid}&after={optional-utc-timestamp}&limit={optional-int}`
+
+- Default limit: 50; maximum: 100.
+- Stable ordering: `AcceptedAtUtc ASC, Id ASC`.
+- The endpoint returns only messages addressed to the requested recipient.
+- This endpoint is a prototype contract only; authorization must be added before exposing private conversations to untrusted LAN clients.
+
+## 4. Persistence and transaction boundary
+
+Initial store: SQLite in the configured persistent data directory, not the build directory or temporary PRoot filesystem.
+
+First schema:
+
+```sql
+CREATE TABLE Messages (
+    Id TEXT NOT NULL PRIMARY KEY,
+    ConversationId TEXT NOT NULL,
+    SenderId TEXT NOT NULL,
+    RecipientId TEXT NOT NULL,
+    Body TEXT NOT NULL,
+    CreatedAtUtc TEXT NOT NULL,
+    AcceptedAtUtc TEXT NOT NULL,
+    Status TEXT NOT NULL
+);
+
+CREATE INDEX IX_Messages_Recipient_AcceptedAt
+    ON Messages (RecipientId, AcceptedAtUtc, Id);
+```
+
+The insert and any future delivery-queue record must be committed in one transaction. The API may return `accepted` only after commit succeeds. A later migration will add a durable delivery/outbox table before background delivery is implemented.
+
+## 5. Implementation sequence
+
+1. Add SQLite provider and migration mechanism.
+2. Add validated message request/response contracts and domain entity.
+3. Add persistence service with unique-ID/idempotency behavior.
+4. Add submit and recipient-read endpoints.
+5. Add unit/integration tests for validation, duplicate retry, conflicting retry, persistence failure and recipient filtering.
+6. Verify messages survive API process restart on Mac.
+7. Repeat the same persistence/restart test on LG V20 before marking the feature device-verified.
+
+## 6. Security gate
+
+This first slice is for controlled development testing only. `SenderId` and `RecipientId` are identifiers, not proof of identity. Do not deploy it for sensitive use until enrollment, authentication, authorization, transport protection/trust bootstrap, rate limits and an end-to-end encryption/key-management design are implemented and tested.
