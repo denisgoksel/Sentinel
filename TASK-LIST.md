@@ -795,3 +795,66 @@ Architecture boundaries:
 - Commits include: API contracts `ccced3e`, SQLite device directory `e8b5e45`, API routes `4a75775`, messaging UI `8eb69d8`, browser compatibility fix `0758749`, store tests `dd91e6f` / regex correction `43e7343`, protocol `762c610`, README `77a8cbd`.
 - **Not yet verified:** build/test suite, update-web deployment on LG V20, existing database migration at runtime, numeric code display on both devices, add-contact lookup, unknown-sender inbox, and multi-contact conversations. Run `dotnet test Sentinel.sln -c Release` on Mac first, then deploy using the existing `update-web.sh` and verify on LG V20 + iPhone.
 - Security remains prototype-only: numeric codes are public addresses, not secrets/authentication. HTTP messaging remains unauthenticated and needs rate limits/spam controls before untrusted use.
+
+---
+
+# 2026-12-22 — Ürün kapsamı ve geliştirme öncelikleri (kullanıcı tarafından onaylandı)
+
+## Ürün vizyonu
+
+SENTINEL; internet/WAN erişimi olmasa da aynı yerel Wi-Fi ağına bağlı cihazların iletişim kurabildiği, bilgiye ve önceden indirilmiş içeriklere erişebildiği, afet dayanıklılığı odaklı yerel bir platformdur. İlk hedef LG V20 + hotspot + doğrudan bağlı istemcilerdir. Bu sürüm mesh, multi-hop veya telefonlar arası hotspot zinciri değildir.
+
+## Onaylanan ana modüller
+
+1. **Mesajlaşma:** Mevcut çalışan çoklu bire bir sohbet ve açık gelen kutusu korunacak. Grup sohbeti ve ekler daha sonraki geliştirmelerdir.
+2. **Wikipedia / Bilgi Merkezi:** İnternetsiz ansiklopedi arşivi, yerel arama ve makale görüntüleme. ZIM/Kiwix uyumlu arşiv biçimi değerlendirilecek.
+3. **Dijital Kütüphane:** Yönetici tarafından seçilen PDF/e-kitap/teknik dokümanlar, kategoriler, arama ve okuma deneyimi.
+4. **Pratik Bilgiler:** Tarifler, tamir videoları ve kısa dikey eğitim videoları için çevrimdışı video akışı.
+5. **Acil Durum Rehberi:** İlk yardım, deprem, yangın, temiz su, gıda güvenliği ve afet sonrası yaşam rehberleri. Tıbbi/acil içerikler güvenilir kaynaklardan seçilecek ve gerektiğinde uzman incelemesi not edilecek.
+6. **Çevrimdışı Haritalar:** İndirilebilir bölgesel harita paketleri, önemli noktalar ve çevrimdışı rota/konum görüntüleme. Harita verisi ve lisans koşulları doğrulanacak.
+7. **Topluluk Panosu:** Yerel duyurular, yardım talepleri, ihtiyaç listeleri ve gönüllü bildirimleri.
+8. **Dosya Paylaşımı:** Aynı SENTINEL ağına bağlı cihazlar arasında dosya yükleme/indirme ve ortak dosya havuzu.
+9. **Yönetim Merkezi:** İçerik paketlerini, kategorileri, depolamayı ve sistem sağlığını yönetme.
+
+## Öncelik ve bağımlılık sırası
+
+- **P0 — Çalışan sistemi güvenceye al:** Mesajlaşma sürümünü koru; regresyon testleri, veritabanı yedekleme/geri yükleme ve sağlık kontrolleri.
+- **P1 — Ortak altyapı:** Tek içerik kataloğu, metadata/kategori/etiket modeli, dosya depolama soyutlaması, microSD/dahili depolama seçimi, diskten akış/indirme, arama temeli, önbellek ve sistem depolama ölçümü.
+- **P2 — İlk bilgi ürünleri:** Wikipedia arşivi ve arama; PDF kütüphanesi; temel acil durum rehberi.
+- **P3 — Büyük medya/coğrafi veri:** Çevrimdışı haritalar ve pratik kısa video akışı.
+- **P4 — Topluluk ve paylaşım:** Topluluk panosu ve dosya paylaşımı; mesajlaşma iyileştirmeleri.
+- **P5 — Olgunlaştırma:** Yönetim arayüzü, güncelleme/senkronizasyon, kimlik/yetki, kötüye kullanım koruması, performans ve dayanıklılık testleri.
+
+## Sprint 1 — Güvenli temel ve ortak içerik altyapısı
+
+Sprint 1'in amacı: Yeni modüllerin hepsinin kullanacağı ortak içerik altyapısını kurmak; mevcut mesajlaşmayı bozmamak.
+
+### Sprint 1 görevleri
+
+- [ ] **S1-01 — Mevcut mesajlaşma sürümünü sabitle ve regresyon testlerini tamamla.** Kullanıcı 2026-12-22 tarihinde LG V20/iPhone akışında mesajlaşmanın çalıştığını doğruladı. Otomatik testler ve mevcut sohbet/veritabanı geriye dönük uyumluluk kontrolleri ayrıca çalıştırılmalı.
+- [ ] **S1-02 — SQLite yedekleme ve geri yükleme mekanizması.** Çalışan veritabanını güvenli biçimde yedekle; tutarlılık kontrolü, geri yükleme prosedürü ve açık kullanıcı onayı/koruma adımları ekle. Yedekler otomatik silinmemeli.
+- [ ] **S1-03 — Ortak içerik kataloğu veri modelini tasarla ve uygula.** İçerik kimliği, tür, başlık, açıklama, kategori, etiketler, kaynak/lisans bilgisi, dosya boyutu, MIME türü, checksum, oluşturulma/eklenme zamanı ve içerik sürümü.
+- [ ] **S1-04 — Dosya depolama altyapısı.** Metadata SQLite'ta; büyük dosyalar veritabanı dışında dosya sisteminde. Depolama kökü yapılandırılabilir olmalı; dahili hafıza ve microSD yolu desteklenmeli. Dosyalar belleğe tamamen alınmadan akış/indirme yapılmalı.
+- [ ] **S1-05 — İçerik yönetimi API sözleşmesi.** Listeleme, detay, kategori, yükleme, indirme/akış ve silme davranışlarını tanımla. Kimlik doğrulama/yetkilendirme henüz tamamlanmadığı için yönetici yazma/silme uçlarını herkese açık ağa açma; güvenli yetki modeli gelene kadar bu uçları kapalı tut veya yalnızca tasarım/test seviyesinde bırak.
+- [ ] **S1-06 — Sistem/depolama sağlık bilgisi.** Toplam/boş/kullanılan alanı, aktif depolama kökünü, içerik sayısını ve servis durumunu salt-okunur olarak raporla.
+- [ ] **S1-07 — İçerik altyapısı testleri.** Metadata CRUD, checksum doğrulama, depolama kökü seçimi, büyük dosyada akış, eksik dosya ve hata/geri alma senaryoları.
+
+### Sprint 1 kabul kriterleri
+
+- Mevcut mesajlaşma API/UI ve kalıcı mesajlar regresyona uğramaz.
+- SQLite yedeği alınabilir ve temiz bir test ortamına geri yüklenebilir; gerçek kullanıcı verisi silinmez.
+- Küçük metadata SQLite'ta, büyük medya dosyaları dosya sisteminde tutulur.
+- Depolama dizini yapılandırılabilir ve microSD'ye yönlendirilebilir; microSD çıkarılmışsa kontrollü hata verilir.
+- Büyük dosyalar RAM'e tamamen yüklenmeden aktarılabilir.
+- Yönetici yazma/silme işlemleri kimlik doğrulama/yetkilendirme olmadan ağ istemcilerine açılmaz.
+- Yeni altyapı için otomatik testler geçer; LG V20 üzerinde yapılmamış testler açıkça “bekliyor” olarak kalır.
+
+### Sprint 1 dışı
+
+Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, dikey video UI, topluluk panosu, grup sohbeti ve multi-hop/mesh bu sprintte uygulanmayacak. Bunlar ortak altyapı doğrulandıktan sonra ilgili sprintlerde ele alınacak.
+
+## Durum notu
+
+- Kullanıcı 2026-12-22 tarihinde mevcut mesajlaşma bölümünün çalıştığını doğruladı ve şimdilik kapsamını sabit tutmamızı istedi.
+- Yukarıdaki ürün modülleri ve öncelik sırası kullanıcı tarafından onaylandı.
+- Sprint 1 henüz başlamış plan durumundadır; görevler test/uygulama sonuçları görülmeden tamamlandı işaretlenmemelidir.
