@@ -1,8 +1,10 @@
 #!/data/data/com.termux/files/usr/bin/bash
+# SENTINEL one-command diagnostics + message API test for Termux / LG V20.
 set -u
 export PROOT_NO_SECCOMP=1
 
-BASE_URL="http://127.0.0.1:8080"
+BASE_URL="${SENTINEL_URL:-http://127.0.0.1:8080}"
+STATE_FILE="$HOME/.sentinel-message-test.env"
 TMP_FILE="$(mktemp)"
 HEADERS_FILE="$(mktemp)"
 trap 'rm -f "$TMP_FILE" "$HEADERS_FILE"' EXIT
@@ -10,100 +12,183 @@ trap 'rm -f "$TMP_FILE" "$HEADERS_FILE"' EXIT
 PASS=0
 FAIL=0
 WARN=0
+MODE="${1:---all}"
 
 pass() { printf '  [PASS] %s\n' "$1"; PASS=$((PASS + 1)); }
 fail() { printf '  [FAIL] %s\n' "$1"; FAIL=$((FAIL + 1)); }
 warn() { printf '  [WARN] %s\n' "$1"; WARN=$((WARN + 1)); }
 
-request() {
+http_get() {
   local path="$1"
-  local headers_file="$2"
   local code
-  code="$(curl -sS --max-time 4 -D "$headers_file" -o "$TMP_FILE" -w '%{http_code}' "$BASE_URL$path" 2>/dev/null)" || code="000"
+  code="$(curl -sS --max-time 8 -D "$HEADERS_FILE" -o "$TMP_FILE" -w '%{http_code}' "$BASE_URL$path" 2>/dev/null)" || code="000"
   printf '%s' "$code"
 }
 
-echo "========================================"
-echo " SENTINEL READ-ONLY SMOKE TEST"
-echo "========================================"
+http_post() {
+  local json="$1"
+  local code
+  code="$(curl -sS --max-time 8 -D "$HEADERS_FILE" -o "$TMP_FILE" -w '%{http_code}' \
+    -X POST "$BASE_URL/api/messages" -H 'Content-Type: application/json' --data "$json" 2>/dev/null)" || code="000"
+  printf '%s' "$code"
+}
+
+show_result() {
+  printf 'HTTP %s\n' "$1"
+  cat "$TMP_FILE" 2>/dev/null || true
+  printf '\n'
+}
+
+echo "================================================"
+echo " SENTINEL - LG V20 TEK KOMUT TESTI"
+echo "================================================"
 echo "Adres: $BASE_URL"
-echo "Not: Bu test servisi durdurmaz veya degistirmez."
 echo
 
+if [ "$MODE" = "--help" ] || [ "$MODE" = "-h" ]; then
+  echo "Kullanim:"
+  echo "  bash test-com.sh                 Saglik + mesaj API testleri"
+  echo "  bash test-com.sh --verify-persistence  Yeniden baslatma sonrasi kaydi kontrol et"
+  echo "  bash test-com.sh --smoke          Yalnizca salt-okunur saglik testi"
+  exit 0
+fi
+
 echo "[1] Termux process kontrolu"
-PROCESS_LINES="$(ps -ef | awk 'index($0, "/opt/dotnet/dotnet /opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll") && index($0, "/usr/bin/proot") == 0 && index($0, "awk") == 0 {print}')"
+PROCESS_LINES="$(ps -ef 2>/dev/null | awk 'index($0, "/opt/dotnet/dotnet /opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll") && index($0, "/usr/bin/proot") == 0 && index($0, "awk") == 0 {print}')"
 if [ -n "$PROCESS_LINES" ]; then
   printf '%s\n' "$PROCESS_LINES"
   pass ".NET uygulama sureci gorunuyor"
 else
-  warn ".NET sureci ps cikisinda bulunamadi; HTTP kontrolleri asil saglik gostergesidir"
+  warn ".NET sureci ps cikisinda bulunamadi; HTTP saglik kontrolu esas alinacak"
 fi
 echo
 
 echo "[2] GET /health"
-CODE="$(request "/health" "$HEADERS_FILE")"
+CODE="$(http_get "/health")"
 if [ "$CODE" = "200" ] && grep -q '"status":"ok"' "$TMP_FILE" && grep -q '"application":"SENTINEL"' "$TMP_FILE"; then
-  cat "$TMP_FILE"
-  pass "/health HTTP 200 ve beklenen JSON"
+  cat "$TMP_FILE"; echo
+  pass "/health HTTP 200"
 else
-  echo "HTTP: $CODE"
-  cat "$TMP_FILE" 2>/dev/null || true
-  fail "/health yaniti beklenen bicimde degil"
+  show_result "$CODE"
+  fail "/health basarisiz"
 fi
 echo
 
 echo "[3] GET /api/node"
-CODE="$(request "/api/node" "$HEADERS_FILE")"
+CODE="$(http_get "/api/node")"
 if [ "$CODE" = "200" ] && grep -q '"name":"SENTINEL"' "$TMP_FILE" && grep -q '"status":"running"' "$TMP_FILE"; then
-  cat "$TMP_FILE"
-  pass "/api/node HTTP 200 ve dugum bilgisi gecerli"
+  cat "$TMP_FILE"; echo
+  pass "/api/node HTTP 200"
 else
-  echo "HTTP: $CODE"
-  cat "$TMP_FILE" 2>/dev/null || true
-  fail "/api/node yaniti beklenen bicimde degil"
+  show_result "$CODE"
+  fail "/api/node basarisiz"
 fi
 echo
 
-echo "[4] GET / (dashboard)"
-CODE="$(request "/" "$HEADERS_FILE")"
+echo "[4] Dashboard"
+CODE="$(http_get "/")"
 CONTENT_TYPE="$(awk 'tolower($1) == "content-type:" {sub(/\r$/, ""); print; exit}' "$HEADERS_FILE")"
 if [ "$CODE" = "200" ] && printf '%s' "$CONTENT_TYPE" | grep -qi 'text/html' && grep -qi 'SENTINEL' "$TMP_FILE"; then
-  echo "HTTP: $CODE"
-  echo "$CONTENT_TYPE"
-  pass "Ana sayfa HTML olarak sunuluyor ve SENTINEL isareti var"
+  pass "Dashboard HTML HTTP 200"
 else
-  echo "HTTP: $CODE"
-  echo "${CONTENT_TYPE:-Content-Type bulunamadi}"
-  fail "Ana sayfa HTTP/Content-Type/HTML kontrolunden gecemedi"
+  show_result "$CODE"
+  fail "Dashboard kontrolu basarisiz"
 fi
 echo
 
-echo "[5] Debian dagitimindaki arayuz dosyasi"
-if proot-distro login debian -- test -s /opt/sentinel/wwwroot/index.html >/dev/null 2>&1; then
-  pass "/opt/sentinel/wwwroot/index.html mevcut ve bos degil"
-else
-  fail "Debian icinde /opt/sentinel/wwwroot/index.html bulunamadi"
-fi
-echo
+if [ "$MODE" = "--smoke" ]; then
+  echo "Salt-okunur smoke test modu: mesaj yazma testleri atlandi."
+elif [ "$MODE" = "--verify-persistence" ]; then
+  echo "[5] SQLite yeniden baslatma sonrasi kalicilik"
+  if [ ! -s "$STATE_FILE" ]; then
+    fail "Test kaydi bulunamadi. Once 'bash test-com.sh' calistir."
+  else
+    # Dosya sadece bu scriptin UUID ve sabit test metni degerlerini icerir.
+    . "$STATE_FILE"
+    CODE="$(http_get "/api/messages?recipientId=$RECIPIENT")"
+    if [ "$CODE" = "200" ] && grep -q "$MSG_ID" "$TMP_FILE" && grep -q 'SENTINEL LG V20 persistence test' "$TMP_FILE"; then
+      cat "$TMP_FILE"; echo
+      pass "Mesaj, sunucu yeniden baslatildiktan sonra SQLite'tan okundu"
+    else
+      show_result "$CODE"
+      fail "Kayit yeniden baslatma sonrasi bulunamadi"
+    fi
+  fi
+elif [ "$MODE" = "--all" ]; then
+  echo "[5] Mesaj olusturma ve SQLite yazma"
+  CONV="$(cat /proc/sys/kernel/random/uuid)"
+  SENDER="$(cat /proc/sys/kernel/random/uuid)"
+  RECIPIENT="$(cat /proc/sys/kernel/random/uuid)"
+  MSG_ID="$(cat /proc/sys/kernel/random/uuid)"
+  MESSAGE="SENTINEL LG V20 persistence test"
+  umask 077
+  printf 'CONV=%s\nSENDER=%s\nRECIPIENT=%s\nMSG_ID=%s\n' "$CONV" "$SENDER" "$RECIPIENT" "$MSG_ID" > "$STATE_FILE"
 
-echo "[6] Launcher PID dosyasi (bilgi)"
-if [ -s "$HOME/.sentinel-proot.pid" ]; then
-  printf 'PID dosyasi: '
-  cat "$HOME/.sentinel-proot.pid"
-else
-  echo "PID dosyasi yok veya bos (tek basina servis hatasi sayilmaz)."
-fi
-echo
+  JSON="{\"id\":\"$MSG_ID\",\"conversationId\":\"$CONV\",\"senderId\":\"$SENDER\",\"recipientId\":\"$RECIPIENT\",\"body\":\"$MESSAGE\"}"
+  CODE="$(http_post "$JSON")"
+  if [ "$CODE" = "201" ]; then
+    show_result "$CODE"
+    pass "Ilk mesaj 201 Created"
+  else
+    show_result "$CODE"
+    fail "Ilk mesaj gonderilemedi"
+  fi
+  echo
 
-echo "========================================"
+  echo "[6] Alici mesajini okuyabiliyor mu?"
+  CODE="$(http_get "/api/messages?recipientId=$RECIPIENT")"
+  if [ "$CODE" = "200" ] && grep -q "$MSG_ID" "$TMP_FILE" && grep -q "$MESSAGE" "$TMP_FILE"; then
+    cat "$TMP_FILE"; echo
+    pass "GET mesaj listesi kaydi dondurdu"
+  else
+    show_result "$CODE"
+    fail "Mesaj GET sonucunda bulunamadi"
+  fi
+  echo
+
+  echo "[7] Ayni mesaji tekrar gonder (idempotency)"
+  CODE="$(http_post "$JSON")"
+  if [ "$CODE" = "200" ]; then
+    show_result "$CODE"
+    pass "Ayni mesaj tekrari 200 OK"
+  else
+    show_result "$CODE"
+    fail "Ayni mesaj tekrari 200 donmedi"
+  fi
+  echo
+
+  echo "[8] Ayni ID, farkli icerik (conflict)"
+  CONFLICT_JSON="{\"id\":\"$MSG_ID\",\"conversationId\":\"$CONV\",\"senderId\":\"$SENDER\",\"recipientId\":\"$RECIPIENT\",\"body\":\"SENTINEL conflict test\"}"
+  CODE="$(http_post "$CONFLICT_JSON")"
+  if [ "$CODE" = "409" ]; then
+    show_result "$CODE"
+    pass "Farkli icerik 409 Conflict"
+  else
+    show_result "$CODE"
+    fail "Farkli icerik icin 409 bekleniyordu"
+  fi
+  echo
+  echo "Test kimlikleri korundu: $STATE_FILE"
+  echo "Sunucuyu yeniden baslatinca kalicilik kontrolu icin:"
+  echo "  sentinel stop"
+  echo "  sentinel start"
+  echo "  bash ~/test-com.sh --verify-persistence"
+else
+  echo "Bilinmeyen secenek: $MODE"
+  echo "Yardim icin: bash test-com.sh --help"
+  exit 2
+fi
+
+echo
+echo "================================================"
 printf 'SONUC: %s PASS | %s FAIL | %s WARN\n' "$PASS" "$FAIL" "$WARN"
 if [ "$FAIL" -eq 0 ]; then
-  echo "SMOKE TEST: BASARILI"
+  echo "TEST: BASARILI"
   EXIT_CODE=0
 else
-  echo "SMOKE TEST: BASARISIZ"
+  echo "TEST: BASARISIZ"
   EXIT_CODE=1
 fi
-echo "========================================"
-echo "Ciktinin tamamini ChatGPT'ye gonder."
+echo "Tum ciktiyi ChatGPT'ye gonderebilirsin."
+echo "================================================"
 exit "$EXIT_CODE"
