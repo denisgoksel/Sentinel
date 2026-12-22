@@ -833,7 +833,7 @@ Sprint 1'in amacı: Yeni modüllerin hepsinin kullanacağı ortak içerik altyap
 
 - [x] **S1-01 — Mevcut mesajlaşma sürümünü sabitle ve regresyon testlerini tamamla (Mac doğrulaması).** Kullanıcı 2026-12-22 tarihinde LG V20/iPhone mesajlaşma akışını çalışır olarak doğruladı. MacBook Air M4 üzerinde `dotnet test Sentinel.sln -c Release` başarılı: 14 toplam, 14 başarılı, 0 başarısız, 0 atlanan. Bu, mevcut otomatik test kapsamını doğrular; yeni GitHub Actions hosted run ayrıca bekleniyor.
 - [x] **S1-02 — SQLite yedekleme ve geri yükleme mekanizması (Mac + LG V20 doğrulandı).** `SqliteDatabaseBackup` SQLite online backup, `PRAGMA integrity_check` ve yeni dizine aşamalı restore kullanıyor. MacBook Air M4 Release testleri 17/17 başarılı. LG V20 Debian/ARM64 üzerinde gerçek sınıfla izole `/tmp/sentinel-backup-test` veritabanında yedek oluşturma, bütünlük kontrolü, yeni dizine geri yükleme ve kayıt okuma başarılı. Canlı SENTINEL verisine dokunulmadı. Yedekler otomatik silinmemeli.
-- [ ] **S1-03 — Ortak içerik kataloğu veri modelini tasarla ve uygula.** İçerik kimliği, tür, başlık, açıklama, kategori, etiketler, kaynak/lisans bilgisi, dosya boyutu, MIME türü, checksum, oluşturulma/eklenme zamanı ve içerik sürümü.
+- [ ] **S1-03 — Ortak içerik kataloğu veri modelini tasarla ve uygula (kodlandı; test doğrulaması bekliyor).** `ContentItems`, `ContentCategories`, `ContentTags` ve `ContentItemTags` şemaları; içerik kimliği/türü, başlık/açıklama, kategori/etiket, kaynak/lisans, dosya boyutu, MIME, SHA-256, içerik sürümü ve UTC zaman alanları eklendi. `docs/CONTENT-CATALOG.md` tasarım sınırlarını açıklar. Mac Release testleri ve mevcut mesajlaşma regresyonu kullanıcı tarafından doğrulanana kadar görev açık kalır.
 - [ ] **S1-04 — Dosya depolama altyapısı.** Metadata SQLite'ta; büyük dosyalar veritabanı dışında dosya sisteminde. Depolama kökü yapılandırılabilir olmalı; dahili hafıza ve microSD yolu desteklenmeli. Dosyalar belleğe tamamen alınmadan akış/indirme yapılmalı.
 - [ ] **S1-05 — İçerik yönetimi API sözleşmesi.** Listeleme, detay, kategori, yükleme, indirme/akış ve silme davranışlarını tanımla. Kimlik doğrulama/yetkilendirme henüz tamamlanmadığı için yönetici yazma/silme uçlarını herkese açık ağa açma; güvenli yetki modeli gelene kadar bu uçları kapalı tut veya yalnızca tasarım/test seviyesinde bırak.
 - [ ] **S1-06 — Sistem/depolama sağlık bilgisi.** Toplam/boş/kullanılan alanı, aktif depolama kökünü, içerik sayısını ve servis durumunu salt-okunur olarak raporla.
@@ -895,3 +895,14 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - Test süresi 0,9 saniye; kullanıcı toplam işlem süresini yaklaşık 3,2 saniye olarak bildirdi.
 - Mac üzerindeki otomatik test ve LG V20 üzerindeki izole cihaz doğrulaması tamamlandı. Test harness'i gerçek `SqliteDatabaseBackup.cs` dosyasını kullandı; backup oluşturma, bütünlük kontrolü, yeni dizine restore ve kayıt okuma başarılı oldu. Canlı `/opt/sentinel` kurulumu ve gerçek mesaj verisi kullanılmadı.
 - **S1-02 tamamlandı.**
+
+
+### S1-03 — Ortak içerik kataloğu ilk şema uygulaması — 2026-12-22
+
+- Added `apps/api/ContentCatalog/ContentCatalogItem.cs` with typed records for catalog items, categories and tags.
+- Added `apps/api/Persistence/SqliteContentCatalogStore.cs`. It creates normalized `ContentItems`, `ContentCategories`, `ContentTags` and `ContentItemTags` tables in the existing `sentinel.db`, with indexes, foreign keys and basic metadata constraints.
+- API startup initializes the catalog schema after the existing message store. Existing Messages and Devices tables are not altered.
+- Added `docs/CONTENT-CATALOG.md` describing field semantics, indexes, relationships and deliberate scope boundaries.
+- Added `tests/Sentinel.Api.Tests/SqliteContentCatalogStoreTests.cs` for table/index creation, coexistence with messaging schema, idempotency, constraints and category/tag relationships.
+- No public catalog API, file upload, storage path or binary file handling was added. These remain S1-04/S1-05 work and security-gated.
+- **Verification pending:** user must run `dotnet test Sentinel.sln -c Release` on MacBook Air M4 and report the complete result. If successful, deploy to LG V20 only after review and verify startup against the existing database; preserve all existing message/device records.
