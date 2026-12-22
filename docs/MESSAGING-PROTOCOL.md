@@ -1,6 +1,6 @@
 # SENTINEL Messaging — First Slice Contract
 
-- Status: Proposed contract for implementation
+- Status: Initial implementation committed; build, test and runtime verification pending
 - Date: 2026-12-22
 - Scope: single-node, text-only, local-LAN messaging foundation
 - Explicitly out of scope: user authentication, multi-node federation, SignalR, attachments, end-to-end encryption, mesh routing
@@ -114,7 +114,19 @@ CREATE INDEX IX_Messages_Recipient_AcceptedAt
 
 The insert and any future delivery-queue record must be committed in one transaction. The API may return `accepted` only after commit succeeds. A later migration will add a durable delivery/outbox table before background delivery is implemented.
 
-## 5. Implementation sequence
+## 5. Current implementation status
+
+Committed to `main` on 2026-12-22:
+- `Microsoft.Data.Sqlite` 10.0.0 provider added to the API project.
+- Startup creates the configured data directory and initializes `sentinel.db`, the `Messages` table and recipient index.
+- `POST /api/messages` validates required UUIDs and a 1–4,000 Unicode-scalar body, persists before acknowledging, returns 201 for a new message, 200 for an identical retry, and 409 for a conflicting reuse of the ID.
+- `GET /api/messages` reads a recipient's messages with optional ISO-8601 cursor and bounded page size.
+- SQLite storage errors return 503; logs include only trace/error metadata, never message content.
+- Automated store tests cover exact retry, conflicting payload and recipient filtering.
+
+**Not yet verified:** NuGet restore, compile, test execution, API HTTP behavior, process-restart durability, Mac runtime behavior and LG V20 compatibility. Treat this as implementation-in-progress, not a completed or secure messaging feature.
+
+## 6. Implementation sequence
 
 1. Add SQLite provider and migration mechanism.
 2. Add validated message request/response contracts and domain entity.
@@ -124,6 +136,6 @@ The insert and any future delivery-queue record must be committed in one transac
 6. Verify messages survive API process restart on Mac.
 7. Repeat the same persistence/restart test on LG V20 before marking the feature device-verified.
 
-## 6. Security gate
+## 7. Security gate
 
 This first slice is for controlled development testing only. `SenderId` and `RecipientId` are identifiers, not proof of identity. Do not deploy it for sensitive use until enrollment, authentication, authorization, transport protection/trust bootstrap, rate limits and an end-to-end encryption/key-management design are implemented and tested.
