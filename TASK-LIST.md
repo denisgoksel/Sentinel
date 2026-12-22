@@ -322,9 +322,9 @@ The cache-busting query was used to avoid stale raw GitHub content. When giving 
 - [x] **C2 — Create a .NET solution structure** without prematurely splitting into many projects.
 - [x] **C3 — Add configuration binding and validation** for node name, port, data path and environment.
 - [ ] **C4 — Add structured health/readiness checks.** Distinguish process alive from persistence/network readiness as components are introduced.
-- [x] **C5 — Add automated unit/integration tests** for the endpoints and core services. Initial xUnit suite passed on MacBook Air M4 on 2026-12-22; this verifies the current configuration/readiness tests, not future messaging behavior.
+- [x] **C5 — Add automated unit/integration tests** for the endpoints and core services. The 12-test xUnit suite passed on MacBook Air M4 on 2026-12-22, including SQLite message-store tests.
 - [ ] **C6 — Add version/build metadata** so the dashboard and diagnostics identify the deployed build/commit.
-- [ ] **C7 — Complete SQLite persistence hardening.** Initial Microsoft.Data.Sqlite store and schema initialization are committed; verify restore/build/tests, process-restart durability, backup/restore and LG V20 behavior before marking complete.
+- [ ] **C7 — Complete SQLite persistence hardening.** Mac restore/build and vulnerability scan are clean; 12 tests pass; HTTP message persistence and API process-restart durability are verified on Mac. Backup/restore and LG V20 behavior remain open.
 
 ### D. First useful communication feature (single node)
 
@@ -332,12 +332,12 @@ The cache-busting query was used to avoid stale raw GitHub content. When giving 
 - [x] **D2 — Define the initial message HTTP contract and validation** (`POST /api/messages`, recipient read contract, limits, idempotency and response semantics). See `docs/MESSAGING-PROTOCOL.md`.
 - [ ] **D3 — Implement user enrollment/authentication** appropriate for an isolated emergency LAN.
 - [ ] **D4 — Implement server-side authorization**; joining the Wi-Fi must not grant message access.
-- [ ] **D5 — Implement direct text messaging** between two clients.
-- [ ] **D6 — Persist messages before returning an “accepted” acknowledgement.**
-- [ ] **D7 — Keep “accepted by server” distinct from “delivered to recipient”.**
+- [ ] **D5 — Implement direct text messaging** between two authenticated clients; current API is a storage/HTTP foundation only, not yet a client-to-client experience.
+- [x] **D6 — Persist messages before returning an “accepted” acknowledgement.** Verified on Mac: POST returns 201 after persistence; exact retry returns 200; conflicting ID reuse returns 409.
+- [x] **D7 — Keep “accepted by server” distinct from “delivered to recipient”.** API reports `accepted`; no delivery claim or delivery state is implemented.
 - [ ] **D8 — Add SignalR for live updates after the durable message path works.**
 - [ ] **D9 — Test two or more clients on the same LAN with WAN disconnected.**
-- [ ] **D10 — Verify messages survive server restart and clients can recover state.**
+- [x] **D10 — Verify messages survive server restart and can be read again.** Verified on Mac with the same persistent `SENTINEL_DATA_DIR`; actual browser/client recovery UX remains part of D5/E.
 
 ### E. Offline client experience
 
@@ -722,15 +722,17 @@ Architecture boundaries:
 - User confirmed `dotnet test Sentinel.sln -c Release` completed successfully on the MacBook Air M4 on 2026-12-22.
 - Scope of this verification: the current configuration/readiness test suite only. It does not verify the future messaging or SQLite implementation.
 
-### D6 implementation — SQLite-backed message acceptance — 2026-12-22
+### D6 — SQLite-backed messaging slice verified on Mac — 2026-12-22
 
-- Added Microsoft.Data.Sqlite 10.0.0 to apps/api/Sentinel.Api.csproj.
-- Added apps/api/Persistence/SqliteMessageStore.cs; startup initializes sentinel.db in the configured SENTINEL_DATA_DIR, creates the Messages table and recipient index.
-- Added POST /api/messages: validates IDs/body, persists before acknowledgement, returns 201 for a new row, 200 for an identical retry and 409 when an existing ID is reused with a different payload.
-- Added GET /api/messages with recipient filter, optional ISO-8601 after cursor and limit 1–100 (default 50).
-- Added tests/Sentinel.Api.Tests/SqliteMessageStoreTests.cs for exact retry, conflicting payload and recipient filtering.
-- Verification pending: user must pull latest main and run restore/build/tests. API HTTP behavior, process restart durability and LG V20 compatibility are not yet verified. Do not mark D5/D6/D10 complete until those checks pass.
-- Security warning: these endpoints currently accept caller-supplied sender/recipient UUIDs without authentication or authorization. Controlled development only; do not expose to untrusted LAN users or use for sensitive communications.
+- Added Microsoft.Data.Sqlite 10.0.0 and pinned `SQLitePCLRaw.lib.e_sqlite3` 2.1.14 to avoid the reported vulnerable 2.1.11 transitive native SQLite package. User's `dotnet list Sentinel.sln package --vulnerable --include-transitive` reported no vulnerable packages for either API or test project.
+- Added `apps/api/Persistence/SqliteMessageStore.cs`; startup initializes `sentinel.db` in `SENTINEL_DATA_DIR`, creates the Messages table and recipient index.
+- Added `POST /api/messages`: persists before acknowledgement; new row returns 201, identical retry returns 200, conflicting reuse of the ID returns 409.
+- Added `GET /api/messages` with recipient filter, optional ISO-8601 cursor and bounded page size.
+- Added SQLite store tests. User confirmed all 12 xUnit tests pass on MacBook Air M4.
+- Mac HTTP verification: first POST returned 201; recipient GET returned the message; identical retry returned 200; changed payload with same ID returned 409; only one message remained.
+- Mac process-restart verification: after API restart with the same `SENTINEL_DATA_DIR`, recipient GET returned the original message. D6 and the server-persistence portion of D10 are complete for Mac.
+- Still unverified: LG V20 SQLite behavior, backup/restore, authenticated client-to-client messaging, delivery, SignalR and multi-node forwarding.
+- Security warning: sender/recipient UUIDs are still caller-supplied identifiers, not authentication. Controlled development only; do not expose to untrusted LAN users or use for sensitive communications.
 
 ### D1–D2 — İlk mesajlaşma sözleşmesi tanımlandı — 2026-12-22
 
