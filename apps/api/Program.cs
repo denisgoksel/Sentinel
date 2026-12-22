@@ -2,6 +2,10 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
+using System.Globalization;
+using Microsoft.Data.Sqlite;
+using Sentinel.Api.Messaging;
+using Sentinel.Api.Persistence;
 using Sentinel.Api.Configuration;
 using Sentinel.Api.Health;
 
@@ -11,14 +15,18 @@ var builder = WebApplication.CreateBuilder(args);
 var options = SentinelOptions.Load(builder.Configuration, builder.Environment);
 builder.Logging.SetMinimumLevel(options.LogLevel);
 builder.WebHost.UseUrls($"http://0.0.0.0:{options.HttpPort}");
+builder.WebHost.ConfigureKestrel(serverOptions => serverOptions.Limits.MaxRequestBodySize = 32 * 1024);
 
 // Keep framework request diagnostics quiet; SENTINEL writes a deliberately
 // limited request log below (method, path, status and duration only).
 builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
 
 builder.Services.AddSingleton<SentinelReadiness>();
+builder.Services.AddSingleton(new SqliteMessageStore(options.DataDirectory));
 
 var app = builder.Build();
+var messageStore = app.Services.GetRequiredService<SqliteMessageStore>();
+await messageStore.InitializeAsync();
 var logger = app.Logger;
 
 app.Use(async (context, next) =>
@@ -132,6 +140,117 @@ app.MapGet("/api/node", (HttpContext context) =>
         port = options.HttpPort,
         status = "running"
     });
+});
+
+
+ // Messaging endpoints are a controlled-development prototype. SenderId and
+ // RecipientId are identifiers only; authentication/authorization are not implemented.
+app.MapPost("/api/messages", async (SubmitMessageRequest request, HttpContext context) =>
+{
+    if (request.Id == Guid.Empty ||
+        request.ConversationId == Guid.Empty ||
+        request.SenderId == Guid.Empty ||
+        request.RecipientId == Guid.Empty ||
+        string.IsNullOrWhiteSpace(request.Body) ||
+        request.Body.Length > 4000)
+    {
+        return Results.ValidationProblem(new Dictionary<string, string[]>
+        {
+            ["request"] = ["All IDs must be non-empty UUIDs and body must contain 1-4000 characters."]
+        });
+    }
+
+    try
+    {
+        var result = await messageStore.SaveAsync(request, context.RequestAborted);
+        var response = new
+        {
+            id = result.Message.Id,
+            status = result.Message.Status,
+            createdAtUtc = result.Message.CreatedAtUtc,
+            acceptedAtUtc = result.Message.AcceptedAtUtc
+        };
+
+        return result.WasCreated
+            ? Results.Json(response, statusCode: StatusCodes.Status201Created)
+            : Results.Ok(response);
+    }
+    catch (MessageIdConflictException)
+    {
+        return Results.Conflict(new { error = "message_id_conflict" });
+    }
+    catch (SqliteException exception)
+    {
+        logger.LogError(
+            "Message persistence failed. TraceId={TraceId}; SqliteErrorCode={SqliteErrorCode}",
+            context.TraceIdentifier,
+            exception.SqliteErrorCode);
+        return Results.Problem(
+            title: "Message storage is temporarily unavailable.",
+            statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+});
+
+app.MapGet("/api/messages", async (
+    string? recipientId,
+    string? after,
+    int? limit,
+    HttpContext context) =>
+{
+    if (!Guid.TryParse(recipientId, out var parsedRecipient) || parsedRecipient == Guid.Empty)
+    {
+        return Results.ValidationProblem(new Dictionary<string, string[]>
+        {
+            ["recipientId"] = ["A non-empty recipientId UUID is required."]
+        });
+    }
+
+    DateTimeOffset? parsedAfter = null;
+    if (!string.IsNullOrWhiteSpace(after))
+    {
+        if (!DateTimeOffset.TryParse(
+                after,
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
+                out var timestamp))
+        {
+            return Results.ValidationProblem(new Dictionary<string, string[]>
+            {
+                ["after"] = ["after must be a valid ISO-8601 timestamp."]
+            });
+        }
+
+        parsedAfter = timestamp;
+    }
+
+    var pageSize = limit ?? 50;
+    if (pageSize is < 1 or > 100)
+    {
+        return Results.ValidationProblem(new Dictionary<string, string[]>
+        {
+            ["limit"] = ["limit must be between 1 and 100."]
+        });
+    }
+
+    try
+    {
+        var messages = await messageStore.GetForRecipientAsync(
+            parsedRecipient,
+            parsedAfter,
+            pageSize,
+            context.RequestAborted);
+        return Results.Ok(messages);
+    }
+    catch (SqliteException exception)
+    {
+        logger.LogError(
+            "Message query failed. TraceId={TraceId}; SqliteErrorCode={SqliteErrorCode}",
+            context.TraceIdentifier,
+            exception.SqliteErrorCode);
+        return Results.Problem(
+            title: "Message storage is temporarily unavailable.",
+            statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
 });
 
 app.Run();
