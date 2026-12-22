@@ -78,7 +78,7 @@ The phone is unrooted. PRoot is a Linux userland, **not** a virtual machine, a s
 - Auto-start after phone reboot.
 - Stable IP / DHCP reservation / automatic client discovery.
 - SQLite-backed message persistence is now verified on both MacBook Air M4 and LG V20, including reading a message after an API process restart on each platform. Backup/restore remains unverified.
-- Authentication, authorization, user enrollment.
+- User enrollment/authentication and message authorization are not implemented. The current HTTP message endpoints remain development-only.
 - Authenticated client-to-client messaging, attachments and message delivery acknowledgements. The current single-node HTTP storage endpoints are not a secure client experience.
 - SignalR/realtime messaging.
 - Offline client outbox/PWA installation and synchronization.
@@ -330,8 +330,9 @@ The cache-busting query was used to avoid stale raw GitHub content. When giving 
 
 - [x] **D1 — Define the first messaging domain model** (conversation/message identifiers, sender/recipient, text body, UTC timestamps and accepted status). See `docs/MESSAGING-PROTOCOL.md`. User/authentication entities remain a later security milestone.
 - [x] **D2 — Define the initial message HTTP contract and validation** (`POST /api/messages`, recipient read contract, limits, idempotency and response semantics). See `docs/MESSAGING-PROTOCOL.md`.
-- [ ] **D3 — Implement user enrollment/authentication** appropriate for an isolated emergency LAN.
-- [ ] **D4 — Implement server-side authorization**; joining the Wi-Fi must not grant message access.
+- [ ] **D3a — Provision node HTTPS and a usable offline certificate-trust/bootstrap flow.** Do not send credentials or bearer tokens over plain HTTP.
+- [ ] **D3 — Implement offline invitation-based enrollment, password authentication, hashed opaque device sessions and revocation** as specified in ADR 0002.
+- [ ] **D4 — Enforce server-side authorization**; derive sender identity from the authenticated session, scope reads to the authenticated user and check conversation membership.
 - [ ] **D5 — Implement direct text messaging** between two authenticated clients; current API is a storage/HTTP foundation only, not yet a client-to-client experience.
 - [x] **D6 — Persist messages before returning an “accepted” acknowledgement.** Mac verified: POST 201, exact retry 200, conflicting ID reuse 409. LG V20 verified: message write/read and persistence across API restart.
 - [x] **D7 — Keep “accepted by server” distinct from “delivered to recipient”.** API reports `accepted`; no delivery claim or delivery state is implemented.
@@ -748,3 +749,15 @@ Architecture boundaries:
 - After restart, the recipient GET returned HTTP 200 and the original message JSON. This verifies SQLite runtime operation and message persistence across an API process restart on the LG V20.
 - Together with the earlier MacBook Air M4 process-restart test, D10 is complete for both tested environments.
 - Not verified by this test: backup/restore, abrupt power loss, long-duration endurance, authentication/authorization, secure client-to-client delivery, SignalR or multi-node forwarding.
+
+
+### Security foundation — ADR 0002 accepted — 2026-12-22
+
+- Added `docs/adr/0002-offline-identity-and-authorization.md`.
+- Decision: HTTPS and a usable local certificate-trust/bootstrap flow are prerequisites; never transmit passwords, invitation secrets or bearer tokens over HTTP.
+- Offline enrollment is operator-invitation-based, one-time and short-lived. First administrator provisioning is local; there is no default admin credential or public open registration.
+- User identity and device sessions are separate. Passwords use a maintained adaptive password-hashing implementation; random opaque session tokens are stored only as hashes and can be revoked.
+- Message sender identity comes from the authenticated principal, not request JSON. Reads and writes require server-side recipient/conversation membership checks.
+- No custom cryptography, cloud identity dependency or E2EE claim. HTTPS protects transport to the node; E2EE remains a separate future design.
+- Next order: D3a TLS certificate/trust bootstrap → D3 enrollment/authentication → D4 authorization → D5 authenticated client-to-client flow.
+- Current HTTP message endpoints remain unauthenticated development endpoints. Do not expose them to untrusted LAN users or use them for sensitive communication.
