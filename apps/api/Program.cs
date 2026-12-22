@@ -18,21 +18,7 @@ builder.Logging.SetMinimumLevel(options.LogLevel);
 builder.WebHost.ConfigureKestrel(serverOptions =>
 {
     serverOptions.Limits.MaxRequestBodySize = 32 * 1024;
-
-    if (options.HttpsEnabled)
-    {
-        // Keep the HTTP listener loopback-only for local launcher health checks.
-        // All LAN/browser traffic must use the certificate-protected HTTPS listener.
-        serverOptions.Listen(IPAddress.Loopback, options.HttpPort);
-        serverOptions.ListenAnyIP(options.HttpsPort, listenOptions =>
-            listenOptions.UseHttps(options.TlsCertificatePath!, options.TlsCertificatePassword));
-    }
-    else
-    {
-        // Temporary compatibility mode for the existing prototype. This is not
-        // suitable for credentials, sessions or private messaging.
-        serverOptions.ListenAnyIP(options.HttpPort);
-    }
+    serverOptions.ListenAnyIP(options.HttpPort);
 });
 
 // Keep framework request diagnostics quiet; SENTINEL writes a deliberately
@@ -77,7 +63,7 @@ app.Use(async (context, next) =>
 });
 
 app.Lifetime.ApplicationStarted.Register(() =>
-    logger.LogInformation("SENTINEL started. Node={NodeName}; HttpPort={HttpPort}; HttpsEnabled={HttpsEnabled}; HttpsPort={HttpsPort}; Environment={Environment}; DataDirectory={DataDirectory}", options.NodeName, options.HttpPort, options.HttpsEnabled, options.HttpsEnabled ? options.HttpsPort : null, options.EnvironmentName, options.DataDirectory));
+    logger.LogInformation("SENTINEL started. Node={NodeName}; HttpPort={HttpPort}; Environment={Environment}; DataDirectory={DataDirectory}", options.NodeName, options.HttpPort, options.EnvironmentName, options.DataDirectory));
 
 app.Lifetime.ApplicationStopping.Register(() =>
     logger.LogInformation("SENTINEL stopping. Node={NodeName}; Port={Port}", options.NodeName, options.HttpPort));
@@ -101,8 +87,8 @@ app.MapGet("/health", (HttpContext context) => Results.Ok(new
     application = "SENTINEL",
     version = "0.1.0",
     node = options.NodeName,
-    scheme = context.Request.Scheme,
-    port = context.Request.Host.Port ?? (context.Request.IsHttps ? options.HttpsPort : options.HttpPort),
+    scheme = "http",
+        port = options.HttpPort,
     utc = DateTimeOffset.UtcNow
 }));
 
@@ -156,8 +142,8 @@ app.MapGet("/api/node", (HttpContext context) =>
                          !IPAddress.IsLoopback(requestedIp)
             ? requestAddress
             : null,
-        scheme = context.Request.Scheme,
-        port = context.Request.Host.Port ?? (context.Request.IsHttps ? options.HttpsPort : options.HttpPort),
+        scheme = "http",
+        port = options.HttpPort,
         status = "running"
     });
 });
