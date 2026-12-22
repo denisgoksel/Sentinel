@@ -185,3 +185,19 @@ Do not infer relay or ipForwarding from accessPoint. An AP can exist without usa
 ### Important distinction
 
 The user-facing action is one tap, but the underlying operation is distributed: the server orchestrates; each participating node executes locally within its OS/hardware permissions. "Expand network" does not guarantee a specific physical range; actual reach depends on radio conditions, placement, interference, and supported interfaces.
+
+
+## 10. Offline identity and transport-security sequence
+
+The current message API accepts caller-supplied sender and recipient UUIDs and has no authentication. These values are identifiers only. Treat the current API as development-only.
+
+The accepted design is recorded in [ADR 0002](adr/0002-offline-identity-and-authorization.md). Implementation order is deliberately gated:
+
+1. Provision a node TLS certificate and private key without committing secrets.
+2. Provide a documented offline trust/bootstrap experience for iOS and Android clients. A browser certificate warning that users are told to ignore is not an acceptable trust model.
+3. Only after HTTPS is verified, add operator-created, high-entropy, single-use enrollment invitations.
+4. Create user identities and independently revocable device sessions. Store password hashes and hashes of random opaque session tokens, never plaintext credentials or tokens.
+5. Derive message sender identity from the authenticated session. Scope reads to the authenticated user and enforce conversation membership on every operation.
+6. Add rate limits, audit events with secret/body redaction, and tests for replay, expiry, revocation and authorization bypass.
+
+Do not expose passwords, invitation codes or bearer tokens over plain HTTP. HTTPS protects transport to the node; it does not provide end-to-end encryption because the node can read message content. E2EE requires a separate protocol and key-management review.
