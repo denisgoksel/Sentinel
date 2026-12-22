@@ -43,11 +43,9 @@ This roadmap is a proposed sequence, not a promise of dates. One application cod
 - [ ] Add operator dashboard and audit events.
 - [ ] Add backup, restore, and retention workflows.
 
-## Phase 5 — Resilient node-to-node delivery
-- [ ] Define peer protocol and node identity.
-- [ ] Implement durable store-and-forward between trusted nodes.
-- [ ] Add enrollment, revocation, retry, and replay protection.
-- [ ] Test partitions, reconnection, clock skew, and duplicate delivery.
+## Phase 5 — Deferred: node-to-node delivery
+
+Multi-node federation, hotspot chaining, phone-to-phone relaying, and mesh routing are outside the current product scope. Reconsider this phase only if a supported, permission-compliant relay path is available on the target iOS/Android devices and passes real-device testing..
 
 ## Phase 6 — Pilot hardening
 - [ ] Threat review and independent security assessment.
