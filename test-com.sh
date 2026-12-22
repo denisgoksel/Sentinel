@@ -18,6 +18,20 @@ pass() { printf '  [PASS] %s\n' "$1"; PASS=$((PASS + 1)); }
 fail() { printf '  [FAIL] %s\n' "$1"; FAIL=$((FAIL + 1)); }
 warn() { printf '  [WARN] %s\n' "$1"; WARN=$((WARN + 1)); }
 
+# Android kernels may deny reads from /proc/sys/kernel/random/uuid.
+# Generate RFC 4122 version-4 UUIDs from /dev/urandom instead.
+new_uuid() {
+  local hex
+  hex="$(od -An -N16 -tx1 /dev/urandom 2>/dev/null | tr -d ' \n')"
+  if [ "${#hex}" -ne 32 ]; then
+    echo "UUID üretilemedi: /dev/urandom veya od kullanilamiyor." >&2
+    return 1
+  fi
+  printf '%s-%s-4%s-8%s-%s\n' \
+    "${hex:0:8}" "${hex:8:4}" "${hex:13:3}" \
+    "${hex:17:3}" "${hex:20:12}"
+}
+
 http_get() {
   local path="$1"
   local code
@@ -103,7 +117,6 @@ elif [ "$MODE" = "--verify-persistence" ]; then
   if [ ! -s "$STATE_FILE" ]; then
     fail "Test kaydi bulunamadi. Once 'bash test-com.sh' calistir."
   else
-    # Dosya sadece bu scriptin UUID ve sabit test metni degerlerini icerir.
     . "$STATE_FILE"
     CODE="$(http_get "/api/messages?recipientId=$RECIPIENT")"
     if [ "$CODE" = "200" ] && grep -q "$MSG_ID" "$TMP_FILE" && grep -q 'SENTINEL LG V20 persistence test' "$TMP_FILE"; then
@@ -116,10 +129,10 @@ elif [ "$MODE" = "--verify-persistence" ]; then
   fi
 elif [ "$MODE" = "--all" ]; then
   echo "[5] Mesaj olusturma ve SQLite yazma"
-  CONV="$(cat /proc/sys/kernel/random/uuid)"
-  SENDER="$(cat /proc/sys/kernel/random/uuid)"
-  RECIPIENT="$(cat /proc/sys/kernel/random/uuid)"
-  MSG_ID="$(cat /proc/sys/kernel/random/uuid)"
+  CONV="$(new_uuid)" || exit 1
+  SENDER="$(new_uuid)" || exit 1
+  RECIPIENT="$(new_uuid)" || exit 1
+  MSG_ID="$(new_uuid)" || exit 1
   MESSAGE="SENTINEL LG V20 persistence test"
   umask 077
   printf 'CONV=%s\nSENDER=%s\nRECIPIENT=%s\nMSG_ID=%s\n' "$CONV" "$SENDER" "$RECIPIENT" "$MSG_ID" > "$STATE_FILE"
