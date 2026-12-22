@@ -68,8 +68,12 @@ The repository now contains an executable ASP.NET Core API prototype and deploym
 - `/` — a local status dashboard.
 - `/health` — process/application health information.
 - `/api/node` — node name, detected local addresses and listening port.
+- `/api/devices/register` and `/api/devices/code/{code}` — local eight-digit device directory.
+- `/api/messages` — SQLite-backed message submission and inbox retrieval.
 
-The first field deployment runs on an unrooted LG V20 (Android 8) through Termux + Debian ARM64/PRoot-Distro with .NET 10. The API has been built and reached from another device over the local Wi-Fi/hotspot network. This is an experimental single-node service for clients inside the LG V20 hotspot coverage area, **not a mesh network**. Multi-hop relay and hotspot chaining are out of scope. Authentication, durable message storage, peer discovery and end-to-end encryption are not implemented.
+The web interface assigns each browser installation a short numeric SENTINEL code, keeps internal UUIDs out of the user experience, supports multiple one-to-one conversations, and shows messages from unknown senders in the inbox. Saved contacts are optional; they do not restrict incoming messages. Group chats are not implemented yet.
+
+The first field deployment runs on an unrooted LG V20 (Android 8) through Termux + Debian ARM64/PRoot-Distro with .NET 10. The API has been built and reached from another device over the local Wi-Fi/hotspot network. This is an experimental single-node service for clients inside the LG V20 hotspot coverage area, **not a mesh network**. Multi-hop relay and hotspot chaining are out of scope. Authentication, authorization, secure transport, rate limiting, peer discovery and end-to-end encryption are not implemented. The current messaging prototype is for controlled local testing only; do not send sensitive information.
 
 For development on a machine with the .NET 10 SDK:
 
