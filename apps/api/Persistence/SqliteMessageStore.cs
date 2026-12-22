@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using Microsoft.Data.Sqlite;
 using Sentinel.Api.Messaging;
 
@@ -50,9 +51,105 @@ public sealed class SqliteMessageStore
 
             CREATE INDEX IF NOT EXISTS IX_Messages_Recipient_AcceptedAt
                 ON Messages (RecipientId, AcceptedAtUtc, Id);
+
+            CREATE TABLE IF NOT EXISTS Devices (
+                DeviceId TEXT NOT NULL PRIMARY KEY,
+                Code TEXT NOT NULL UNIQUE,
+                DisplayName TEXT NOT NULL,
+                CreatedAtUtc TEXT NOT NULL
+            );
             """;
         await command.ExecuteNonQueryAsync(cancellationToken);
     }
+
+    public async Task<DeviceResponse> RegisterDeviceAsync(
+        RegisterDeviceRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        var displayName = string.IsNullOrWhiteSpace(request.DisplayName)
+            ? "SENTINEL cihazı"
+            : request.DisplayName.Trim();
+        if (displayName.Length > 32 || displayName.Any(char.IsControl))
+            throw new ArgumentException("Display name must be 1-32 printable characters.", nameof(request));
+
+        await using var connection = new SqliteConnection(_connectionString);
+        await connection.OpenAsync(cancellationToken);
+
+        await using (var update = connection.CreateCommand())
+        {
+            update.CommandText = """
+                UPDATE Devices SET DisplayName = $name WHERE DeviceId = $id;
+                """;
+            update.Parameters.AddWithValue("$name", displayName);
+            update.Parameters.AddWithValue("$id", request.DeviceId.ToString("D"));
+            var affected = await update.ExecuteNonQueryAsync(cancellationToken);
+            if (affected > 0)
+            {
+                var existing = await GetDeviceByIdAsync(connection, request.DeviceId, cancellationToken);
+                return existing!;
+            }
+        }
+
+        for (var attempt = 0; attempt < 20; attempt++)
+        {
+            var code = RandomNumberGenerator.GetInt32(0, 100_000_000).ToString("D8");
+            var createdAt = DateTimeOffset.UtcNow;
+            await using var insert = connection.CreateCommand();
+            insert.CommandText = """
+                INSERT OR IGNORE INTO Devices (DeviceId, Code, DisplayName, CreatedAtUtc)
+                VALUES ($id, $code, $name, $createdAt);
+                """;
+            insert.Parameters.AddWithValue("$id", request.DeviceId.ToString("D"));
+            insert.Parameters.AddWithValue("$code", code);
+            insert.Parameters.AddWithValue("$name", displayName);
+            insert.Parameters.AddWithValue("$createdAt", createdAt.ToString("O"));
+            if (await insert.ExecuteNonQueryAsync(cancellationToken) == 1)
+                return new DeviceResponse(request.DeviceId, code, displayName, createdAt);
+
+            var raced = await GetDeviceByIdAsync(connection, request.DeviceId, cancellationToken);
+            if (raced is not null)
+                return raced;
+        }
+
+        throw new InvalidOperationException("Could not allocate a unique SENTINEL device code.");
+    }
+
+    public async Task<DeviceResponse?> GetDeviceByCodeAsync(
+        string code,
+        CancellationToken cancellationToken = default)
+    {
+        await using var connection = new SqliteConnection(_connectionString);
+        await connection.OpenAsync(cancellationToken);
+        await using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT DeviceId, Code, DisplayName, CreatedAtUtc
+            FROM Devices WHERE Code = $code;
+            """;
+        command.Parameters.AddWithValue("$code", code);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        return await reader.ReadAsync(cancellationToken) ? ReadDevice(reader) : null;
+    }
+
+    private static async Task<DeviceResponse?> GetDeviceByIdAsync(
+        SqliteConnection connection,
+        Guid id,
+        CancellationToken cancellationToken)
+    {
+        await using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT DeviceId, Code, DisplayName, CreatedAtUtc
+            FROM Devices WHERE DeviceId = $id;
+            """;
+        command.Parameters.AddWithValue("$id", id.ToString("D"));
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        return await reader.ReadAsync(cancellationToken) ? ReadDevice(reader) : null;
+    }
+
+    private static DeviceResponse ReadDevice(SqliteDataReader reader) => new(
+        Guid.Parse(reader.GetString(0)),
+        reader.GetString(1),
+        reader.GetString(2),
+        DateTimeOffset.Parse(reader.GetString(3)));
 
     public async Task<MessageSubmissionResult> SaveAsync(
         SubmitMessageRequest request,
@@ -85,9 +182,7 @@ public sealed class SqliteMessageStore
 
             var existing = await ReadByIdAsync(connection, (SqliteTransaction)transaction, request.Id, cancellationToken);
             if (existing is null)
-            {
                 throw new InvalidOperationException("Message insert did not produce a readable row.");
-            }
 
             var matches = existing.ConversationId == request.ConversationId
                 && existing.SenderId == request.SenderId
@@ -116,11 +211,14 @@ public sealed class SqliteMessageStore
 
         await using var command = connection.CreateCommand();
         command.CommandText = """
-            SELECT Id, ConversationId, SenderId, RecipientId, Body, CreatedAtUtc, AcceptedAtUtc, Status
-            FROM Messages
-            WHERE RecipientId = $recipientId
-              AND ($after IS NULL OR AcceptedAtUtc > $after)
-            ORDER BY AcceptedAtUtc ASC, Id ASC
+            SELECT m.Id, m.ConversationId, m.SenderId, m.RecipientId, m.Body,
+                   m.CreatedAtUtc, m.AcceptedAtUtc, m.Status,
+                   d.DisplayName, d.Code
+            FROM Messages m
+            LEFT JOIN Devices d ON d.DeviceId = m.SenderId
+            WHERE m.RecipientId = $recipientId
+              AND ($after IS NULL OR m.AcceptedAtUtc > $after)
+            ORDER BY m.AcceptedAtUtc ASC, m.Id ASC
             LIMIT $limit;
             """;
         command.Parameters.AddWithValue("$recipientId", recipientId.ToString("D"));
@@ -132,18 +230,7 @@ public sealed class SqliteMessageStore
         var messages = new List<MessageResponse>();
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         while (await reader.ReadAsync(cancellationToken))
-        {
-            messages.Add(new MessageResponse(
-                Guid.Parse(reader.GetString(0)),
-                Guid.Parse(reader.GetString(1)),
-                Guid.Parse(reader.GetString(2)),
-                Guid.Parse(reader.GetString(3)),
-                reader.GetString(4),
-                DateTimeOffset.Parse(reader.GetString(5)),
-                DateTimeOffset.Parse(reader.GetString(6)),
-                reader.GetString(7)));
-        }
-
+            messages.Add(ReadMessage(reader));
         return messages;
     }
 
@@ -156,28 +243,30 @@ public sealed class SqliteMessageStore
         await using var command = connection.CreateCommand();
         command.Transaction = transaction;
         command.CommandText = """
-            SELECT Id, ConversationId, SenderId, RecipientId, Body, CreatedAtUtc, AcceptedAtUtc, Status
-            FROM Messages
-            WHERE Id = $id;
+            SELECT m.Id, m.ConversationId, m.SenderId, m.RecipientId, m.Body,
+                   m.CreatedAtUtc, m.AcceptedAtUtc, m.Status,
+                   d.DisplayName, d.Code
+            FROM Messages m
+            LEFT JOIN Devices d ON d.DeviceId = m.SenderId
+            WHERE m.Id = $id;
             """;
         command.Parameters.AddWithValue("$id", id.ToString("D"));
 
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-        if (!await reader.ReadAsync(cancellationToken))
-        {
-            return null;
-        }
-
-        return new MessageResponse(
-            Guid.Parse(reader.GetString(0)),
-            Guid.Parse(reader.GetString(1)),
-            Guid.Parse(reader.GetString(2)),
-            Guid.Parse(reader.GetString(3)),
-            reader.GetString(4),
-            DateTimeOffset.Parse(reader.GetString(5)),
-            DateTimeOffset.Parse(reader.GetString(6)),
-            reader.GetString(7));
+        return await reader.ReadAsync(cancellationToken) ? ReadMessage(reader) : null;
     }
+
+    private static MessageResponse ReadMessage(SqliteDataReader reader) => new(
+        Guid.Parse(reader.GetString(0)),
+        Guid.Parse(reader.GetString(1)),
+        Guid.Parse(reader.GetString(2)),
+        Guid.Parse(reader.GetString(3)),
+        reader.GetString(4),
+        DateTimeOffset.Parse(reader.GetString(5)),
+        DateTimeOffset.Parse(reader.GetString(6)),
+        reader.GetString(7),
+        reader.IsDBNull(8) ? null : reader.GetString(8),
+        reader.IsDBNull(9) ? null : reader.GetString(9));
 }
 
 public sealed class MessageIdConflictException : Exception { }
