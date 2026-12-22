@@ -8,10 +8,15 @@ namespace Sentinel.Api.Configuration;
 public sealed record SentinelOptions(
     string NodeName,
     int HttpPort,
+    int HttpsPort,
+    string? TlsCertificatePath,
+    string? TlsCertificatePassword,
     string DataDirectory,
     string EnvironmentName,
     LogLevel LogLevel)
 {
+    public bool HttpsEnabled => !string.IsNullOrWhiteSpace(TlsCertificatePath);
+
     public static SentinelOptions Load(IConfiguration configuration, IHostEnvironment environment)
     {
         var errors = new List<string>();
@@ -33,6 +38,48 @@ public sealed record SentinelOptions(
              port is < 1 or > 65535))
         {
             errors.Add("SENTINEL_HTTP_PORT must be an integer between 1 and 65535.");
+        }
+
+        var httpsPortText = configuration["SENTINEL_HTTPS_PORT"];
+        var httpsPort = 8443;
+        if (!string.IsNullOrWhiteSpace(httpsPortText) &&
+            (!int.TryParse(httpsPortText, NumberStyles.None, CultureInfo.InvariantCulture, out httpsPort) ||
+             httpsPort is < 1 or > 65535))
+        {
+            errors.Add("SENTINEL_HTTPS_PORT must be an integer between 1 and 65535.");
+        }
+
+        var configuredCertificatePath = configuration["SENTINEL_TLS_CERT_PATH"];
+        var certificatePassword = configuration["SENTINEL_TLS_CERT_PASSWORD"];
+        string? certificatePath = null;
+        if (!string.IsNullOrWhiteSpace(configuredCertificatePath))
+        {
+            try
+            {
+                certificatePath = Path.GetFullPath(configuredCertificatePath, environment.ContentRootPath);
+                if (!File.Exists(certificatePath))
+                {
+                    errors.Add("SENTINEL_TLS_CERT_PATH does not point to an existing certificate file.");
+                }
+            }
+            catch (Exception exception) when (exception is ArgumentException or NotSupportedException or PathTooLongException)
+            {
+                errors.Add("SENTINEL_TLS_CERT_PATH must be a valid filesystem path.");
+            }
+
+            if (string.IsNullOrWhiteSpace(certificatePassword))
+            {
+                errors.Add("SENTINEL_TLS_CERT_PASSWORD is required when HTTPS is enabled.");
+            }
+        }
+        else if (!string.IsNullOrWhiteSpace(certificatePassword))
+        {
+            errors.Add("SENTINEL_TLS_CERT_PATH is required when SENTINEL_TLS_CERT_PASSWORD is set.");
+        }
+
+        if (certificatePath is not null && httpsPort == port)
+        {
+            errors.Add("SENTINEL_HTTPS_PORT must differ from SENTINEL_HTTP_PORT when HTTPS is enabled.");
         }
 
         var configuredDataDirectory = configuration["SENTINEL_DATA_DIR"];
@@ -72,6 +119,9 @@ public sealed record SentinelOptions(
         return new SentinelOptions(
             nodeName,
             port,
+            httpsPort,
+            certificatePath,
+            certificatePassword,
             dataDirectory,
             environment.EnvironmentName,
             logLevel);
