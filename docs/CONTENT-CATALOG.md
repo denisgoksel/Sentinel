@@ -1,0 +1,63 @@
+# SENTINEL Content Catalog — Initial Data Model
+
+## Purpose
+
+The content catalog is the shared metadata layer for Wikipedia/ZIM entries, PDF and e-book library items, emergency guides, practical knowledge, videos, offline map packages and shared files.
+
+The catalog stores metadata in the existing `sentinel.db`. Binary payloads do **not** belong in SQLite; a separate filesystem storage abstraction is planned for S1-04. This first slice creates the schema and typed metadata records only. It does not add public catalog CRUD or upload endpoints.
+
+## Tables
+
+### ContentItems
+
+One row per catalog item.
+
+| Field | Meaning |
+|---|---|
+| Id | Stable UUID primary key |
+| ContentType | Extensible type key such as `article`, `document`, `guide`, `video`, `map`, `recipe` or `file` |
+| Title | Required display title (1–200 characters) |
+| Description | Optional summary (up to 4,000 characters) |
+| CategoryId | Optional category reference; becomes NULL if category is removed |
+| SourceName / SourceUri | Optional origin/publisher and source reference |
+| LicenseCode / LicenseUri | Optional license identifier and license reference |
+| FileSizeBytes | Optional non-negative payload size |
+| MimeType | Optional media type |
+| Sha256 | Optional lowercase 64-character SHA-256 digest |
+| ContentVersion | Positive content revision, defaults to 1 |
+| CreatedAtUtc | UTC timestamp recorded for the catalog item |
+| AddedAtUtc | UTC timestamp when this node added/imported the item |
+
+The content type is deliberately a bounded string rather than a closed enum so future modules can add types without a schema migration.
+
+### ContentCategories
+
+Normalized category records with case-insensitive unique names. A content item can have zero or one category in this first version.
+
+### ContentTags and ContentItemTags
+
+Tags are normalized and case-insensitive. `ContentItemTags` provides a many-to-many relationship and prevents duplicate item/tag pairs.
+
+## Indexes and integrity
+
+- Content type + newest-added ordering.
+- Category + newest-added ordering.
+- Case-insensitive title lookup.
+- Tag-to-content lookup.
+- Foreign keys: deleting a category leaves its content items intact and clears their category; deleting a content item or tag removes link rows.
+- SQLite checks reject blank/oversized titles and types, negative file sizes, invalid SHA-256 strings and non-positive content versions.
+
+## Deliberate boundaries
+
+- No file path or storage key yet: S1-04 will define safe storage roots and file lifecycle.
+- No API endpoints or unauthenticated write operations: S1-05 must preserve the security gate.
+- No category/tag CRUD service yet; this task establishes the shared schema and typed records.
+- No full-text search index yet; search behavior will be chosen after the initial content types and expected device limits are measured.
+- Existing Messages and Devices tables remain in the same database and are not modified by this schema.
+
+## Implementation
+
+- `apps/api/ContentCatalog/ContentCatalogItem.cs` defines the typed catalog metadata records.
+- `apps/api/Persistence/SqliteContentCatalogStore.cs` creates the schema idempotently and enables SQLite foreign-key enforcement for its connections.
+- API startup initializes the catalog schema alongside the existing message store.
+- `tests/Sentinel.Api.Tests/SqliteContentCatalogStoreTests.cs` covers coexistence with messaging tables, schema idempotency, indexes, constraints and relationships.
