@@ -97,7 +97,19 @@ echo
 echo "4/5 - SENTINEL yeniden baslatiliyor ve HTTP kontrol ediliyor..."
 if sentinel start && curl -fsS --max-time 5 "$HEALTH_URL" >/dev/null; then
   echo
-  echo "5/5 - Guncelleme basarili."
+  echo "5/6 - Termux test betigi de guncelleniyor..."
+  TEST_TMP="$HOME/.test-com.sh.new"
+  if curl -fL --retry 3 --retry-delay 2 "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/test-com.sh" -o "$TEST_TMP" \
+      && grep -q '^new_uuid()' "$TEST_TMP"; then
+    chmod 700 "$TEST_TMP"
+    mv -f "$TEST_TMP" "$HOME/test-com.sh"
+    echo "test-com.sh guncellendi: $HOME/test-com.sh"
+  else
+    rm -f "$TEST_TMP"
+    echo "UYARI: test-com.sh guncellenemedi; mevcut betik korundu."
+  fi
+  echo
+  echo "Guncelleme basarili."
   echo "Yedek Debian icinde korunuyor: $BACKUP_DIR"
   sentinel status
   exit 0
