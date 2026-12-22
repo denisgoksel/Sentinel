@@ -763,14 +763,13 @@ Architecture boundaries:
 - Current HTTP message endpoints remain unauthenticated development endpoints. Do not expose them to untrusted LAN users or use them for sensitive communication.
 
 
-### D3a — HTTPS implementation committed; device trust validation pending — 2026-12-22
+### D3a — HTTPS / private-CA denemesi geri alındı — 2026-12-22
 
-- Added optional Kestrel HTTPS listener on port 8443, configured by `SENTINEL_TLS_CERT_PATH` and `SENTINEL_TLS_CERT_PASSWORD`.
-- When a PFX is configured, HTTP 8080 binds to loopback only for the existing Termux launcher health check; HTTPS is the only listener exposed to LAN clients. Without TLS configuration, the existing HTTP prototype remains in compatibility mode and is not suitable for credentials/private messages.
-- Added certificate path/password/port validation to `SentinelOptions`, tests for HTTPS configuration, and dashboard links that preserve the current HTTP/HTTPS scheme.
-- Updated `fix-launcher.sh` to load secrets from the untracked, protected `/opt/sentinel/secrets/tls.env` file. The updater does not replace this secrets directory.
-- Added `scripts/tls/create-node-certificate.sh` and `docs/TLS-BOOTSTRAP.md`. The CA private key remains on the Mac; only the CA public certificate goes to clients and the password-protected node PFX goes to the LG V20.
-- **Not yet verified:** Mac build/test, certificate generation, iPhone Safari trust, Android browser trust, LG V20 HTTPS listener, and confirmation that LAN HTTP 8080 is unreachable. Do not enable authentication endpoints until these checks pass.
+- İlk yaklaşım, her istemciye yerel Root CA yükletmeyi gerektirdiği için kullanım hedefiyle uyumlu bulunmadı.
+- Kestrel HTTPS listener, TLS ortam değişkenleri, TLS secret yükleme, sertifika üretim script'i ve TLS kurulum dokümanı kaldırıldı.
+- API tekrar tek HTTP portu 8080'de tüm yerel hotspot arayüzlerinde dinliyor.
+- Bu HTTP sürümü yalnızca kontrollü yerel ağ prototipidir; gerçek kullanıcı parolaları veya hassas/özel mesajlar için kullanılmamalıdır.
+- İleride kimlik doğrulama veya özel mesajlaşma eklenmeden önce iOS/Android istemcilerinde her kullanıcıya özel CA kurulumu gerektirmeyen taşıma güvenliği çözümü seçilip doğrulanmalıdır.
 
 
 ### 2026-12-22 — Ağ kapsamı daraltıldı; TLS/relay denemesi ertelendi
