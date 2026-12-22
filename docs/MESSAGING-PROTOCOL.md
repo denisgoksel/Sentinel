@@ -1,6 +1,6 @@
 # SENTINEL Messaging — First Slice Contract
 
-- Status: Initial implementation committed; build, test and runtime verification pending
+- Status: Initial single-node SQLite slice verified on Mac; LG V20 and security/client work pending
 - Date: 2026-12-22
 - Scope: single-node, text-only, local-LAN messaging foundation
 - Explicitly out of scope: user authentication, multi-node federation, SignalR, attachments, end-to-end encryption, mesh routing
@@ -124,7 +124,9 @@ Committed to `main` on 2026-12-22:
 - SQLite storage errors return 503; logs include only trace/error metadata, never message content.
 - Automated store tests cover exact retry, conflicting payload and recipient filtering.
 
-**Not yet verified:** NuGet restore, compile, test execution, API HTTP behavior, process-restart durability, Mac runtime behavior and LG V20 compatibility. Treat this as implementation-in-progress, not a completed or secure messaging feature.
+**Verified on MacBook Air M4 (2026-12-22):** NuGet restore and Release build succeed; `dotnet list Sentinel.sln package --vulnerable --include-transitive` reports no vulnerable packages; all 12 xUnit tests pass; a new POST returns 201; recipient GET returns the saved message; exact retry returns 200 without a duplicate; reuse of the same ID with a changed payload returns 409; after stopping and restarting the API with the same `SENTINEL_DATA_DIR`, GET still returns the original message.
+
+**Not yet verified:** LG V20 SQLite runtime/durability, backup/restore, authenticated client-to-client messaging, delivery acknowledgements, SignalR and multi-node forwarding. This remains a controlled-development foundation, not a secure or production-ready messenger.
 
 ## 6. Implementation sequence
 
@@ -133,7 +135,7 @@ Committed to `main` on 2026-12-22:
 3. Add persistence service with unique-ID/idempotency behavior.
 4. Add submit and recipient-read endpoints.
 5. Add unit/integration tests for validation, duplicate retry, conflicting retry, persistence failure and recipient filtering.
-6. Verify messages survive API process restart on Mac.
+6. [x] Verify messages survive API process restart on Mac with the same persistent data directory.
 7. Repeat the same persistence/restart test on LG V20 before marking the feature device-verified.
 
 ## 7. Security gate
