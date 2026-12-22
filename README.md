@@ -9,7 +9,7 @@
 - Keep communication available on a local network without internet access.
 - Start with an old Android phone as a low-cost emergency server.
 - Preserve one application codebase across Android-hosted Linux userland, Linux, Windows, and containers.
-- Support store-and-forward delivery when peers or network links are temporarily unavailable.
+- Let local clients queue messages while temporarily disconnected and synchronize when they reconnect.
 - Make deployment practical on modest hardware.
 - Protect users with authentication, authorization, encryption in transit, and auditable operations.
 
@@ -23,7 +23,7 @@
 ## Initial architecture
 
 - **API and realtime gateway:** ASP.NET Core on .NET 10 LTS, with SignalR for live updates, subject to the LG V20 compatibility spike.
-- **Persistence:** SQLite for the first single-node deployment; storage interfaces keep a path open for a later replicated or multi-node database.
+- **Persistence:** SQLite for the first single-node deployment; the initial release serves clients connected directly to the LG V20 hotspot.
 - **Client:** installable Progressive Web App (PWA), with an explicit offline experience and local outbox.
 - **Delivery:** local-first messaging plus a durable queue and retry-based store-and-forward delivery.
 - **Deployment:** direct process launch on the phone; Docker Compose and Windows/Linux service installation later, using the same application.
@@ -69,7 +69,7 @@ The repository now contains an executable ASP.NET Core API prototype and deploym
 - `/health` — process/application health information.
 - `/api/node` — node name, detected local addresses and listening port.
 
-The first field deployment runs on an unrooted LG V20 (Android 8) through Termux + Debian ARM64/PRoot-Distro with .NET 10. The API has been built and reached from another device over the local Wi-Fi/hotspot network. This is an experimental single-node status server, **not yet a messaging platform or mesh network**. Authentication, durable message storage, peer discovery, relay routing and end-to-end encryption are not implemented.
+The first field deployment runs on an unrooted LG V20 (Android 8) through Termux + Debian ARM64/PRoot-Distro with .NET 10. The API has been built and reached from another device over the local Wi-Fi/hotspot network. This is an experimental single-node service for clients inside the LG V20 hotspot coverage area, **not a mesh network**. Multi-hop relay and hotspot chaining are out of scope. Authentication, durable message storage, peer discovery and end-to-end encryption are not implemented.
 
 For development on a machine with the .NET 10 SDK:
 
