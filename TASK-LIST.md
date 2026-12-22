@@ -330,7 +330,7 @@ The cache-busting query was used to avoid stale raw GitHub content. When giving 
 
 - [x] **D1 — Define the first messaging domain model** (conversation/message identifiers, sender/recipient, text body, UTC timestamps and accepted status). See `docs/MESSAGING-PROTOCOL.md`. User/authentication entities remain a later security milestone.
 - [x] **D2 — Define the initial message HTTP contract and validation** (`POST /api/messages`, recipient read contract, limits, idempotency and response semantics). See `docs/MESSAGING-PROTOCOL.md`.
-- [ ] **D3a — Provision node HTTPS and a usable offline certificate-trust/bootstrap flow.** Do not send credentials or bearer tokens over plain HTTP.
+- [ ] **D3a — Provision node HTTPS and a usable offline certificate-trust/bootstrap flow.** Kestrel HTTPS listener, loopback-only HTTP health listener, validated certificate settings, launcher secret loading, local CA generator and bootstrap guide are committed; Mac build/runtime and iOS/Android trust tests remain pending. Do not send credentials or bearer tokens over plain HTTP.
 - [ ] **D3 — Implement offline invitation-based enrollment, password authentication, hashed opaque device sessions and revocation** as specified in ADR 0002.
 - [ ] **D4 — Enforce server-side authorization**; derive sender identity from the authenticated session, scope reads to the authenticated user and check conversation membership.
 - [ ] **D5 — Implement direct text messaging** between two authenticated clients; current API is a storage/HTTP foundation only, not yet a client-to-client experience.
@@ -761,3 +761,13 @@ Architecture boundaries:
 - No custom cryptography, cloud identity dependency or E2EE claim. HTTPS protects transport to the node; E2EE remains a separate future design.
 - Next order: D3a TLS certificate/trust bootstrap → D3 enrollment/authentication → D4 authorization → D5 authenticated client-to-client flow.
 - Current HTTP message endpoints remain unauthenticated development endpoints. Do not expose them to untrusted LAN users or use them for sensitive communication.
+
+
+### D3a — HTTPS implementation committed; device trust validation pending — 2026-12-22
+
+- Added optional Kestrel HTTPS listener on port 8443, configured by `SENTINEL_TLS_CERT_PATH` and `SENTINEL_TLS_CERT_PASSWORD`.
+- When a PFX is configured, HTTP 8080 binds to loopback only for the existing Termux launcher health check; HTTPS is the only listener exposed to LAN clients. Without TLS configuration, the existing HTTP prototype remains in compatibility mode and is not suitable for credentials/private messages.
+- Added certificate path/password/port validation to `SentinelOptions`, tests for HTTPS configuration, and dashboard links that preserve the current HTTP/HTTPS scheme.
+- Updated `fix-launcher.sh` to load secrets from the untracked, protected `/opt/sentinel/secrets/tls.env` file. The updater does not replace this secrets directory.
+- Added `scripts/tls/create-node-certificate.sh` and `docs/TLS-BOOTSTRAP.md`. The CA private key remains on the Mac; only the CA public certificate goes to clients and the password-protected node PFX goes to the LG V20.
+- **Not yet verified:** Mac build/test, certificate generation, iPhone Safari trust, Android browser trust, LG V20 HTTPS listener, and confirmation that LAN HTTP 8080 is unreachable. Do not enable authentication endpoints until these checks pass.
