@@ -77,9 +77,9 @@ The phone is unrooted. PRoot is a Linux userland, **not** a virtual machine, a s
 - Reliable operation with screen off, after long idle periods, or after Android kills background processes.
 - Auto-start after phone reboot.
 - Stable IP / DHCP reservation / automatic client discovery.
-- Persistent data storage, SQLite, backup and restore.
+- SQLite-backed message persistence is now verified on both MacBook Air M4 and LG V20, including reading a message after an API process restart on each platform. Backup/restore remains unverified.
 - Authentication, authorization, user enrollment.
-- Messaging, attachments, message delivery acknowledgements.
+- Authenticated client-to-client messaging, attachments and message delivery acknowledgements. The current single-node HTTP storage endpoints are not a secure client experience.
 - SignalR/realtime messaging.
 - Offline client outbox/PWA installation and synchronization.
 - End-to-end encryption or a complete key lifecycle.
@@ -324,7 +324,7 @@ The cache-busting query was used to avoid stale raw GitHub content. When giving 
 - [ ] **C4 — Add structured health/readiness checks.** Distinguish process alive from persistence/network readiness as components are introduced.
 - [x] **C5 — Add automated unit/integration tests** for the endpoints and core services. The 12-test xUnit suite passed on MacBook Air M4 on 2026-12-22, including SQLite message-store tests.
 - [ ] **C6 — Add version/build metadata** so the dashboard and diagnostics identify the deployed build/commit.
-- [ ] **C7 — Complete SQLite persistence hardening.** Mac restore/build and vulnerability scan are clean; 12 tests pass; HTTP message persistence and API process-restart durability are verified on Mac. Backup/restore and LG V20 behavior remain open.
+- [ ] **C7 — Complete SQLite persistence hardening.** Mac restore/build and vulnerability scan are clean; 12 tests pass; message write/read and API process-restart durability are verified on Mac and LG V20. Backup/restore, crash/power-loss behavior and longer endurance remain open.
 
 ### D. First useful communication feature (single node)
 
@@ -333,11 +333,11 @@ The cache-busting query was used to avoid stale raw GitHub content. When giving 
 - [ ] **D3 — Implement user enrollment/authentication** appropriate for an isolated emergency LAN.
 - [ ] **D4 — Implement server-side authorization**; joining the Wi-Fi must not grant message access.
 - [ ] **D5 — Implement direct text messaging** between two authenticated clients; current API is a storage/HTTP foundation only, not yet a client-to-client experience.
-- [x] **D6 — Persist messages before returning an “accepted” acknowledgement.** Verified on Mac: POST returns 201 after persistence; exact retry returns 200; conflicting ID reuse returns 409.
+- [x] **D6 — Persist messages before returning an “accepted” acknowledgement.** Mac verified: POST 201, exact retry 200, conflicting ID reuse 409. LG V20 verified: message write/read and persistence across API restart.
 - [x] **D7 — Keep “accepted by server” distinct from “delivered to recipient”.** API reports `accepted`; no delivery claim or delivery state is implemented.
 - [ ] **D8 — Add SignalR for live updates after the durable message path works.**
 - [ ] **D9 — Test two or more clients on the same LAN with WAN disconnected.**
-- [x] **D10 — Verify messages survive server restart and can be read again.** Verified on Mac with the same persistent `SENTINEL_DATA_DIR`; actual browser/client recovery UX remains part of D5/E.
+- [x] **D10 — Verify messages survive server restart and can be read again.** Verified on Mac with the same persistent `SENTINEL_DATA_DIR` and on LG V20 using `sentinel stop` / `sentinel start`; GET returned the original message after restart. Actual browser/client recovery UX remains part of D5/E.
 
 ### E. Offline client experience
 
@@ -739,3 +739,12 @@ Architecture boundaries:
 - Added `docs/MESSAGING-PROTOCOL.md` with the first single-node, text-only messaging scope, message fields, HTTP request/response contract, validation rules, idempotency behavior, SQLite schema direction, transaction boundary, implementation order and explicit security gate.
 - The contract is a design artifact, not an implemented or tested messaging feature.
 - First implementation target: SQLite-backed durable message acceptance. Authentication, authorization, SignalR, multi-node forwarding and end-to-end encryption remain out of scope for this first slice.
+
+### D6 / D10 — LG V20 SQLite runtime and restart durability verified — 2026-12-22
+
+- User deployed the current API to the LG V20; the updater's health check returned HTTP 200.
+- On the phone, a test message was submitted to `POST /api/messages` and read back from `GET /api/messages` for its recipient.
+- User stopped and restarted the service with `sentinel stop` and `sentinel start`.
+- After restart, the recipient GET returned HTTP 200 and the original message JSON. This verifies SQLite runtime operation and message persistence across an API process restart on the LG V20.
+- Together with the earlier MacBook Air M4 process-restart test, D10 is complete for both tested environments.
+- Not verified by this test: backup/restore, abrupt power loss, long-duration endurance, authentication/authorization, secure client-to-client delivery, SignalR or multi-node forwarding.
