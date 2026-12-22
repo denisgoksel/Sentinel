@@ -21,13 +21,16 @@ This is an initial threat-model checklist for a local-first emergency communicat
 4. Application process to database and filesystem.
 5. Backup media and restored installations.
 
-A shared Wi-Fi or LAN is an untrusted transport. Physical access to an unattended node must also be considered.
+A shared Wi-Fi or LAN is an untrusted transport. Physical access to an unattended node must also be considered. The current HTTP message endpoints are unauthenticated and must be treated as development-only.
 
 ## Threats and mitigations
 
 | Threat | Initial mitigation |
 |---|---|
-| Unauthorized LAN user joins | Authentication, invitation/bootstrap controls, rate limiting |
+| Unauthorized LAN user joins | HTTPS, operator-issued single-use enrollment invitations, authenticated sessions and rate limiting |
+| Credential or session interception | HTTPS with a documented local certificate-trust bootstrap; never send secrets over HTTP |
+| Stolen device/session | Per-device opaque sessions, hashed token storage, expiry and operator/user revocation |
+| Sender spoofing or recipient enumeration | Derive sender from authenticated principal; authorize recipient and conversation membership server-side |
 | Stolen or guessed credentials | Strong password hashing, throttling, session revocation |
 | Privilege escalation | Server-side authorization on every protected operation |
 | Message tampering in transit | TLS where provisioned; authenticated peer channels |
@@ -40,7 +43,9 @@ A shared Wi-Fi or LAN is an untrusted transport. Physical access to an unattende
 
 ## Security requirements before pilot
 
+- Provision HTTPS and verify certificate trust from supported iOS/Android clients without internet access.
 - Define the account creation and recovery process for offline conditions.
+- Implement invitation expiry/one-time consumption, password hashing, session expiry and revocation.
 - Define node enrollment, trust, revocation, and key rotation.
 - Decide whether end-to-end encryption is mandatory.
 - Specify attachment scanning, size limits, and storage quotas.
