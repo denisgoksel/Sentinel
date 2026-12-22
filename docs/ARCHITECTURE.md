@@ -54,7 +54,7 @@ Docker is a packaging/deployment option for hosts with a working container engin
    Persistent app data
 ```
 
-Peer-to-peer node federation and automatic relay expansion are planned capabilities. The user experience must be server-orchestrated: a nearby node asks the current SENTINEL server to expand the network; the server evaluates the request and coordinates the selected relay node. The relay node's local SENTINEL agent performs only the network operations that its operating system and hardware permit. The first release must not assume that the server can remotely bypass Android permissions or configure another device without a cooperating agent.
+The first release is a single-node, single-hotspot coverage network. Clients connect directly to the LG V20 hotspot and use the SENTINEL service while they remain within that Wi-Fi network's practical range. Multi-hop relaying, hotspot chaining, IP forwarding between phones, and mesh networking are explicitly out of scope. A connected client does not automatically extend the network by enabling its own hotspot.
 
 ## 4. Main components
 
@@ -108,7 +108,7 @@ Peer-to-peer node federation and automatic relay expansion are planned capabilit
 
 - Local network access is not proof of identity or authorization.
 - Require authenticated sessions and server-side authorization checks.
-- Use HTTPS where certificates can be provisioned; document the local trust/bootstrap process.
+- The current local-network prototype uses HTTP only. Do not add credentials or private-message features until a transport-security approach suitable for ordinary iOS and Android clients is selected and verified.
 - Encrypt secrets at rest and keep keys outside source control.
 - Apply message size limits, rate limits, and audit security-sensitive actions.
 - Health endpoint reports process and persistence readiness.
@@ -143,61 +143,28 @@ Only after this gate passes should the full API and realtime stack be implemente
 These questions must be answered before locking the wire protocol or claiming mesh-network capability.
 
 
-## 9. Server-orchestrated relay expansion
+## 9. Network scope and device limits
 
-### User experience
+The first release provides one local Wi-Fi coverage area hosted by the LG V20 hotspot.
 
-A person near an existing SENTINEL coverage edge chooses "Expand the network" on their connected device. That request is sent to the current SENTINEL server. The user should not need to manually configure IP forwarding, routes, ports, NAT, or relay services.
+- A client connects directly to the LG V20 hotspot and reaches the SENTINEL server over that same local network.
+- A client is not treated as a repeater merely because it runs the SENTINEL app or has its own hotspot feature.
+- Wi-Fi STA+AP concurrency, NAT, IP forwarding between phones, and multi-hop routing are not assumed on unrooted Android or iOS devices.
+- No relay capability is advertised or implemented in this release.
+- If a future platform provides a supported, permission-compliant relay mechanism, it requires a separate architecture decision and real-device validation.
 
-### Control plane and execution model
-
-1. The requesting node sends an authenticated network-expansion request to the current server.
-2. The server checks node identity, authorization, topology, and the requesting node's declared capabilities.
-3. The server selects or approves a relay candidate and sends it a scoped relay-activation instruction/configuration.
-4. The SENTINEL agent running locally on that relay device performs supported operations through the platform adapter (for example, requesting an OS-supported hotspot/AP mode, starting the relay service, and configuring app-level forwarding).
-5. The relay agent reports the actual interfaces, addresses, capabilities, and health state back to the server.
-6. The server updates the network topology and advertises the new attachment point to eligible nodes.
-7. If activation fails or connectivity is lost, the agent reports failure and the server withdraws the unavailable route.
-
-The server is the control plane: it decides, authorizes, coordinates, and distributes configuration. The relay device is the execution point for local operating-system and network operations. A server cannot remotely open ports, enable hotspot mode, or change Android routing on an uncooperative device merely by sending an HTTP request; a SENTINEL agent, platform permission, and supported hardware are required.
-
-### Relay capability model
-
-Each node advertises capabilities independently:
-- client: can connect to another node.
-- accessPoint: can create a local Wi-Fi network while maintaining the required upstream link (hardware/OS dependent).
-- relay: can forward SENTINEL application traffic between attached nodes and upstream peers.
-- ipForwarding: can route IP packets between interfaces (may require privileged OS support).
-- storeForward: can persist authorized messages/content and deliver them later.
-- cache: can store and serve permitted content.
-
-Do not infer relay or ipForwarding from accessPoint. An AP can exist without usable upstream forwarding. Do not require root for the baseline design: use supported Android APIs and app-level relay where possible, and report unsupported capabilities honestly. Advanced system-level routing may require privileged access or a dedicated router.
-
-### Security and safety
-
-- Relay activation is an authenticated, authorized, auditable operation.
-- A node must explicitly consent to being used as a relay and may revoke that consent.
-- Commands are scoped, time-limited, replay-protected, and bound to a node identity.
-- Private message contents are not exposed to intermediate relays; end-to-end encryption remains a protocol requirement.
-- The server must not advertise a relay as active until the agent confirms activation and an end-to-end reachability check succeeds.
-- The topology and route state must expire when a relay stops reporting health.
-
-### Important distinction
-
-The user-facing action is one tap, but the underlying operation is distributed: the server orchestrates; each participating node executes locally within its OS/hardware permissions. "Expand network" does not guarantee a specific physical range; actual reach depends on radio conditions, placement, interference, and supported interfaces.
+The coverage boundary is the practical radio range and capacity of the LG V20 hotspot. Devices outside that coverage cannot reach this single-node installation unless they have another independent path to it.
 
 
 ## 10. Offline identity and transport-security sequence
 
-The current message API accepts caller-supplied sender and recipient UUIDs and has no authentication. These values are identifiers only. Treat the current API as development-only.
+The current message API accepts caller-supplied sender and recipient UUIDs and has no authentication. These values are identifiers only. Treat the current API as controlled development software.
 
-The accepted design is recorded in [ADR 0002](adr/0002-offline-identity-and-authorization.md). Implementation order is deliberately gated:
+The first pilot is limited to a trusted, physically controlled local hotspot network. The API currently uses HTTP. A shared Wi-Fi password is not a substitute for user identity or authorization.
 
-1. Provision a node TLS certificate and private key without committing secrets.
-2. Provide a documented offline trust/bootstrap experience for iOS and Android clients. A browser certificate warning that users are told to ignore is not an acceptable trust model.
-3. Only after HTTPS is verified, add operator-created, high-entropy, single-use enrollment invitations.
-4. Create user identities and independently revocable device sessions. Store password hashes and hashes of random opaque session tokens, never plaintext credentials or tokens.
-5. Derive message sender identity from the authenticated session. Scope reads to the authenticated user and enforce conversation membership on every operation.
-6. Add rate limits, audit events with secret/body redaction, and tests for replay, expiry, revocation and authorization bypass.
+Before implementing account passwords, bearer sessions, or private messaging:
+1. Select a transport-security approach that works with ordinary iOS and Android client onboarding.
+2. Verify that approach on real devices without requiring users to ignore browser warnings or manually install a private CA on every client.
+3. Then add operator-created enrollment invitations, authenticated identities, revocable device sessions, and server-side conversation authorization.
 
-Do not expose passwords, invitation codes or bearer tokens over plain HTTP. HTTPS protects transport to the node; it does not provide end-to-end encryption because the node can read message content. E2EE requires a separate protocol and key-management review.
+Do not transmit real credentials or sensitive/private messages over the current unauthenticated HTTP prototype. HTTPS and end-to-end encryption are separate security properties; neither is currently implemented.
