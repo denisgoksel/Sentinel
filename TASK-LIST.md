@@ -2,7 +2,7 @@
 
 > **Purpose:** This file is the compact, authoritative working memory for future SENTINEL sessions. Read this before reopening source files or asking the user to repeat project history. It records verified work, current device facts, known defects, design constraints, and the next tasks in dependency order.
 >
-> **Last updated:** 2026-12-21  
+> **Last updated:** 2026-12-22  
 > **Repository:** https://github.com/denisgoksel/Sentinel  
 > **Default branch:** main  
 > **Project name:** SENTINEL (do not revert to the former working name OFFGRID).
@@ -322,14 +322,14 @@ The cache-busting query was used to avoid stale raw GitHub content. When giving 
 - [x] **C2 — Create a .NET solution structure** without prematurely splitting into many projects.
 - [x] **C3 — Add configuration binding and validation** for node name, port, data path and environment.
 - [ ] **C4 — Add structured health/readiness checks.** Distinguish process alive from persistence/network readiness as components are introduced.
-- [ ] **C5 — Add automated unit/integration tests** for the endpoints and core services.
+- [x] **C5 — Add automated unit/integration tests** for the endpoints and core services. Initial xUnit suite passed on MacBook Air M4 on 2026-12-22; this verifies the current configuration/readiness tests, not future messaging behavior.
 - [ ] **C6 — Add version/build metadata** so the dashboard and diagnostics identify the deployed build/commit.
 - [ ] **C7 — Add SQLite only when a first durable data use case is ready.** Use migrations and a persistent location; test restart and backup/restore.
 
 ### D. First useful communication feature (single node)
 
-- [ ] **D1 — Define a minimal domain model:** node, user, conversation, message and message status.
-- [ ] **D2 — Define API contracts and validation** before building UI interactions.
+- [x] **D1 — Define the first messaging domain model** (conversation/message identifiers, sender/recipient, text body, UTC timestamps and accepted status). See `docs/MESSAGING-PROTOCOL.md`. User/authentication entities remain a later security milestone.
+- [x] **D2 — Define the initial message HTTP contract and validation** (`POST /api/messages`, recipient read contract, limits, idempotency and response semantics). See `docs/MESSAGING-PROTOCOL.md`.
 - [ ] **D3 — Implement user enrollment/authentication** appropriate for an isolated emergency LAN.
 - [ ] **D4 — Implement server-side authorization**; joining the Wi-Fi must not grant message access.
 - [ ] **D5 — Implement direct text messaging** between two clients.
@@ -713,9 +713,17 @@ Architecture boundaries:
 - **C4 complete for the Mac healthy path.** LG V20 deployment validation remains separate and is not implied by this test.
 
 
-### C5 — İlk API otomatik test projesi eklendi — 2026-12-21
+### C5 — İlk API otomatik test projesi eklendi ve doğrulandı — 2026-12-22
 
 - Added `tests/Sentinel.Api.Tests` targeting .NET 10 with xUnit and registered it in the root `Sentinel.sln`.
-- Added configuration tests for defaults, custom node/port/log level, invalid ports, invalid log level, and relative data-directory resolution.
+- Added configuration tests for defaults, custom node/port/log level, invalid ports, and relative data-directory resolution.
 - Added readiness tests for dashboard-present and dashboard-missing states.
-- Test source is committed, but **restore/build/test execution has not yet been verified on the MacBook Air M4**. Run `dotnet test Sentinel.sln -c Release` after pulling the latest `main`. Fix any compile/runtime failures before marking C5 complete.
+- Added `tests/Sentinel.Api.Tests/Usings.cs` with `global using Xunit;` after the first compile exposed missing xUnit namespace imports.
+- User confirmed `dotnet test Sentinel.sln -c Release` completed successfully on the MacBook Air M4 on 2026-12-22.
+- Scope of this verification: the current configuration/readiness test suite only. It does not verify the future messaging or SQLite implementation.
+
+### D1–D2 — İlk mesajlaşma sözleşmesi tanımlandı — 2026-12-22
+
+- Added `docs/MESSAGING-PROTOCOL.md` with the first single-node, text-only messaging scope, message fields, HTTP request/response contract, validation rules, idempotency behavior, SQLite schema direction, transaction boundary, implementation order and explicit security gate.
+- The contract is a design artifact, not an implemented or tested messaging feature.
+- First implementation target: SQLite-backed durable message acceptance. Authentication, authorization, SignalR, multi-node forwarding and end-to-end encryption remain out of scope for this first slice.
