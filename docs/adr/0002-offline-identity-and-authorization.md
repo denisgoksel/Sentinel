@@ -31,7 +31,7 @@ Authentication must work without internet access, avoid dependence on a cloud id
 
 - A user has a stable server-generated UUID and a display name.
 - A device/session is separately identifiable and independently revocable.
-- Initial sign-in uses a username plus password over HTTPS. Passwords are stored only as salted, adaptive password hashes using a maintained framework implementation; never reversible encryption or plaintext.
+- Once a suitable secure transport is selected and verified, initial sign-in may use a username plus password. Passwords must be stored only as salted, adaptive password hashes using a maintained framework implementation; never reversible encryption or plaintext.
 - The server issues a cryptographically random, opaque bearer session token. Only a SHA-256 hash of the token is stored.
 - Sessions have an explicit expiry and can be revoked. Token values are shown only once and are never logged.
 - Password reset and account recovery are operator-mediated for the first offline pilot; no email/SMS dependency is introduced.
