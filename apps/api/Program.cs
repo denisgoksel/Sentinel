@@ -77,9 +77,9 @@ app.MapGet("/api/wiki/article", async (string? path, HttpContext context) =>
         using var response = await kiwixHttp.GetAsync(
             "raw/wikipedia_tr_all_maxi_2026-09/content/" + string.Join("/", path.Split('/').Select(Uri.EscapeDataString)),
             context.RequestAborted);
-        var body = await response.Content.ReadAsByteArrayAsync(context.RequestAborted);
-        return Results.Bytes(body, response.Content.Headers.ContentType?.ToString() ?? "text/html; charset=utf-8",
-            statusCode: (int)response.StatusCode);
+        var body = await response.Content.ReadAsStringAsync(context.RequestAborted);
+        return Results.Content(body, response.Content.Headers.ContentType?.ToString() ?? "text/html; charset=utf-8",
+            Encoding.UTF8, (int)response.StatusCode);
     }
     catch (HttpRequestException)
     {
