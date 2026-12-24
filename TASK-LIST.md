@@ -1013,4 +1013,5 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - Kiwix ham içerik uç noktasından görsel/medya kaynaklarını SENTINEL aynı-origin API üzerinden sunmak için `GET /api/wiki/resource?path=...` eklendi.
 - Kaynak yolu doğrulaması, 20 MiB yanıt sınırı ve upstream içerik türünün korunması eklendi.
 - Wikipedia okuyucusunda makale içindeki `img[src]`, `source[src]`, `video[poster]` ve `srcset` yolları yerel SENTINEL proxy'sine dönüştürülüyor.
-- **Henüz test edilmedi:** Mac'te derleme, gerçek bir makalede görsel isteği ve LG V20'de çevrimdışı görsel yükleme doğrulanmalı. Bazı özel Kiwix medya yolları veya CSS arka plan görselleri için ek eşleme gerekebilir.
+- **Mac üzerinde kullanıcı doğrulaması başarılı (2026-12-25):** Kullanıcı güncel kodu çekip derledikten sonra Wikipedia makale görsellerinin SENTINEL okuyucusunda yüklendiğini doğruladı.
+- **Kalan doğrulama:** LG V20 üzerinde, internet bağlantısı kapalıyken görsellerin yüklenmesi; ayrıca özel Kiwix medya yolları ve CSS arka plan görsellerinin kapsamı kontrol edilmeli.
