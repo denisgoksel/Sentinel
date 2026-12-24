@@ -31,6 +31,7 @@ builder.Services.AddSingleton(new SqliteMessageStore(options.DataDirectory));
 builder.Services.AddSingleton(new SqliteContentCatalogStore(options.DataDirectory));
 builder.Services.AddSingleton(new SentinelStorageHealth(options.DataDirectory, options.ContentDirectory));
 builder.Services.AddSingleton<IContentFileStorage>(_ => new FileSystemContentStorage(options.ContentDirectory));
+builder.Services.AddSingleton(new EmergencyGuideCatalog(options.DataDirectory));
 
 var app = builder.Build();
 var messageStore = app.Services.GetRequiredService<SqliteMessageStore>();
@@ -85,6 +86,78 @@ app.MapGet("/", () =>
         return Results.Content("<!doctype html><html lang=\"tr\"><meta charset=\"utf-8\"><title>SENTINEL</title><h1>SENTINEL</h1><p>Arayuz dosyasi bulunamadi.</p></html>", "text/html; charset=utf-8");
     }
     return Results.Content(File.ReadAllText(indexPath), "text/html; charset=utf-8");
+});
+
+// Public emergency guide reads are limited to reviewed, explicitly published items.
+app.MapGet("/api/emergency/guides", async (
+    string? q,
+    int? limit,
+    EmergencyGuideCatalog guides,
+    HttpContext context) =>
+{
+    if (q?.Length > 120 || q?.Any(char.IsControl) == true)
+        return Results.ValidationProblem(new Dictionary<string, string[]>
+        {
+            ["q"] = ["q must be at most 120 printable characters."]
+        });
+
+    if (limit is < 1 or > 50)
+        return Results.ValidationProblem(new Dictionary<string, string[]>
+        {
+            ["limit"] = ["limit must be between 1 and 50."]
+        });
+
+    try
+    {
+        var items = await guides.SearchAsync(q, limit ?? 20, context.RequestAborted);
+        return Results.Ok(new { items, count = items.Count });
+    }
+    catch (SqliteException exception)
+    {
+        logger.LogError("Emergency guide catalog query failed. TraceId={TraceId}; SqliteErrorCode={SqliteErrorCode}",
+            context.TraceIdentifier, exception.SqliteErrorCode);
+        return Results.Problem(title: "Emergency guide catalog is temporarily unavailable.",
+            statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+});
+
+app.MapGet("/api/emergency/guides/categories", async (
+    EmergencyGuideCatalog guides,
+    HttpContext context) =>
+{
+    try
+    {
+        return Results.Ok(await guides.GetCategoriesAsync(context.RequestAborted));
+    }
+    catch (SqliteException exception)
+    {
+        logger.LogError("Emergency guide categories query failed. TraceId={TraceId}; SqliteErrorCode={SqliteErrorCode}",
+            context.TraceIdentifier, exception.SqliteErrorCode);
+        return Results.Problem(title: "Emergency guide catalog is temporarily unavailable.",
+            statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+});
+
+app.MapGet("/api/emergency/guides/{id}", async (
+    string id,
+    EmergencyGuideCatalog guides,
+    HttpContext context) =>
+{
+    if (!Guid.TryParse(id, out var guideId) || guideId == Guid.Empty)
+        return Results.BadRequest(new { error = "invalid_guide_id" });
+
+    try
+    {
+        var item = await guides.GetAsync(guideId, context.RequestAborted);
+        return item is null ? Results.NotFound(new { error = "guide_not_found" }) : Results.Ok(item);
+    }
+    catch (SqliteException exception)
+    {
+        logger.LogError("Emergency guide detail query failed. TraceId={TraceId}; SqliteErrorCode={SqliteErrorCode}",
+            context.TraceIdentifier, exception.SqliteErrorCode);
+        return Results.Problem(title: "Emergency guide catalog is temporarily unavailable.",
+            statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
 });
 
 app.MapGet("/health", (HttpContext context) => Results.Ok(new
