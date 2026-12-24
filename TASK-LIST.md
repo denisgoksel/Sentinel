@@ -1016,9 +1016,10 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - **Mac üzerinde kullanıcı doğrulaması başarılı (2026-12-25):** Kullanıcı güncel kodu çekip derledikten sonra Wikipedia makale görsellerinin SENTINEL okuyucusunda yüklendiğini doğruladı.
 - **Kalan doğrulama:** LG V20 üzerinde, internet bağlantısı kapalıyken görsellerin yüklenmesi; ayrıca özel Kiwix medya yolları ve CSS arka plan görsellerinin kapsamı kontrol edilmeli.
 
-### 2026-12-25 — Android Wikipedia makale içi bağlantı düzeltmesi
+### 2026-12-25 — Android Wikipedia makale içi bağlantı sorunu ve çözüm adayı
 
 - LG V20 testinde arama sonucu ve ilk makale açılıyor; makale içi bağlantıya dokununca okuyucunun arama ekranına döndüğü bildirildi.
-- `apps/api/wwwroot/wiki.html` içindeki iframe bağlantı yakalama mantığı, eski Android tarayıcılarında daha uyumlu olması için document-level delegated click yerine her makale bağlantısına doğrudan `onclick` handler bağlayacak şekilde güncellendi. Handler varsayılan iframe navigasyonunu engelliyor ve makaleyi SENTINEL okuyucusunda `openArticle` üzerinden açıyor.
-- Commit: `6390fdb`.
-- **LG V20 doğrulaması bekliyor:** Mac'te güncel kodu çekip `update-web.sh` ile telefona dağıt; aynı makalede iç bağlantı ve ardışık 2-3 makale geçişini test et.
+- İlk deneme: iframe içindeki her bağlantıya doğrudan `onclick` handler bağlandı (commit `6390fdb`); kullanıcı LG V20'de sorunun devam ettiğini doğruladı. Bu yaklaşım sorunu çözmedi.
+- **Yeni uygulama (commit `30d51f2`):** Makale içeriği artık sandbox'lı `srcdoc` iframe içine değil, okuyucu sayfasının kendi DOM'una yerleştiriliyor. Böylece Android'in iframe/srcdoc navigasyon ve olay yakalama farklılıkları devreden çıkarılıyor. İçerik eklenmeden önce script/form/iframe/object/embed öğeleri ve tüm inline `on*` olay nitelikleri temizleniyor. Makale bağlantıları ana belge üzerinde yakalanıp `openArticle` ile SENTINEL okuyucusunda açılıyor; iç bağlantı yolları yine yerel API üzerinden yükleniyor.
+- Bu değişiklik kaynak kod seviyesinde uygulandı; **LG V20 cihaz kabul testi henüz yapılmadı.**
+- **Kullanıcı testi:** Mac'te `git pull`, Release build ve `update-web.sh` dağıtımı; ardından Ali Candaş → Türkiye bağlantısı ve en az iki ardışık iç bağlantı geçişi. Arama sonuçlarına dönme düğmesi ve görseller de regresyon testine dahil edilmeli.
