@@ -986,3 +986,13 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - UI değişikliği: `apps/api/wwwroot/index.html`, commit `25b9ea8`.
 - **Bekleyen doğrulama:** Kullanıcı GitHub'dan güncel kodu Mac'e çekip update-web.sh ile LG V20'ye dağıttıktan sonra ana sayfadaki Bilgi Merkezi kartına basarak yönlendirmeyi test etmeli. Mac ve LG V20 Kiwix süreçlerinin yeniden başlatma sonrası otomatik açılması henüz yapılandırılmadı; şu an elle başlatılıyorlar.
 - **Henüz yapılmadı:** Tam internet kesintisi testi, Kiwix servislerinin kalıcı/arka plan servisleri olarak yönetimi ve Kiwix durum sağlık göstergesi.
+
+
+### 2026-12-25 — SENTINEL/Kiwix ortak servis yaşam döngüsü
+
+- `fix-launcher.sh`, `sentinel start` çağrısında Kiwix'i de başlatacak şekilde güncellendi. Kiwix arşivi: `/opt/sentinel/data/kiwix/wikipedia_tr_all_maxi_2026-09.zim`; ikili dosya `/opt/kiwix-tools` altında aranır; HTTP portu 8081.
+- `sentinel status` artık SENTINEL (8080) ve Kiwix (8081) durumlarını ayrı raporlar.
+- `sentinel stop` önce Kiwix'i, ardından SENTINEL API sürecini durdurmayı dener. Kiwix başlatılamazsa SENTINEL yine de çalışır; Kiwix logu Termux'ta `~/.sentinel-kiwix.log` dosyasına yazılır.
+- GitHub commitleri: `2dbf5d3` ve `256e9a9`.
+- **Henüz LG V20 üzerinde doğrulanmadı.** Kullanıcı internetsiz olduğu için güncel `fix-launcher.sh` dosyasını telefona aktarma adımı bekliyor. Aktarım sonrası start/status/stop ve iPhone LAN erişimi test edilmeli.
+- `install-termux.sh` içindeki gömülü eski başlatıcı henüz bu Kiwix entegrasyonuna eşitlenmedi. Temiz kurulum öncesi ayrıca güncellenmeli.
