@@ -3,7 +3,7 @@
   "language": "tr-TR",
   "bundleTitle": "SENTINEL Acil Durum Rehberleri",
   "bundleUpdatedAt": "2026-12-24",
-  "editorialNote": "SENTINEL çevrimdışı acil durum başvuru kaynağı. İçerikler genel güvenlik ve ilk yardım bilgilendirmesidir; profesyonel eğitim, sağlık değerlendirmesi veya olay yerindeki yetkili talimatlarının yerine geçmez. Önce kendi güvenliğini sağla. Hayati tehlikede acil yardım çağır ve görevlinin yönlendirmesini izle. Bilinmeyen doz, ilaç, kimyasal karışım veya tehlikeli kurtarma manevrası deneme.",
+  "editorialNote": "Bu paket kriz anında adım adım başvuru için hazırlanmış çevrimdışı saha rehberi taslağıdır. İçerikler sağlık/afet uzmanı incelemesi bekler; sertifikalı eğitim, profesyonel müdahale ve olay yerindeki yetkili talimatlarının yerine geçmez. Önce olay yeri güvenliği, ardından acil yardım çağrısı ve yalnızca güvenli/öğrenilmiş müdahaleler.",
   "guides": [
     {
       "id": "deprem-guvenli-davranis",
@@ -213,96 +213,173 @@
     },
     {
       "id": "ilk-yardim-acil-durum",
-      "title": "İlk Yardım: Olay Yeri Güvenliği ve Yaşam Desteği",
-      "summary": "Olay yeri güvenliği, bilinç ve solunum kontrolü, temel yaşam desteği ve yardım gelene kadar güvenli yaklaşım.",
+      "title": "İlk Yardım: İlk 10 Saniye ve Hayat Kurtarma Sırası",
+      "summary": "Olay yeri güvenliği, acil yardım çağrısı, hızlı değerlendirme ve yaşamı tehdit eden durumlarda ilk adımlar.",
       "category": "İlk Yardım",
       "icon": "✚",
       "readingMinutes": 6,
       "sourceName": "T.C. Sağlık Bakanlığı — İlk Yardım Eğitim Sunumları",
       "sourcePublishedAt": "21.12.2026",
-      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "reviewStatus": "Genişletilmiş saha rehberi taslağı; sağlık/afet uzmanı incelemesi bekliyor.",
       "sections": [
         {
-          "heading": "Önce olay yeri güvenliği",
-          "callout": "Kendini ikinci bir yaralı hâline getirme. Yangın, trafik, elektrik, gaz, çökme veya kimyasal tehlike varsa güvenli değilse yaklaşma.",
+          "heading": "ŞİMDİ OLUYORSA — Önce güvenlik, sonra yardım",
           "bullets": [
-            "Olay yerini uzaktan değerlendir; tehlike sürüyorsa güvenli alana geç ve 112'yi ara.",
-            "Eldiven gibi bariyer kullanabiliyorsan kan ve vücut sıvılarıyla doğrudan temastan kaçın.",
-            "Yaralıyı yalnızca bulunduğu yerde kalması yaşamını tehdit ediyorsa ve güvenli şekilde mümkünse taşı. Omurga yaralanması şüphesinde gereksiz hareket ettirme."
+            "Kendini tehlikeye atma. Trafik, yangın/duman, elektrik, gaz, kimyasal, çökme, şiddet veya su akıntısı varsa güvenli mesafede kal.",
+            "Bir kişiye acil yardım çağrısı yaptır; başka bir kişiye AED/OED veya ilk yardım çantası getirmesini söyle. Tek başınaysan telefonu hoparlöre al.",
+            "Birden çok yaralı varsa önce yaşamı tehdit eden kanama, yanıtsızlık ve normal solunum yokluğuna odaklan."
+          ],
+          "callout": "Olay yerine girmek seni de yaralı yapacaksa yaklaşma. Profesyonel kurtarma ekiplerini bekle."
+        },
+        {
+          "heading": "İlk 10 saniye: hızlı değerlendirme",
+          "bullets": [
+            "Yanıt: Kişiye seslen, omzuna hafifçe dokun. Yanıt veriyor mu?",
+            "Solunum: Yanıtsızsa hava yolunu aç ve normal solunumu en fazla 10 saniye değerlendir. Tek tük iç çekme/gasping normal solunum değildir.",
+            "Hayati kanama: Fışkırır tarzda, hızla biriken veya durmayan kanama varsa diğer değerlendirmelerden önce güçlü doğrudan bası uygula.",
+            "Çevre: Birden fazla yaralı, yangın, elektrik, gaz veya kimyasal tehlikesini tekrar kontrol et."
           ]
         },
         {
-          "heading": "Bilinç ve solunum",
+          "heading": "Acil yardım çağrısında verilecek bilgiler",
           "bullets": [
-            "Kişiye seslen ve omzuna hafifçe dokunarak yanıt verip vermediğini kontrol et.",
-            "Yanıt yoksa 112'yi hoparlöre alarak ara; adresi, olayın ne olduğunu ve yaralının durumunu söyle. Operatörün sorularını ve yönlendirmesini izle.",
-            "Normal solunum olup olmadığını en fazla 10 saniye değerlendir. Tek tük iç çekme/gasping normal solunum değildir.",
-            "Kişi yanıtsız ve normal solumuyorsa 112 görevlisinin yönlendirmesiyle temel yaşam desteğine başla. Eğitimliysen öğrendiğin güncel CPR uygulamasını uygula.",
-            "OED/AED cihazı varsa aç ve cihazın sesli-görsel talimatlarını izle. Cihaz analiz/şok sırasında kimsenin kişiye dokunmadığından emin ol."
+            "Önce açık adresi, il/ilçe/mahalle, cadde-sokak, bina/kat/daire ve kolay görülen konumu söyle.",
+            "Ne olduğunu kısa ve net anlat: trafik kazası, yangın, düşme, bayılma, nefes alamama vb.",
+            "Yaralı/etkilenen kişi sayısını, bilinç ve solunum durumunu, devam eden tehlikeyi belirt.",
+            "Telefon numaranı ver; görevli sorularını yanıtla ve telefonu kapatmanı söyleyene kadar hatta kal.",
+            "Kalabalıktan tek bir kişiyi ambulansı karşılamak ve ekibi yönlendirmekle görevlendir."
           ]
         },
         {
-          "heading": "Yardım gelene kadar",
+          "heading": "ABCDE: Hayatı tehdit eden sorunları sırayla fark et",
           "bullets": [
-            "Kişiyi sıcak tut, gereksiz hareket ettirme ve durumundaki değişiklikleri takip et.",
-            "Bilinç bozukluğu, ciddi yaralanma veya ameliyat ihtimali olabilecek kişiye yiyecek, içecek ya da ilaç verme.",
-            "Nefes almayan veya bilinci kapalı kişiye ağızdan hiçbir şey verme.",
-            "112'ye tekrar bilgi ver: solunum, bilinç, kanama veya çevresel tehlikede değişiklik olduysa bildir."
+            "A — Airway / Hava yolu: Kişi konuşabiliyor mu? Ağızda görünen tıkanıklık var mı? Boyun travması şüphesinde gereksiz hareket ettirme.",
+            "B — Breathing / Solunum: Göğüs hareketi, nefes alma güçlüğü, morarma ve anormal solunum var mı?",
+            "C — Circulation / Dolaşım: Büyük kanama, soluk-soğuk-terli cilt, bayılma veya şok belirtileri var mı?",
+            "D — Disability / Nörolojik durum: Bilinç, konuşma, kol-bacak gücü, nöbet veya ani davranış değişikliği var mı?",
+            "E — Exposure / Çevresel inceleme: Yaralanmaları güvenli biçimde fark et; kişiyi soğuktan, sıcaktan ve mahremiyet kaybından koru."
+          ],
+          "callout": "ABCDE profesyonel ekiplerin sistematik değerlendirme yaklaşımıdır; eğitimli değilsen karmaşık muayeneye dalma. Öncelik acil yardım çağrısı ve basit hayat kurtarıcı adımlardır."
+        },
+        {
+          "heading": "Yanıtsız ama normal soluyor",
+          "bullets": [
+            "Omurga/baş-boyun travması şüphesi yoksa güvenli yan pozisyon hava yolunu açık tutmaya yardımcı olabilir.",
+            "Travma şüphesinde kişiyi gereksiz çevirmeden baş-boyun-gövde hizasını koru; kusma veya hava yolu tehlikesi varsa acil çağrı görevlisinin yönlendirmesini izle.",
+            "Solunumu düzenli yeniden kontrol et; kötüleşirse veya normal solunum kaybolursa CPR başlat."
           ]
         },
         {
-          "heading": "Eğitim şart",
+          "heading": "Yanıtsız ve normal solumuyor",
+          "bullets": [
+            "Acil yardım çağrısı ve AED/OED iste. Telefonu hoparlöre al.",
+            "Yetişkinde göğüs ortasına dakikada 100–120 hızla, 5–6 cm derinlikte bası uygula; her basıdan sonra göğsün geri yükselmesine izin ver.",
+            "Eğitimliysen 30 bası/2 kurtarıcı nefes döngüsü uygula. Eğitimli değilsen göğüs basısını kesintisiz sürdür ve görevlinin talimatını izle.",
+            "AED/OED gelir gelmez aç, pedleri çıplak göğse yerleştir ve sesli talimatlara uy. Analiz/şok sırasında kimsenin dokunmadığını kontrol et."
+          ],
+          "callout": "Normal solunum yoksa nabız aramakla zaman kaybetme. Göğüs basısına başla."
+        },
+        {
+          "heading": "Yapma",
+          "bullets": [
+            "Bilinci kapalı kişiye su, yiyecek, ilaç veya şeker verme.",
+            "Kişiyi tokatlama, sarsma, yüzüne su dökme veya zorla ayağa kaldırma.",
+            "Kırığı düzeltme, çıkığı yerine oturtma, gömülü cismi çekme.",
+            "Boyun/sırt yaralanması şüphesinde zorunlu olmadıkça taşıma; tehlike varsa güvenli tahliye için en az hareketle çıkar.",
+            "Yardım çağrısını fotoğraf/video çekmek veya sosyal medyada paylaşmak için geciktirme."
+          ]
+        },
+        {
+          "heading": "Müdahale kaydı",
           "paragraphs": [
-            "Bu sayfa uygulamalı ilk yardım eğitiminin yerini tutmaz. Temel yaşam desteği, hava yolu tıkanıklığı ve OED kullanımı için Sağlık Bakanlığı onaylı ilk yardım eğitimine katılın."
+            "Belirti başlangıç saatini, bilinç/solunum değişimini, yapılan müdahaleyi ve varsa verilen ilacı/alerji bilgisini sağlık ekibine aktar. Kişi profesyonel ekibe devredilene kadar yanında kal."
           ]
         }
       ]
     },
     {
       "id": "kanama-kirik-yanik",
-      "title": "Kanama, Kırık ve Yanıkta İlk Yaklaşım",
-      "summary": "Ciddi kanamada doğrudan bası, kırığı sabitleme ve yanığı doğru soğutma.",
+      "title": "Kanama, Kırık ve Yanık: Ayrıntılı İlk Müdahale",
+      "summary": "Hayatı tehdit eden kanama, şok, kırık/çıkık, ısı-kimyasal-elektrik yanıklarında güvenli ilk yaklaşım.",
       "category": "İlk Yardım",
       "icon": "🩹",
       "readingMinutes": 7,
       "sourceName": "Sağlık Bakanlığı hastane ilk yardım bilgilendirmeleri",
       "sourcePublishedAt": "31.03.2022",
-      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "reviewStatus": "Genişletilmiş saha rehberi taslağı; sağlık/afet uzmanı incelemesi bekliyor.",
       "sections": [
         {
-          "heading": "Ciddi dış kanama",
+          "heading": "ŞİMDİ OLUYORSA — Şiddetli kanamayı durdur",
           "bullets": [
-            "112'yi ara veya arat. Yaraya temiz bez veya gazlı bezle doğrudan ve sürekli bası uygula.",
-            "Bez kanla dolarsa ilk bezi kaldırma; üzerine yeni bez koyup basıyı sürdür.",
-            "Yaraya saplanmış cismi çıkarma; cismin çevresine bası uygula ve sağlık ekibini bekle.",
-            "Turnike, yalnızca uygun eğitim ve koşullarda, yaşamı tehdit eden uzuv kanamasında uygulanmalıdır. Gelişigüzel turnike yapma.",
-            "Solukluk, soğuk terleme, bilinç değişikliği veya bayılma şok belirtisi olabilir; 112'yi beklerken kişiyi sıcak tut ve yiyecek-içecek verme."
+            "Önce ortamın güvenliğini kontrol et; mümkünse eldiven veya bariyer kullan.",
+            "Kanayan yaranın üzerine temiz bez/gazlı bezle doğrudan, kesintisiz ve güçlü bası uygula.",
+            "Yardım çağır. Kanama durmuyorsa basıyı kaldırıp tekrar tekrar kontrol etme; profesyonel yönlendirmeyi izle."
+          ],
+          "callout": "Fışkıran, hızla biriken, geniş yaradan gelen veya basıyla durmayan kanama yaşamı tehdit edebilir."
+        },
+        {
+          "heading": "Hayatı tehdit eden dış kanama",
+          "bullets": [
+            "Yaranın tam üzerine elinle veya gazlı bezle kuvvetli doğrudan bası uygula. Basıyı yardım gelene kadar sürdür.",
+            "Kanama kontrol altına alındığında basıyı koruyacak basınçlı bandaj uygulanabilir; ilk pedi kaldırıp yaranın pıhtısını bozma.",
+            "Yaraya saplanmış cam, metal veya başka cismi çıkarma; cismin çevresine bası uygula ve sabitle.",
+            "Kol/bacakta yaşamı tehdit eden kanama doğrudan basıyla durmuyorsa, ticari turnike yalnızca uygun ekipman ve eğitim varsa kullanılmalıdır. Uygulandıktan sonra gevşetme/çıkarma; uygulama saatini not et.",
+            "Yaralıyı yatır, sıcak tut, gereksiz hareket ettirme ve şok belirtilerini izle."
+          ],
+          "callout": "Turnike boğaza, gövdeye veya eklem üzerine uygulanmaz. Doğaçlama ip/tel kullanmak doku hasarına yol açabilir; eğitim ve uygun ekipman olmadan deneme."
+        },
+        {
+          "heading": "Şok belirtileri ve korunma",
+          "bullets": [
+            "Soluk, soğuk, nemli cilt; hızlı-zayıf nabız, hızlı solunum, huzursuzluk, susama, sersemlik veya bilinç bulanıklığı şok belirtisi olabilir.",
+            "Acil yardım çağır; kanamayı kontrol et, kişiyi sıcak tut ve yiyecek/içecek verme.",
+            "Solunum sıkıntısı veya travma varsa zorla düz yatırma; rahat ettiği güvenli pozisyonu koru."
           ]
         },
         {
-          "heading": "Kırık ve çıkık şüphesi",
+          "heading": "Kırık, çıkık ve omurga yaralanması",
           "bullets": [
-            "Şekil bozukluğu, şiddetli ağrı, şişlik veya hareket kaybı varsa kırık olabileceğini düşün.",
-            "Kemiği veya eklemi yerine oturtmaya çalışma. Bölgeyi bulunduğu pozisyonda destekle ve gereksiz hareket ettirme.",
-            "Açık yarayı temiz bir örtüyle kapat; dışarı çıkan kemiğe bastırma.",
-            "Yüzük ve saat gibi sıkabilecek eşyaları, şişlik başlamadan ve bölgeyi oynatmadan çıkarabiliyorsan çıkar.",
-            "Ciddi yaralanma, uyuşma, soğukluk, renk değişimi veya açık kırıkta 112'yi ara."
+            "Şiddetli ağrı, şekil bozukluğu, şişlik, hareket kaybı, açık yara veya üzerine basamama kırık/çıkık şüphesidir.",
+            "Yaralı bölgeyi bulunduğu pozisyonda destekle; hareket ettirme ve kullanmasını engelle.",
+            "Kemiği düzeltmeye, çıkığı yerine oturtmaya veya açıkta görünen kemiği içeri itmeye çalışma.",
+            "Açık yarayı temiz bir örtüyle kapat; kanama varsa önce kontrol et. Yaraya baskı yaparak kemiği içeri itme.",
+            "Baş, boyun veya sırt travması, uyuşma, güç kaybı ya da yüksekten düşme varsa kişiyi gereksiz oynatma; acil yardım bekle."
           ]
         },
         {
-          "heading": "Isı yanığı",
+          "heading": "Isı yanığı: ilk müdahale",
           "bullets": [
-            "Yanma kaynağından uzaklaştır. Alev sürüyorsa koşma; yere yatıp yuvarlanarak söndürmeye çalış.",
-            "Yanık bölgeyi mümkün olan en kısa sürede serin/soğuk akan su altında yaklaşık 20 dakika soğut. Buz kullanma.",
-            "Yapışmamış yüzük, saat ve takıları şişmeden önce çıkar. Deriye yapışmış giysiyi çekme.",
-            "Kabarcıkları patlatma; yağ, diş macunu, krem veya başka ev ürünü sürme.",
-            "Yanığı temiz, yapışmayan bir örtüyle kapat. Geniş, derin, yüz/el/eklem/genital bölge yanığı veya solunum yolu etkilenmesinde 112/sağlık kuruluşuna başvur."
+            "Yanma kaynağından uzaklaştır. Kişinin giysisi yanıyorsa durdur, yere yatırıp yuvarlanmasına yardım et; alevi güvenli örtüyle boğ.",
+            "Yanık alanı mümkün olan en kısa sürede serin/ılık akan su altında yaklaşık 20 dakika soğut. Büyük yanıkta tüm vücudu soğutarak hipotermi oluşturma; yalnızca etkilenen alanı kontrollü soğut.",
+            "Yüzük, saat ve sıkı takıları şişlik başlamadan çıkar; deriye yapışmış giysi veya malzemeyi çekme.",
+            "Su kabarcıklarını patlatma. Buz, diş macunu, yoğurt, yağ, krem veya pudra sürme.",
+            "Soğutma sonrası temiz, yapışmayan örtüyle gevşekçe kapat; kişiyi sıcak tut."
           ]
         },
         {
-          "heading": "Kaynak ve sınırlar",
+          "heading": "Hangi yanık acildir?",
+          "bullets": [
+            "Yüz, boyun, el, ayak, genital bölge, büyük eklem veya çevresel (kol/bacağı halka gibi saran) yanıklar.",
+            "Derin, beyazlaşmış, kömürleşmiş, hissiz veya geniş alanı kaplayan yanıklar.",
+            "Kapalı alanda duman soluma, ses kısıklığı, ağız-burun çevresinde is, öksürük veya nefes darlığı.",
+            "Elektrik veya kimyasal kaynaklı yanıklar; küçük görünse bile iç hasar olabilir.",
+            "Çocuk, yaşlı veya ciddi kronik hastalığı olan kişide yanık."
+          ],
+          "callout": "Büyük/derin yanıkta acil değerlendirme gerekir. Soğutma için yardım çağrısını geciktirme."
+        },
+        {
+          "heading": "Kimyasal ve elektrik yanığı",
+          "bullets": [
+            "Kimyasal tozsa önce kendini koru; kuru tozu nazikçe uzaklaştır, ardından uygun olduğunda bol akan suyla uzun süre durula. Maddeyi başka kimyasalla nötralize etme.",
+            "Kirlenmiş giysileri güvenliyse çıkar; kimyasalın başka kişilere bulaşmasını önle.",
+            "Elektrik çarpmasında akım kesilmeden kişiye dokunma. Yüksek gerilim hattına yaklaşma.",
+            "Elektrik çarpması sonrası dışarıdan yanık görünmese de kalp ritmi ve iç yaralanma riski nedeniyle tıbbi değerlendirme gerekir."
+          ]
+        },
+        {
+          "heading": "Yardım gelene kadar ve sonrasında",
           "paragraphs": [
-            "Kanama ve kırık özetleri Sağlık Bakanlığına bağlı hastane bilgilendirmelerinden; yanık yaklaşımı ilgili ilk yardım eğitim materyalinden derlenmiştir. Elektrik ve kimyasal yanıklar, çocuk/bebek yanıkları ve geniş yanıklar acil profesyonel değerlendirme gerektirir."
+            "Kanama, bilinç ve solunumu izle. Yaralıyı sıcak tut. Yiyecek/içecek verme. Yaralanmanın nasıl olduğunu, kanamanın ne zaman başladığını ve uygulanan müdahaleleri ekibe aktar."
           ]
         }
       ]
@@ -511,142 +588,210 @@
     },
     {
       "id": "kalp-masaji-aed",
-      "title": "Kalp Durması: Kalp Masajı ve AED/OED",
-      "summary": "Yanıtsız ve normal solumayan yetişkinde yardım çağrısı, göğüs basısı ve otomatik şok cihazı.",
+      "title": "Kalp Durması: Yetişkinde CPR ve AED/OED Uygulama Rehberi",
+      "summary": "Yanıtsız ve normal solumayan yetişkinde adım adım göğüs basısı, kurtarıcı nefes ve AED/OED.",
       "category": "İlk Yardım",
       "icon": "🫀",
       "readingMinutes": 7,
       "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
       "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
-      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "reviewStatus": "Genişletilmiş saha rehberi taslağı; sağlık/afet uzmanı incelemesi bekliyor.",
       "sections": [
         {
-          "heading": "Önce tanı ve yardım",
+          "heading": "ŞİMDİ OLUYORSA — Yanıtsız ve normal solumuyor",
           "bullets": [
-            "Ortamın güvenli olduğundan emin ol. Kişiye seslen ve omzuna hafifçe dokun; yanıt yoksa yardım iste.",
-            "Normal solunumu en fazla 10 saniye kontrol et. Ara sıra iç çekme veya düzensiz iç çekiş normal solunum değildir.",
-            "Bir kişiye acil yardım çağırmasını, başka bir kişiye AED/OED getirmesini söyle. Yalnızsan telefonu hoparlöre alarak acil yardım hattını ara."
+            "Ortam güvenli mi kontrol et. Kişiye seslen ve omzuna hafifçe dokun.",
+            "Yanıt yoksa normal solunumu en fazla 10 saniye değerlendir. Tek tük iç çekme, horlama benzeri düzensiz nefes normal değildir.",
+            "Birine acil yardım çağırmasını, diğerine AED/OED getirmesini söyle. Yalnızsan telefonu hoparlöre al."
           ],
-          "callout": "Yanıtsız ve normal solumayan kişide kalp durması varsayılır: yardım çağrısı ve göğüs basısını geciktirme."
+          "callout": "Yanıtsız ve normal solumayan yetişkinde kalp durması varsayılır. Nabız aramakla vakit kaybetme."
         },
         {
-          "heading": "Yetişkinde göğüs basısı",
+          "heading": "Göğüs basısının doğru yeri ve tekniği",
           "bullets": [
-            "Kişiyi sert ve düz zeminde sırtüstü yatır. Göğsün ortasında, göğüs kemiğinin alt yarısına el topuğunu yerleştir; diğer elini üstüne koy.",
-            "Kollarını düz tut, omuzlarını ellerinin üzerine getir. Dakikada 100–120 bası hızında, yaklaşık 5–6 cm derinlikte bası uygula.",
-            "Her basıdan sonra göğsün tamamen geri yükselmesine izin ver; basılar arasında gereksiz bekleme yapma.",
-            "Eğitimliysen 30 bası ve 2 kurtarıcı nefes döngüsünü uygula. Eğitimli değilsen veya nefes vermek istemiyorsan kesintisiz göğüs basısına devam et.",
-            "Yorulursan başka biriyle yaklaşık 2 dakikada bir, basılara mümkün olan en az ara vererek değiş."
+            "Kişiyi mümkünse sert ve düz zeminde sırtüstü yatır. Göğsün ortasında, göğüs kemiğinin alt yarısına el topuğunu koy; diğer elini üzerine yerleştir.",
+            "Parmaklarını kaburgalara bastırma. Kollarını düz tut, omuzlarını ellerinin tam üzerine getir.",
+            "Dakikada 100–120 bası yap. Her bası yaklaşık 5–6 cm derinliğinde olmalı; 6 cm'den fazla bastırma.",
+            "Her basıdan sonra göğsün tamamen geri yükselmesine izin ver; göğse yaslanıp basıyı sürdürme.",
+            "Kesintileri en aza indir. Yorulursan başka kurtarıcıyla yaklaşık 2 dakikada bir hızlıca değiş."
           ]
         },
         {
-          "heading": "AED/OED cihazı geldiğinde",
+          "heading": "Kurtarıcı nefes: ne zaman?",
           "bullets": [
-            "Cihazı aç ve sesli/görsel talimatları izle. Göğsü açıp pedleri üzerlerindeki resme göre yapıştır.",
-            "Analiz sırasında kimsenin kişiye dokunmadığından emin ol. Şok önerilirse herkesin uzak olduğunu sesli kontrol et ve cihazın talimatını uygula.",
-            "Şoktan hemen sonra veya cihaz şok önermediğinde göğüs basısına yeniden başla; cihaz başka talimat verene kadar sürdür."
+            "Temel yaşam desteği eğitimin varsa 30 göğüs basısını 2 kurtarıcı nefesle sürdür.",
+            "Her nefes yaklaşık 1 saniye sürmeli ve göğsün yükseldiği kadar hava vermelisin; aşırı hava verme.",
+            "Eğitimli değilsen, nefes vermek istemiyorsan veya güvenli bariyer yoksa kesintisiz göğüs basısı yap; çağrı görevlisinin talimatını izle."
           ]
         },
         {
-          "heading": "Çocuk ve bebekler",
+          "heading": "AED/OED cihazını kullan",
+          "bullets": [
+            "Cihazı aç; sesli ve görsel talimatları izle. Göğsü aç ve pedleri resimde gösterilen yerlere çıplak cilde yapıştır.",
+            "Pedlerin yapışacağı göğüs ıslaksa hızla kurula. Kişi su birikintisindeyse güvenli kuru zemine al.",
+            "Analiz sırasında kimsenin kişiye dokunmadığını kontrol et. Şok önerilirse herkesin uzak olduğunu sesli teyit et ve düğmeye bas.",
+            "Şoktan hemen sonra veya şok önerilmediyse göğüs basısına yeniden başla. Cihaz tekrar analiz isteyene kadar sürdür."
+          ]
+        },
+        {
+          "heading": "Ne zaman durulur?",
+          "bullets": [
+            "Kişi normal solumaya ve amaçlı hareket etmeye başlarsa, profesyonel ekip devralırsa, ortam tehlikeli hâle gelirse veya fiziksel olarak devam edemiyorsan dur.",
+            "Kişi normal solumaya başlarsa solunumu sürekli izle; yeniden bozulursa CPR'a dön.",
+            "Profesyonel ekip gelene kadar kişiyi yalnız bırakma."
+          ]
+        },
+        {
+          "heading": "Çocuk ve bebeklerde önemli fark",
+          "bullets": [
+            "Çocuk ve bebek kalp durmasında neden çoğunlukla solunumla ilişkilidir; kurtarıcı nefesin önemi daha fazladır.",
+            "Bası yeri, derinliği, el tekniği ve bası-nefes oranı yaşa göre değişir. Yetişkin tekniğini otomatik olarak bebeğe uygulama.",
+            "Çocuk/bebek CPR'ı için özel ilk yardım eğitimi al; olay anında acil çağrı görevlisinin yönlendirmesini izle."
+          ]
+        },
+        {
+          "heading": "Güvenlik ve psikolojik destek",
           "paragraphs": [
-            "Çocuk ve bebeklerde teknik ve bası derinliği farklıdır. Bu rehber yetişkin içindir; çocuk/bebek için acil çağrı görevlisinin talimatını ve aldığın güncel eğitimi izle."
+            "AED cihazı talimatları önceliklidir. CPR sırasında kaburga yaralanması olabilir; bu, normal solumayan kişide müdahaleyi geciktirme nedeni değildir. Olaydan sonra kurtarıcılar da psikolojik destek ihtiyacı duyabilir."
           ]
         }
       ]
     },
     {
       "id": "bogulma-hava-yolu",
-      "title": "Boğulma ve Hava Yolu Tıkanması",
-      "summary": "Yemek veya yabancı cisim nedeniyle tıkanmada etkili öksürüğü tanı ve güvenli müdahaleyi öğren.",
+      "title": "Boğulma: Yiyecek ve Yabancı Cisimle Hava Yolu Tıkanması",
+      "summary": "Kısmi ve ağır tıkanmayı ayırt et; yetişkin ve bebekte farklı ilk yardım adımlarını öğren.",
       "category": "İlk Yardım",
       "icon": "🫁",
       "readingMinutes": 6,
       "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
       "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
-      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "reviewStatus": "Genişletilmiş saha rehberi taslağı; sağlık/afet uzmanı incelemesi bekliyor.",
       "sections": [
         {
-          "heading": "Kısmi tıkanma — kişi öksürebiliyor",
+          "heading": "ŞİMDİ OLUYORSA — Kişi konuşamıyor veya etkili öksüremiyor",
           "bullets": [
-            "Kişi konuşabiliyor, nefes alabiliyor ve güçlü öksürebiliyorsa öksürmeye teşvik et; sırtına vurma veya su içirmeye çalışma.",
-            "Yanında kal, kötüleşme veya öksürüğün etkisizleşmesi durumunu izle."
-          ]
-        },
-        {
-          "heading": "Ağır tıkanma — konuşamıyor veya nefes alamıyor",
-          "bullets": [
-            "Öksürük etkisiz, kişi konuşamıyor, nefes alamıyor veya morarıyorsa hemen yardım çağır.",
-            "Yetişkin ve 1 yaş üzeri çocukta öne eğilmesini sağla; kürek kemikleri arasına el topuğuyla en fazla 5 keskin sırt vuruşu uygula.",
-            "Çıkmazsa 5 karın basısı uygula: arkadan sarıl, yumruğunu göbek deliğinin biraz üstüne ve göğüs kemiğinin altına yerleştir; içe ve yukarı doğru çek.",
-            "5 sırt vuruşu ve 5 karın basısını cisim çıkana veya kişi bilincini kaybedene kadar dönüşümlü sürdür. Acil yardım çağrısını geciktirme."
+            "Önce tıkanmanın kısmi mi ağır mı olduğunu değerlendir. Kişi güçlü öksürebiliyor ve konuşabiliyorsa öksürmeye devam etmesini teşvik et.",
+            "Konuşamıyor, nefes alamıyor, etkisiz/hiç öksüremiyor veya morarıyorsa birine acil yardım çağırmasını söyle ve müdahaleye başla."
           ],
-          "callout": "Hamile veya belirgin obez kişide karın basısı yerine göğüs basısı uygulanır; eğitimli değilsen acil çağrı görevlisinin yönlendirmesini izle."
+          "callout": "Ağır tıkanmada su içirme, ağız içine körlemesine parmak sokma veya kişiyi yalnız bırakma."
         },
         {
-          "heading": "Bebeklerde ve bilinç kaybında",
+          "heading": "Kısmi tıkanma: etkili öksürük var",
           "bullets": [
-            "1 yaşından küçük bebeğe karın basısı uygulama. Bebek ilk yardımında 5 sırt vuruşu ve 5 göğüs basısı tekniği gerekir; acil çağrı görevlisinin yönlendirmesini izle.",
-            "Kişi bilincini kaybederse güvenli zemine yatır, acil yardım çağır ve normal solunum yoksa CPR başlat.",
-            "Ağız içinde açıkça görünen ve kolayca alınabilen cisim dışında körlemesine parmak sokma; cismi daha derine itebilirsin."
+            "Kişi konuşabiliyor, nefes alabiliyor ve güçlü öksürebiliyorsa öksürmesine izin ver; öksürük yabancı cismi çıkarabilir.",
+            "Sırtına vurma veya karın basısı uygulama; kötüleşme ve öksürüğün etkisizleşmesini izle.",
+            "Öksürük zayıflar, konuşma/nefes kesilir veya morarma gelişirse ağır tıkanma basamağına geç."
           ]
         },
         {
-          "heading": "Sonrasında",
-          "paragraphs": [
-            "Tıkanıklık açılsa bile karın/göğüs basısı uygulanan, devam eden öksürük veya nefes darlığı olan kişi sağlık değerlendirmesi almalıdır."
+          "heading": "Yetişkinde ağır tıkanma: 5 + 5 yöntemi",
+          "bullets": [
+            "Kişiyi öne eğ. El topuğuyla kürek kemikleri arasına en fazla 5 keskin sırt vuruşu yap; her vuruştan sonra cismin çıkıp çıkmadığını kontrol et.",
+            "Çıkmazsa arkadan sarıl. Yumruğunu göbek deliğinin biraz üstüne, göğüs kemiğinin altına yerleştir; diğer elinle kavra.",
+            "İçe ve yukarı doğru en fazla 5 karın basısı uygula.",
+            "Cisim çıkana, kişi etkili öksürmeye başlayana veya bilincini kaybedene kadar 5 sırt vuruşu ve 5 karın basısını dönüşümlü sürdür.",
+            "Bir başkası varsa acil yardım çağrısını eş zamanlı yaptır; yalnızsan telefonu hoparlöre al."
+          ],
+          "callout": "Hamile veya karnına sarılamadığın kişide karın basısı yerine göğüs basısı gerekir. Eğitimli değilsen görevli talimatını izle."
+        },
+        {
+          "heading": "1 yaş altı bebekte tıkanma",
+          "bullets": [
+            "Bebek öksürebiliyor/ağlayabiliyor ve nefes alabiliyorsa öksürmesini izle; ağzına parmak sokma.",
+            "Ağır tıkanmada bebeği yüzüstü, başı gövdesinden aşağıda ve baş-boynu destekli tut; kürek kemikleri arasına 5 sırt vuruşu uygula.",
+            "Çıkmazsa bebeği sırtüstü çevir; göğüs kemiğinin alt yarısına iki parmakla 5 göğüs basısı uygula. Karın basısı yapma.",
+            "5 sırt vuruşu ve 5 göğüs basısını dönüşümlü sürdür; acil yardım çağır."
+          ],
+          "callout": "Bebekte teknik hassastır. Bu metin uygulamalı eğitimin yerini tutmaz; acil çağrı görevlisinin yönlendirmesi önceliklidir."
+        },
+        {
+          "heading": "Kişi bilincini kaybederse",
+          "bullets": [
+            "Kişiyi güvenli zemine yatır. Acil yardım çağrılmasını sağla.",
+            "Normal solunum yoksa CPR başlat; göğüs basıları yabancı cismin çıkmasına yardımcı olabilir.",
+            "Ağızda cisim açıkça görünüyorsa al; görünmeyen cismi parmakla arama ve körlemesine süpürme yapma.",
+            "AED/OED varsa cihazı aç ve talimatları uygula."
+          ]
+        },
+        {
+          "heading": "Yapma ve sonrasında",
+          "bullets": [
+            "Su, ekmek veya başka yiyecek içecek verme.",
+            "Körlemesine parmak sokma; cismi daha derine itebilir veya dokuyu yaralayabilir.",
+            "Karın/göğüs basısı uygulanan herkes, cisim çıksa ve iyi görünse bile komplikasyon/yaralanma açısından sağlık değerlendirmesi almalıdır."
           ]
         }
       ]
     },
     {
       "id": "zehirlenme-ilac-kimyasal",
-      "title": "Zehirlenme: İlaç, Kimyasal ve Bilinmeyen Madde",
-      "summary": "Yutma, soluma veya cilt teması sonrası yapılacaklar ve tehlikeli yanlış müdahaleler.",
+      "title": "Zehirlenme: Yutma, Soluma, Cilt ve Göz Teması",
+      "summary": "İlaç, deterjan, yakıt, tarım ilacı ve bilinmeyen kimyasal maruziyetinde güvenli ilk yaklaşım.",
       "category": "Zehirlenme",
       "icon": "☣️",
       "readingMinutes": 6,
       "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
       "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
-      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "reviewStatus": "Genişletilmiş saha rehberi taslağı; sağlık/afet uzmanı incelemesi bekliyor.",
       "sections": [
         {
-          "heading": "İlk 60 saniye",
+          "heading": "ŞİMDİ OLUYORSA — Önce kendini koru",
           "bullets": [
-            "Kendini koru. Gaz, duman veya kimyasal buhar bulunan alana koruyucu ekipman olmadan girme.",
-            "Kişiyi maruziyet kaynağından uzaklaştırmak güvenliyse temiz havaya çıkar; kendi güvenliğini riske atma.",
-            "Maddeyi, miktarı ve zamanı biliyorsan ambalajını sakla; sağlık ekibine göster. Kişinin yaşı, yaklaşık miktar ve belirtileri not et."
+            "Gaz, duman, pestisit, çözücü veya bilinmeyen kimyasalın bulunduğu alana koruyucu donanım olmadan girme.",
+            "Kişiyi yalnızca kendini tehlikeye atmadan maruziyetten uzaklaştır. Gaz/karbonmonoksit şüphesinde temiz havaya çık ve binaya geri girme.",
+            "Belirti beklemeden zehir danışma/sağlık desteği iste; ağır belirti varsa acil yardım çağır."
           ],
-          "callout": "Kusturma. Süt, yoğurt, limon, yağ, tuzlu su veya başka bir ev karışımı verme. Bilinçsiz kişiye ağızdan hiçbir şey verme."
+          "callout": "Kişiyi kusturma. Süt, yoğurt, limon, yağ, tuzlu su, aktif kömür veya ilaç verme; profesyonel yönlendirme olmadan ev tedavisi uygulama."
         },
         {
-          "heading": "Yutma şüphesi",
+          "heading": "Bilgileri topla",
           "bullets": [
-            "Kişiyi kusturmaya çalışma; kusturmak maddeyi yeniden yemek borusu ve solunum yoluna taşıyabilir.",
-            "Ambalajı veya ürün adını bul; sağlık profesyoneline danışmadan yiyecek, içecek, aktif kömür veya ilaç verme.",
-            "Ağızda kalan madde varsa tükürmesini sağla; bilinç ve solunumunu izle."
+            "Madde/ürün adı, etken madde, ambalaj ve varsa güvenlik bilgi formunu sakla; koklama veya tatma.",
+            "Maruziyetin yolu: yutma, soluma, cilt veya göz teması. Yaklaşık miktar ve zamanı not et.",
+            "Kişinin yaşı, kilosu yaklaşık olarak, belirtileri, bilinen hastalıkları ve kullandığı ilaçları kaydet.",
+            "Türkiye'de UZEM 114 zehir danışma hattından yönlendirme alınabilir. Bilinç kaybı, nöbet, nefes darlığı veya ağır kötüleşmede acil yardım çağrısı önceliklidir."
+          ]
+        },
+        {
+          "heading": "Yutma: ilaç, deterjan, yakıt veya kimyasal",
+          "bullets": [
+            "Kişiyi kusturmaya çalışma; kusturmak maddeyi tekrar yemek borusundan geçirir ve akciğere kaçmasına yol açabilir.",
+            "Ağızda madde kaldıysa tükürmesini iste; ağzını suyla çalkalayıp tükürmesi güvenliyse yaptır. Yutkunma güçlüğü/bilinç bulanıklığı varsa ağızdan hiçbir şey verme.",
+            "Ambalajı sakla. Ürün etiketindeki ilk yardım bilgisini oku ama profesyonel danışma yerine kullanma.",
+            "İlaçta doz aşımı veya yanlış ilaç alımı belirtisiz olsa bile acil zehir danışma görüşü gerektirebilir."
+          ]
+        },
+        {
+          "heading": "Soluma: gaz, duman, buhar",
+          "bullets": [
+            "Kendini koruyarak temiz havaya çık. Kurtarma için kapalı alana girme; ikinci zehirlenme vakası oluşturma.",
+            "Kişiyi dinlendir, sıkı giysileri gevşet ve solunumunu izle.",
+            "Öksürük, baş ağrısı, baş dönmesi, bulantı, göğüs ağrısı, bilinç değişikliği veya birden fazla kişinin etkilenmesi varsa karbonmonoksit/zehirli gaz olasılığını düşün.",
+            "Belirti düzelmiş görünse bile kimyasal gaz maruziyeti sonrası tıbbi değerlendirme gerekebilir."
           ]
         },
         {
           "heading": "Cilt ve göz teması",
           "bullets": [
-            "Kirlenmiş giysileri güvenliyse çıkar; ciltteki maddeyi bol akan suyla uzaklaştır. Kendi cildini koru.",
-            "Göz teması varsa göz kapaklarını açık tutarak temiz, ılık akan suyla sürekli durula; kontakt lensi kolayca çıkıyorsa çıkar.",
-            "Kuru kimyasal toz varsa su kullanmadan önce güvenli şekilde kuru maddeyi uzaklaştırmak gerekebilir; ürün talimatı ve profesyonel yönlendirmeyi izle."
+            "Kendi cildini koru; kirlenmiş giysileri güvenliyse çıkar ve ayrı bir poşete koy.",
+            "Cilt temasında bol akan suyla durula. Göz temasında göz kapaklarını açık tutup temiz akan suyla sürekli durula; lens kolay çıkıyorsa çıkar.",
+            "Kimyasalı başka maddeyle nötralize etmeye çalışma; ısı ve ek reaksiyon oluşabilir.",
+            "Kuru toz kimyasallarda su uygulaması öncesi güvenli kuru uzaklaştırma gerekip gerekmediğini ürün bilgisi/UZEM ile netleştir."
           ]
         },
         {
-          "heading": "Ne zaman acil?",
+          "heading": "Acil tehlike işaretleri",
           "bullets": [
-            "Nefes darlığı, nöbet, bayılma, bilinç bulanıklığı, ciddi yanık, göğüs ağrısı veya hızla kötüleşme varsa acil yardım çağır.",
-            "Çocukta ilaç veya kimyasal yutma şüphesini belirti beklemeden acil zehir danışma/sağlık hizmetine bildir.",
-            "Türkiye'de zehir danışmanlığı için Ulusal Zehir Danışma Merkezi 114 hattı da kullanılabilir; ağır belirti veya yaşam tehdidinde acil yardım çağrısı önceliklidir."
+            "Solunum güçlüğü, morarma, nöbet, bayılma, bilinç bulanıklığı, şiddetli göğüs/karın ağrısı, ağız çevresinde yanık veya hızla kötüleşme.",
+            "Çocukta ilaç, nikotin ürünü, temizlik maddesi, pil veya kimyasal yutma şüphesinde belirti bekleme.",
+            "Kişi kusuyorsa yan yatış ve hava yolu güvenliğini değerlendir; bilinçsiz kişiye ağızdan hiçbir şey verme."
           ]
         },
         {
-          "heading": "Sakın yapma",
+          "heading": "Sağlık ekibine teslim",
           "paragraphs": [
-            "Kişiyi kusturma, nötralize etmeye çalışma, bilinmeyen maddeyi koklama/tatma, kimyasalları karıştırma veya ambalajı atma."
+            "Ambalajı, ürün adını, tahmini miktarı, maruziyet zamanını ve yapılan işlemleri ekibe ver. Kişinin kusmasını veya belirtilerini fotoğraflamak için yardım çağrısını geciktirme."
           ]
         }
       ]
@@ -1100,6 +1245,77 @@
             "Yalnızca yetkili kurumların güncel ve doğrulanmış duyurularını paylaş.",
             "Eski ekran görüntüsü, teyitsiz kayıp listesi, sahte yardım çağrısı veya doğrulanmamış adresi yayma.",
             "Yanlış bilgi fark edersen yaymayı durdur ve mümkünse düzeltmeyi aynı kanaldan paylaş."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suda-bogulma-kurtarma",
+      "title": "Suda Boğulma: Güvenli Kurtarma ve İlk Yardım",
+      "summary": "Boğulan kişiyi kurtarırken ikinci kurban olma; sudan çıkarma, solunum ve CPR adımları.",
+      "category": "İlk Yardım",
+      "icon": "🌊",
+      "readingMinutes": 8,
+      "sourceName": "European Resuscitation Council 2025 First Aid; Millî Eğitim Bakanlığı ilk yardım uygulamaları",
+      "sourcePublishedAt": "2025-2026",
+      "reviewStatus": "Genişletilmiş saha rehberi taslağı; sağlık/afet uzmanı incelemesi bekliyor.",
+      "sections": [
+        {
+          "heading": "ŞİMDİ OLUYORSA — Suya atlama",
+          "bullets": [
+            "Önce acil yardım çağır; tam konumu, suya girilen noktayı ve kişinin son görüldüğü yeri bildir.",
+            "Eğitimin yoksa suya girme. Kıyıdan uzatılabilecek can simidi, ip, uzun dal veya yüzebilen bir cisim kullan.",
+            "Kişiyi gözden kaybetme; son görüldüğü yeri sabitle ve kurtarma ekiplerine bildir."
+          ],
+          "callout": "Boğulan kişiye kontrolsüz yaklaşmak kurtarıcıyı da boğulma tehlikesine sokar. Önce uzaktan yardım et."
+        },
+        {
+          "heading": "Boğulmayı erken tanı",
+          "bullets": [
+            "Boğulma sessiz olabilir; kişi yardım diye bağırmayabilir.",
+            "İlerleyemeyen, dikey şekilde suya batıp çıkan, başı geriye yatmış ve ağzı su hizasında nefes arayan kişiyi izle.",
+            "Çocukları suyun içinde ve yakınında kol mesafesinde gözet; yüzme bilmek boğulma riskini ortadan kaldırmaz."
+          ]
+        },
+        {
+          "heading": "Sudan güvenli çıkarma",
+          "bullets": [
+            "Can simidi, kurtarma tüpü, ip veya uzatılabilir cisimle kişiye yüzdürme desteği ver.",
+            "Tekne/karadan güvenli çekme mümkünse uygula; eğitimli değilsen yüzerek kişiye yaklaşma.",
+            "Sudan çıkarıldığında kişiyi güvenli ve mümkün olduğunca düz zemine al. Atlayarak yaralanma ihtimali varsa boyun/sırt travmasını düşün."
+          ]
+        },
+        {
+          "heading": "Sudan çıktı: bilinç ve solunum",
+          "bullets": [
+            "Yanıtını kontrol et. Yanıtsızsa hava yolunu aç ve normal solunumu en fazla 10 saniye değerlendir.",
+            "Normal soluyorsa, travma şüphesi ve kusma riskini gözeterek hava yolunu açık tut; ıslak giysileri çıkarıp sıcak ve kuru örtüyle koru.",
+            "Normal solumuyorsa acil yardım çağrısı ve CPR gerekir. Boğulmada oksijensizlik temel sorun olduğundan kurtarıcı nefesler önemlidir."
+          ]
+        },
+        {
+          "heading": "CPR ve AED/OED",
+          "bullets": [
+            "ERC 2025 boğulma ilk yardım yaklaşımında, eğitimli kurtarıcı için başlangıçta 5 kurtarıcı nefes önerilir; ardından temel yaşam desteği/CPR sürdürülür.",
+            "Solunum vermeyi bilmiyorsan veya yapamıyorsan acil çağrı görevlisinin talimatıyla göğüs basısına başla; yardım çağrısını geciktirme.",
+            "Göğüs ıslaksa AED pedlerinin yapışacağı alanı hızla kurula; cihazı aç ve talimatlarına uy.",
+            "Normal solunum geri dönene, profesyonel ekip devralana veya fiziksel olarak devam edemeyene kadar müdahaleyi sürdür."
+          ],
+          "callout": "Suda boğulma sonrası CPR, sıradan bayılma senaryosundan farklı olabilir. Uygulamalı eğitim ve acil çağrı görevlisinin yönlendirmesi önceliklidir."
+        },
+        {
+          "heading": "Hipotermi ve ikincil risk",
+          "bullets": [
+            "Islak giysileri güvenliyse çıkar, kişiyi kuru battaniyeyle sar ve rüzgârdan koru.",
+            "Kişiyi sertçe ovalama, çok sıcak suya sokma veya alkol verme.",
+            "Öksürük, nefes darlığı, göğüs rahatsızlığı, sersemlik veya yorgunluk varsa tıbbi değerlendirme gerekir; kişi iyi görünse bile sudan boğulma olayı sonrasında sağlık değerlendirmesi önemlidir.",
+            "Kişiyi yalnız bırakma; solunumunu ve bilincini izle."
+          ]
+        },
+        {
+          "heading": "Önleme",
+          "paragraphs": [
+            "Çocukları su kenarında kol mesafesinde tut; tekne/kano kullanırken can yeleği giy; cankurtaran bulunan alanlarda yüz; alkol/uyuşturucu etkisinde yüzme veya tekne kullanma."
           ]
         }
       ]
