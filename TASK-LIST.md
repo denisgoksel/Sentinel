@@ -806,15 +806,14 @@ SENTINEL; internet/WAN erişimi olmasa da aynı yerel Wi-Fi ağına bağlı ciha
 
 ## Onaylanan ana modüller
 
-1. **Mesajlaşma:** Mevcut çalışan çoklu bire bir sohbet ve açık gelen kutusu korunacak. Grup sohbeti ve ekler daha sonraki geliştirmelerdir.
-2. **Wikipedia / Bilgi Merkezi:** İnternetsiz ansiklopedi arşivi, yerel arama ve makale görüntüleme. ZIM/Kiwix uyumlu arşiv biçimi değerlendirilecek.
-3. **Dijital Kütüphane:** Yönetici tarafından seçilen PDF/e-kitap/teknik dokümanlar, kategoriler, arama ve okuma deneyimi.
-4. **Pratik Bilgiler:** Tarifler, tamir videoları ve kısa dikey eğitim videoları için çevrimdışı video akışı.
-5. **Acil Durum Rehberi:** İlk yardım, deprem, yangın, temiz su, gıda güvenliği ve afet sonrası yaşam rehberleri. Tıbbi/acil içerikler güvenilir kaynaklardan seçilecek ve gerektiğinde uzman incelemesi not edilecek.
-6. **Çevrimdışı Haritalar:** İndirilebilir bölgesel harita paketleri, önemli noktalar ve çevrimdışı rota/konum görüntüleme. Harita verisi ve lisans koşulları doğrulanacak.
-7. **Topluluk Panosu:** Yerel duyurular, yardım talepleri, ihtiyaç listeleri ve gönüllü bildirimleri.
-8. **Dosya Paylaşımı:** Aynı SENTINEL ağına bağlı cihazlar arasında dosya yükleme/indirme ve ortak dosya havuzu.
-9. **Yönetim Merkezi:** İçerik paketlerini, kategorileri, depolamayı ve sistem sağlığını yönetme.
+1. **Bilgi Merkezi:** Wikipedia ve ansiklopedi arşivi; yerel arama ve makale görüntüleme. ZIM/Kiwix uyumlu arşiv biçimi değerlendirilecek.
+2. **Pratik Bilgiler:** Videolar ve kısa eğitimler; tarifler, tamir içerikleri ve çevrimdışı kısa video akışı.
+3. **Kütüphane:** PDF ve e-kitaplar; ayrıca seçilmiş teknik dokümanlar, kategoriler, arama ve okuma deneyimi.
+4. **Acil Durum:** Hayati bilgiler ve rehberler; ilk yardım, deprem, yangın, temiz su, gıda güvenliği ve afet sonrası yaşam. Tıbbi/acil içerikler güvenilir kaynaklardan seçilecek ve gerektiğinde uzman incelemesi not edilecek.
+5. **Haritalar:** Çevrimdışı konum bilgileri; indirilebilir bölgesel harita paketleri, önemli noktalar ve çevrimdışı rota/konum görüntüleme. Harita verisi ve lisans koşulları doğrulanacak.
+6. **Mesajlaşma:** Yerel iletişim ağı; mevcut çalışan çoklu bire bir sohbet ve açık gelen kutusu korunacak. Grup sohbeti ve ekler sonraki geliştirmelerdir.
+
+**Ana sayfa düzeni:** SENTINEL ana sayfası bu altı modülü yukarıdaki adlar ve sırayla sunar. Mesajlaşma ayrı `/messages.html` sayfasında çalışır; ana sayfadaki Mesajlaşma kartı bu sayfaya gider. Henüz geliştirilmemiş modüller açıkça “Modül hazırlanıyor” olarak gösterilir; çalışır özellik veya acil yardım hizmeti izlenimi verilmez.
 
 ## Öncelik ve bağımlılık sırası
 
