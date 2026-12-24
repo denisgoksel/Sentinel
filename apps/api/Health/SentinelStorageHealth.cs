@@ -64,7 +64,7 @@ public sealed class SentinelStorageHealth(string dataDirectory, string contentDi
         }
 
         var storageDirectoryExists = Directory.Exists(fullContentPath);
-        var overallStatus = volumeStatus == "ready" && catalogStatus == "ready"
+        var overallStatus = storageDirectoryExists && volumeStatus == "ready" && catalogStatus == "ready"
             ? "ready"
             : "degraded";
 
