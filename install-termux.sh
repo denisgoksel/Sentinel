@@ -32,7 +32,9 @@ cd /tmp
 curl -fL "https://github.com/denisgoksel/Sentinel/archive/refs/heads/main.tar.gz" -o sentinel.tar.gz
 rm -rf Sentinel-main
 tar -xzf sentinel.tar.gz
-rm -rf /opt/sentinel/*
+# Preserve operator-managed data and offline archives across reinstalls.
+# Only replace application files; never wipe /opt/sentinel/data or /opt/sentinel/library.
+find /opt/sentinel -mindepth 1 -maxdepth 1 ! -name data ! -name library -exec rm -rf -- {} +
 cp -a Sentinel-main/apps/api/. /opt/sentinel/
 if [ ! -x /opt/dotnet/dotnet ]; then
   curl -fsSL https://dot.net/v1/dotnet-install.sh -o dotnet-install.sh
