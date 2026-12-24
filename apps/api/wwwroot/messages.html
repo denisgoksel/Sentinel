@@ -10,11 +10,38 @@
 input,textarea{width:100%;border:1px solid #294660;border-radius:10px;background:#081725;color:#edf6ff;padding:11px;outline:none;font-size:14px}input:focus,textarea:focus{border-color:#59b9ec;box-shadow:0 0 0 3px #59b9ec20}
 .workspace{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:520px}.sidebar{border-right:1px solid #203950;min-width:0}.side-head{padding:15px;border-bottom:1px solid #203950}.side-title{font-weight:800;font-size:14px}.add-row{display:grid;grid-template-columns:1fr auto;gap:7px;margin-top:11px}.hint{font-size:10px;color:#829bb3;line-height:1.5;margin:8px 0 0}.threads{max-height:470px;overflow:auto}.thread{width:100%;display:flex;gap:10px;align-items:center;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid #1c3348;border-radius:0;background:transparent}.thread.active{background:#17324a}.avatar{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:#1c405d;color:#b9e5ff;font-weight:800}.thread-info{min-width:0;flex:1}.thread-name{font-size:13px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.thread-preview{font-size:11px;color:#8ca6bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}.thread-time{font-size:9px;color:#7994ad;align-self:flex-start}.unread{display:inline-block;width:7px;height:7px;border-radius:50%;background:#54d6ae;margin-left:5px}
 .chat{min-width:0;display:flex;flex-direction:column}.chat-top{padding:15px 17px;border-bottom:1px solid #203950;display:flex;align-items:center;gap:10px}.chat-name{font-weight:800;font-size:14px}.chat-sub{font-size:10px;color:#8ca6bf;margin-top:3px}.chat-scroll{padding:16px;display:flex;flex-direction:column;gap:9px;overflow:auto;flex:1;min-height:300px;max-height:54vh;background:#091725}.empty{margin:auto;text-align:center;color:#839bb3;font-size:12px;line-height:1.7;padding:24px}.bubble{max-width:86%;padding:10px 12px;border:1px solid #29435b;border-radius:14px;background:#12263a;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}.bubble.mine{align-self:flex-end;background:#10453f;border-color:#1b6b60}.body{font-size:13px;line-height:1.5}.meta{font-size:9px;color:#91a9bd;margin-top:5px}.mine .meta{text-align:right;color:#a4d5ca}.composer{padding:13px;border-top:1px solid #203950;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}.composer textarea{resize:vertical;min-height:43px;max-height:110px}.send{height:43px;min-width:76px}.toast{min-height:17px;padding:0 14px 9px;font-size:11px;color:#9fe6c8}.security{padding:11px 14px;background:#332719;border-top:1px solid #5a4328;color:#e6bd83;font-size:10px;line-height:1.5}
-@media(max-width:650px){.shell{width:calc(100% - 12px);padding-top:10px}.workspace{grid-template-columns:112px minmax(0,1fr);min-height:470px}.side-head{padding:10px}.side-title{font-size:12px}.add-row{grid-template-columns:1fr;gap:5px}.add-row button{width:100%}.hint{display:none}.thread{padding:10px 7px;gap:6px;flex-direction:column;align-items:flex-start}.avatar{width:30px;height:30px;font-size:11px}.thread-name{font-size:10px;white-space:normal;overflow-wrap:anywhere}.thread-preview{font-size:9px}.thread-time{display:none}.chat-top{padding:12px}.chat-scroll{padding:11px;min-height:280px;max-height:50vh}.profile{padding:11px}.my-code{font-size:22px}.profile-actions button{padding:9px}.name-row input{max-width:180px}.security{font-size:9px}}
-</style>
+@media(max-width:650px){
+.shell{width:calc(100% - 12px);padding-top:9px}
+.workspace{display:flex;flex-direction:column;min-height:0}
+.sidebar{border-right:0;border-bottom:1px solid #203950}
+.side-head{padding:11px}.side-title{font-size:13px}
+.add-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}
+.add-row input{min-width:0;font-size:16px}.add-row button{width:auto;min-width:58px}
+.hint{display:block;font-size:10px;margin-top:6px}
+.threads{display:flex;gap:7px;max-height:none;overflow-x:auto;overflow-y:hidden;padding:9px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.thread{width:112px;min-width:112px;min-height:82px;flex:none;padding:9px;gap:5px;flex-direction:column;align-items:flex-start;border:1px solid #203950;border-radius:11px;scroll-snap-align:start}
+.avatar{width:28px;height:28px;font-size:11px}.thread-info{width:100%}
+.thread-name{font-size:11px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+.thread-preview{font-size:9px;white-space:nowrap}.thread-time{display:none}
+.chat{min-height:54vh}.chat-top{padding:11px}
+.chat-scroll{padding:10px;min-height:240px;max-height:calc(100dvh - 390px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.profile{padding:10px;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+.kicker{font-size:9px}.my-code{font-size:clamp(18px,5vw,22px)}
+.profile-actions button{padding:9px 8px;font-size:11px}
+.name-row{gap:5px}.name-row input{max-width:none;min-width:0;font-size:16px}
+.name-row button{padding:9px;font-size:11px}
+.composer{position:sticky;bottom:0;padding:9px;gap:6px;background:#0d1b2c;padding-bottom:calc(9px + env(safe-area-inset-bottom))}
+.composer textarea{font-size:16px;min-height:44px}.send{min-width:65px}
+.security{font-size:10px;line-height:1.55}.status{font-size:10px}
+}
+@media(max-width:360px){
+.profile{grid-template-columns:1fr}.profile-actions{justify-content:flex-start}
+.threads{padding:7px}.thread{width:100px;min-width:100px}
+.chat{min-height:50vh}
+}</style>
 </head>
 <body><div class="shell">
-<header><div class="logo">S</div><div><div class="brand">OFFLINE-FIRST EMERGENCY NETWORK</div><div class="brand-name">SENTINEL</div></div><div class="status"><span class="dot" id="dot"></span><span id="status">Bağlanıyor…</span></div></header>
+<header><div class="logo">S</div><div><div class="brand">YEREL AĞ · ÇEVRİMDIŞI MESAJLAŞMA</div><div class="brand-name">SENTINEL</div></div><div class="status"><span class="dot" id="dot"></span><span id="status">Bağlanıyor…</span></div></header>
 <main class="panel">
 <section class="profile">
 <div class="profile-left"><div class="kicker">SENTINEL kodun · paylaş ve sana ulaşsınlar</div><div class="my-code" id="myCode">•••• ••••</div><div class="name-row"><input id="displayName" maxlength="32" placeholder="Cihaz / görünen ad"><button id="saveName">Kaydet</button></div></div>
