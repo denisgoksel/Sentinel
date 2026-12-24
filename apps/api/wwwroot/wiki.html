@@ -41,15 +41,17 @@ function bindArticleLinks(){
   try{
     const doc=frame.contentDocument;
     if(!doc)return;
-    doc.addEventListener('click',event=>{
-      const anchor=event.target.closest&&event.target.closest('a[href]');
-      if(!anchor)return;
-      const path=anchor.dataset.sentinelPath;
-      if(!path)return;
-      event.preventDefault();
-      event.stopPropagation();
-      openArticle({title:text(anchor)||path, path});
-    },true);
+    // Android WebView/older mobile browsers can be inconsistent with
+    // delegated click handlers inside srcdoc iframes. Bind each link directly.
+    doc.querySelectorAll('a').forEach(anchor=>{
+      anchor.onclick=function(event){
+        if(event){event.preventDefault();event.stopPropagation();}
+        const path=anchor.dataset.sentinelPath||articlePath(anchor.href)||articlePath(anchor.getAttribute('href')||'');
+        if(path)openArticle({title:text(anchor)||path,path});
+        return false;
+      };
+      anchor.setAttribute('target','_self');
+    });
   }catch(error){$('status').textContent='Makale bağlantıları etkinleştirilemedi.';}
 }
 $('article').addEventListener('load',bindArticleLinks);
