@@ -916,8 +916,9 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - Added `SENTINEL_CONTENT_DIR`; default is `<SENTINEL_DATA_DIR>/content`. The storage root is not created at API startup, so unavailable optional removable storage does not prevent messaging/API startup. File operations report an unavailable root rather than silently falling back.
 - Added nullable `ContentItems.StorageKey` and a unique partial index. Startup performs an additive migration for existing databases, preserving existing content rows and unrelated Messages/Devices tables.
 - Added `docs/CONTENT-STORAGE.md` and updated `docs/CONTENT-CATALOG.md`.
-- Automated tests were added for streaming round-trip/hash/length, key validation, deletion, cancellation cleanup, unavailable roots, configuration and additive schema migration.
-- **Pending:** user must run `dotnet test Sentinel.sln -c Release` on MacBook Air M4, then deploy and verify startup/schema migration on LG V20. Actual microSD mounting/path access remains unverified. No network file endpoints were added.
+- Automated tests cover streaming round-trip/hash/length, key validation, deletion, cancellation cleanup, unavailable roots, configuration and additive schema migration.
+- **GitHub Actions CI passed:** run #31 on 2026-12-24; Release build and 28/28 tests passed, 0 failed/skipped. Dependency vulnerability scan reported no vulnerable packages. An initial test assertion queried the wrong PRAGMA result column; the test was corrected and the subsequent full run passed.
+- **Pending:** user should pull and run `dotnet test Sentinel.sln -c Release` on MacBook Air M4, then deploy and verify startup/schema migration on LG V20. Actual microSD mounting/path access remains unverified. No network file endpoints were added.
 
 ### S1-03 — Mac ve LG V20 doğrulamaları başarılı — 2026-12-24
 
