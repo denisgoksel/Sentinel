@@ -45,8 +45,8 @@ footer{padding:20px 4px 4px;text-align:center;color:#617d91;font-size:10px;line-
 </section>
 <div class="section-head"><div><h2>Platform</h2><p>İhtiyacın olan bölümü seç.</p></div></div>
 <section class="grid" aria-label="SENTINEL modülleri">
- <a class="tile featured" id="wikiTile" href="#" target="_blank" rel="noopener" aria-label="Çevrimdışı Wikipedia'yı yeni sekmede aç">
-  <span class="tile-icon" aria-hidden="true">▤</span><span class="tile-copy"><h3>Bilgi Merkezi</h3><p>Türkçe Wikipedia · Kiwix</p><span class="tile-foot">WIKIPEDIA'YI AÇ <span class="arrow">↗</span></span></span>
+ <a class="tile featured" id="wikiTile" href="/wiki.html" aria-label="SENTINEL Bilgi Merkezi'ni aç">
+  <span class="tile-icon" aria-hidden="true">▤</span><span class="tile-copy"><h3>Bilgi Merkezi</h3><p>Türkçe Wikipedia · Kiwix</p><span class="tile-foot">ARAMA VE OKUMA <span class="arrow">›</span></span></span>
  </a>
  <button class="tile" type="button" data-module="Pratik Bilgiler" data-description="Videolar, tarifler, tamir içerikleri ve kısa eğitimler bu bölümde yer alacak.">
   <span class="tile-icon" aria-hidden="true">▶</span><span class="tile-copy"><h3>Pratik Bilgiler</h3><p>Videolar ve kısa eğitimler</p><span class="tile-foot soon">MODÜL HAZIRLANIYOR <span class="arrow">›</span></span></span>
@@ -85,13 +85,7 @@ footer{padding:20px 4px 4px;text-align:center;color:#617d91;font-size:10px;line-
 'use strict';
 var $=function(id){return document.getElementById(id)};
 var dialog=$('dialog');
-// Kiwix runs beside SENTINEL on the same node, on its dedicated HTTP port.
-var wikiTile=$('wikiTile');
-if(wikiTile){
- var wikiUrl=window.location.protocol+'//'+window.location.hostname+':8081/';
- wikiTile.href=wikiUrl;
- wikiTile.title='Yerel Wikipedia sunucusunu aç: '+wikiUrl;
-}
+// Wikipedia is served through SENTINEL's same-origin API adapter.
 
 document.querySelectorAll('[data-module]').forEach(function(tile){
  tile.addEventListener('click',function(){
