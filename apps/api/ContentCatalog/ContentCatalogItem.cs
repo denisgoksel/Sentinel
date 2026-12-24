@@ -10,6 +10,7 @@ public sealed record ContentCatalogItem(
     string Title,
     string? Description,
     Guid? CategoryId,
+    string? StorageKey,
     string? SourceName,
     string? SourceUri,
     string? LicenseCode,
