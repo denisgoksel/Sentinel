@@ -6,6 +6,7 @@ using System.Globalization;
 using System.Text;
 using Microsoft.Data.Sqlite;
 using Sentinel.Api.Messaging;
+using Sentinel.Api.ContentCatalog;
 using Sentinel.Api.Persistence;
 using Sentinel.Api.Configuration;
 using Sentinel.Api.Health;
@@ -28,6 +29,7 @@ builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.W
 builder.Services.AddSingleton<SentinelReadiness>();
 builder.Services.AddSingleton(new SqliteMessageStore(options.DataDirectory));
 builder.Services.AddSingleton(new SqliteContentCatalogStore(options.DataDirectory));
+builder.Services.AddSingleton<IContentFileStorage>(_ => new FileSystemContentStorage(options.ContentDirectory));
 
 var app = builder.Build();
 var messageStore = app.Services.GetRequiredService<SqliteMessageStore>();
