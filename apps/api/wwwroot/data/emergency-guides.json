@@ -3,7 +3,7 @@
   "language": "tr-TR",
   "bundleTitle": "SENTINEL Acil Durum Rehberleri",
   "bundleUpdatedAt": "2026-12-24",
-  "editorialNote": "Bu içerikler kamu kurumlarının yayımladığı kaynaklardan derlenmiş bilgilendirme özetleridir. Tıbbi uzman onayı veya resmî kurum talimatı yerine geçmez. Afet anında yetkili kurumların güncel uyarı ve tahliye talimatları önceliklidir.",
+  "editorialNote": "SENTINEL çevrimdışı acil durum başvuru kaynağı. İçerikler genel güvenlik ve ilk yardım bilgilendirmesidir; profesyonel eğitim, sağlık değerlendirmesi veya olay yerindeki yetkili talimatlarının yerine geçmez. Önce kendi güvenliğini sağla. Hayati tehlikede acil yardım çağır ve görevlinin yönlendirmesini izle. Bilinmeyen doz, ilaç, kimyasal karışım veya tehlikeli kurtarma manevrası deneme.",
   "guides": [
     {
       "id": "deprem-guvenli-davranis",
@@ -13,9 +13,8 @@
       "icon": "⌁",
       "readingMinutes": 7,
       "sourceName": "AFAD — Deprem öncesi, anı ve sonrası",
-      "sourceUrl": "https://www.afad.gov.tr/deprem-oncesi-ani-ve-sonrasi-alabileceginiz-onlemleri-biliyor-musunuz",
       "sourcePublishedAt": "2018-03-05",
-      "reviewStatus": "Resmî kaynak kontrol edildi; uzman onayı değildir.",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
       "sections": [
         {
           "heading": "Deprem olmadan önce",
@@ -69,9 +68,8 @@
       "icon": "🎒",
       "readingMinutes": 6,
       "sourceName": "AFAD — Afet ve Acil Durum Çantası",
-      "sourceUrl": "https://www.afad.gov.tr/afet-ve-acil-durum-cantasi-nasil-hazirlanmali",
       "sourcePublishedAt": "2019-03-12",
-      "reviewStatus": "Resmî kaynak kontrol edildi.",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
       "sections": [
         {
           "heading": "Çantayı nasıl hazırlamalı?",
@@ -125,9 +123,8 @@
       "icon": "♨",
       "readingMinutes": 6,
       "sourceName": "AFAD — Yangın / 112 Acil Çağrı Merkezi",
-      "sourceUrl": "https://afad.gov.tr/afadem/yangin",
       "sourcePublishedAt": "Kaynak sayfası",
-      "reviewStatus": "Resmî kaynak kontrol edildi.",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
       "sections": [
         {
           "heading": "Yangın çıkmadan önce",
@@ -174,9 +171,8 @@
       "icon": "🌊",
       "readingMinutes": 7,
       "sourceName": "AFAD Hazırım — Sel ve Taşkın",
-      "sourceUrl": "https://hazirim.gov.tr/tr/afetler/sel-ve-taskin",
       "sourcePublishedAt": "Kaynak sayfası",
-      "reviewStatus": "Resmî kaynak kontrol edildi.",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
       "sections": [
         {
           "heading": "Önceden hazırlık",
@@ -217,15 +213,14 @@
     },
     {
       "id": "ilk-yardim-acil-durum",
-      "title": "İlk Yardım: Olay Yerinde Güvenlik ve 112",
-      "summary": "Önce kendi güvenliğin, bilinç-solunum kontrolü, acil çağrı ve temel yaklaşım.",
+      "title": "İlk Yardım: Olay Yeri Güvenliği ve Yaşam Desteği",
+      "summary": "Olay yeri güvenliği, bilinç ve solunum kontrolü, temel yaşam desteği ve yardım gelene kadar güvenli yaklaşım.",
       "category": "İlk Yardım",
       "icon": "✚",
       "readingMinutes": 6,
       "sourceName": "T.C. Sağlık Bakanlığı — İlk Yardım Eğitim Sunumları",
-      "sourceUrl": "https://acilafet.saglik.gov.tr/TR-79263/ilk-yardim-egitim-sunumlari.html",
       "sourcePublishedAt": "21.12.2026",
-      "reviewStatus": "Resmî eğitim kaynağı kontrol edildi; uygulama eğitiminin yerine geçmez.",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
       "sections": [
         {
           "heading": "Önce olay yeri güvenliği",
@@ -271,9 +266,8 @@
       "icon": "🩹",
       "readingMinutes": 7,
       "sourceName": "Sağlık Bakanlığı hastane ilk yardım bilgilendirmeleri",
-      "sourceUrl": "https://goynukdh.saglik.gov.tr/TR-740969/kanamalarda-ilk-yardim.html",
       "sourcePublishedAt": "31.03.2022",
-      "reviewStatus": "Resmî sağlık kaynağı kontrol edildi; uzman onayı değildir.",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
       "sections": [
         {
           "heading": "Ciddi dış kanama",
@@ -321,9 +315,8 @@
       "icon": "◉",
       "readingMinutes": 6,
       "sourceName": "WHO — Flooding: How can I make sure my water is safe?",
-      "sourceUrl": "https://www.who.int/docs/librariesprovider2/default-document-library/202411_flooding_bifoldbrochure_edited_eupub.pdf",
       "sourcePublishedAt": "2024-11",
-      "reviewStatus": "WHO kaynağı kontrol edildi.",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
       "sections": [
         {
           "heading": "Önce suyun kaynağını doğrula",
@@ -369,9 +362,8 @@
       "icon": "◇",
       "readingMinutes": 6,
       "sourceName": "Tarım ve Orman Bakanlığı — Elektrik Kesintilerinde Gıda Güvenilirliği",
-      "sourceUrl": "https://guvenilirgida.tarimorman.gov.tr/Haber/Detay/19239",
       "sourcePublishedAt": "06.11.2026",
-      "reviewStatus": "Resmî kaynak kontrol edildi.",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
       "sections": [
         {
           "heading": "Elektrik kesilmeden önce",
@@ -423,9 +415,8 @@
       "icon": "⌂",
       "readingMinutes": 7,
       "sourceName": "AFAD — Deprem sonrası ilk saatler ve güvenli yaşam rehberi",
-      "sourceUrl": "https://afad.gov.tr/deprem-sonrasi-ilk-6-saate-dikkat---basin-bulteni",
       "sourcePublishedAt": "02.03.2021",
-      "reviewStatus": "Resmî kaynak kontrol edildi.",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
       "sections": [
         {
           "heading": "Güvenli barınma",
@@ -465,6 +456,650 @@
           "heading": "Kaynak",
           "paragraphs": [
             "AFAD'ın deprem sonrası ilk saatler bilgilendirmesi ve güvenli yaşam yaklaşımı esas alınmıştır. Afet türüne göre ek riskler değişebilir; yerel makamların duyuruları önceliklidir."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kalp-krizi-inme",
+      "title": "Kalp Krizi ve İnme: Dakikalar Önemli",
+      "summary": "Kalp krizi ve inmenin erken belirtilerini tanı; vakit kaybetmeden yardım iste.",
+      "category": "İlk Yardım",
+      "icon": "❤️",
+      "readingMinutes": 5,
+      "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
+      "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "Kalp krizi belirtileri",
+          "bullets": [
+            "Göğüste baskı, sıkışma, ağırlık veya ağrı; birkaç dakikadan uzun sürmesi ya da gelip gitmesi önemli uyarıdır.",
+            "Rahatsızlık bir veya iki kola, sırta, boyna, çeneye veya mide üstüne yayılabilir.",
+            "Nefes darlığı, soğuk terleme, bulantı, baş dönmesi veya ani güçsüzlük eşlik edebilir. Her kalp krizi şiddetli göğüs ağrısı yapmayabilir.",
+            "Kadınlarda, yaşlılarda ve diyabeti olanlarda belirtiler daha belirsiz olabilir; olağandışı nefes darlığı, halsizlik veya bulantıyı önemse."
+          ],
+          "callout": "Kalp krizi şüphesinde kişinin kendi aracıyla hastaneye gitmesini bekleme; acil yardım çağır."
+        },
+        {
+          "heading": "İnme belirtileri — YÜZ, KOL, KONUŞMA, ZAMAN",
+          "bullets": [
+            "YÜZ: Gülümsemesini iste; yüzün bir tarafında düşme veya asimetri var mı?",
+            "KOL: İki kolunu kaldırmasını iste; bir kol düşüyor veya güçsüz mü?",
+            "KONUŞMA: Basit bir cümle söylemesini iste; konuşma bozuk, anlaşılmaz veya kelime bulmakta zorlanıyor mu?",
+            "ZAMAN: Bu bulgulardan biri aniden başladıysa hemen acil yardım çağır. Belirtilerin başladığı veya kişinin en son normal görüldüğü saati not et.",
+            "Ani görme kaybı, denge bozukluğu, şiddetli baş ağrısı veya tek taraflı uyuşma da inme belirtisi olabilir."
+          ],
+          "callout": "Belirtiler birkaç dakika içinde düzelse bile acil değerlendirme gerekir; geçmesini bekleme."
+        },
+        {
+          "heading": "Yardım gelene kadar",
+          "bullets": [
+            "Kişiyi dinlendir, yalnız bırakma ve efor yaptırma.",
+            "Yiyecek, içecek veya ilaç verme; aspirin gibi ilaçları sağlık görevlisi önermeden verme.",
+            "Bilinci ve solunumu izle. Bilinç kapanırsa veya normal solunum yoksa acil çağrı görevlisinin talimatını uygula.",
+            "İlaç listesi, bilinen hastalıklar ve belirti başlangıç zamanını sağlık ekibine aktar."
+          ]
+        },
+        {
+          "heading": "Yapma",
+          "paragraphs": [
+            "Belirtiyi hazımsızlık, yorgunluk veya yaşlılığa bağlayıp bekleme. Kişiyi yürütme, kendi kendine ilaç kullandırma veya özel araçla yola çıkarma."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kalp-masaji-aed",
+      "title": "Kalp Durması: Kalp Masajı ve AED/OED",
+      "summary": "Yanıtsız ve normal solumayan yetişkinde yardım çağrısı, göğüs basısı ve otomatik şok cihazı.",
+      "category": "İlk Yardım",
+      "icon": "🫀",
+      "readingMinutes": 7,
+      "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
+      "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "Önce tanı ve yardım",
+          "bullets": [
+            "Ortamın güvenli olduğundan emin ol. Kişiye seslen ve omzuna hafifçe dokun; yanıt yoksa yardım iste.",
+            "Normal solunumu en fazla 10 saniye kontrol et. Ara sıra iç çekme veya düzensiz iç çekiş normal solunum değildir.",
+            "Bir kişiye acil yardım çağırmasını, başka bir kişiye AED/OED getirmesini söyle. Yalnızsan telefonu hoparlöre alarak acil yardım hattını ara."
+          ],
+          "callout": "Yanıtsız ve normal solumayan kişide kalp durması varsayılır: yardım çağrısı ve göğüs basısını geciktirme."
+        },
+        {
+          "heading": "Yetişkinde göğüs basısı",
+          "bullets": [
+            "Kişiyi sert ve düz zeminde sırtüstü yatır. Göğsün ortasında, göğüs kemiğinin alt yarısına el topuğunu yerleştir; diğer elini üstüne koy.",
+            "Kollarını düz tut, omuzlarını ellerinin üzerine getir. Dakikada 100–120 bası hızında, yaklaşık 5–6 cm derinlikte bası uygula.",
+            "Her basıdan sonra göğsün tamamen geri yükselmesine izin ver; basılar arasında gereksiz bekleme yapma.",
+            "Eğitimliysen 30 bası ve 2 kurtarıcı nefes döngüsünü uygula. Eğitimli değilsen veya nefes vermek istemiyorsan kesintisiz göğüs basısına devam et.",
+            "Yorulursan başka biriyle yaklaşık 2 dakikada bir, basılara mümkün olan en az ara vererek değiş."
+          ]
+        },
+        {
+          "heading": "AED/OED cihazı geldiğinde",
+          "bullets": [
+            "Cihazı aç ve sesli/görsel talimatları izle. Göğsü açıp pedleri üzerlerindeki resme göre yapıştır.",
+            "Analiz sırasında kimsenin kişiye dokunmadığından emin ol. Şok önerilirse herkesin uzak olduğunu sesli kontrol et ve cihazın talimatını uygula.",
+            "Şoktan hemen sonra veya cihaz şok önermediğinde göğüs basısına yeniden başla; cihaz başka talimat verene kadar sürdür."
+          ]
+        },
+        {
+          "heading": "Çocuk ve bebekler",
+          "paragraphs": [
+            "Çocuk ve bebeklerde teknik ve bası derinliği farklıdır. Bu rehber yetişkin içindir; çocuk/bebek için acil çağrı görevlisinin talimatını ve aldığın güncel eğitimi izle."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bogulma-hava-yolu",
+      "title": "Boğulma ve Hava Yolu Tıkanması",
+      "summary": "Yemek veya yabancı cisim nedeniyle tıkanmada etkili öksürüğü tanı ve güvenli müdahaleyi öğren.",
+      "category": "İlk Yardım",
+      "icon": "🫁",
+      "readingMinutes": 6,
+      "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
+      "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "Kısmi tıkanma — kişi öksürebiliyor",
+          "bullets": [
+            "Kişi konuşabiliyor, nefes alabiliyor ve güçlü öksürebiliyorsa öksürmeye teşvik et; sırtına vurma veya su içirmeye çalışma.",
+            "Yanında kal, kötüleşme veya öksürüğün etkisizleşmesi durumunu izle."
+          ]
+        },
+        {
+          "heading": "Ağır tıkanma — konuşamıyor veya nefes alamıyor",
+          "bullets": [
+            "Öksürük etkisiz, kişi konuşamıyor, nefes alamıyor veya morarıyorsa hemen yardım çağır.",
+            "Yetişkin ve 1 yaş üzeri çocukta öne eğilmesini sağla; kürek kemikleri arasına el topuğuyla en fazla 5 keskin sırt vuruşu uygula.",
+            "Çıkmazsa 5 karın basısı uygula: arkadan sarıl, yumruğunu göbek deliğinin biraz üstüne ve göğüs kemiğinin altına yerleştir; içe ve yukarı doğru çek.",
+            "5 sırt vuruşu ve 5 karın basısını cisim çıkana veya kişi bilincini kaybedene kadar dönüşümlü sürdür. Acil yardım çağrısını geciktirme."
+          ],
+          "callout": "Hamile veya belirgin obez kişide karın basısı yerine göğüs basısı uygulanır; eğitimli değilsen acil çağrı görevlisinin yönlendirmesini izle."
+        },
+        {
+          "heading": "Bebeklerde ve bilinç kaybında",
+          "bullets": [
+            "1 yaşından küçük bebeğe karın basısı uygulama. Bebek ilk yardımında 5 sırt vuruşu ve 5 göğüs basısı tekniği gerekir; acil çağrı görevlisinin yönlendirmesini izle.",
+            "Kişi bilincini kaybederse güvenli zemine yatır, acil yardım çağır ve normal solunum yoksa CPR başlat.",
+            "Ağız içinde açıkça görünen ve kolayca alınabilen cisim dışında körlemesine parmak sokma; cismi daha derine itebilirsin."
+          ]
+        },
+        {
+          "heading": "Sonrasında",
+          "paragraphs": [
+            "Tıkanıklık açılsa bile karın/göğüs basısı uygulanan, devam eden öksürük veya nefes darlığı olan kişi sağlık değerlendirmesi almalıdır."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zehirlenme-ilac-kimyasal",
+      "title": "Zehirlenme: İlaç, Kimyasal ve Bilinmeyen Madde",
+      "summary": "Yutma, soluma veya cilt teması sonrası yapılacaklar ve tehlikeli yanlış müdahaleler.",
+      "category": "Zehirlenme",
+      "icon": "☣️",
+      "readingMinutes": 6,
+      "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
+      "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "İlk 60 saniye",
+          "bullets": [
+            "Kendini koru. Gaz, duman veya kimyasal buhar bulunan alana koruyucu ekipman olmadan girme.",
+            "Kişiyi maruziyet kaynağından uzaklaştırmak güvenliyse temiz havaya çıkar; kendi güvenliğini riske atma.",
+            "Maddeyi, miktarı ve zamanı biliyorsan ambalajını sakla; sağlık ekibine göster. Kişinin yaşı, yaklaşık miktar ve belirtileri not et."
+          ],
+          "callout": "Kusturma. Süt, yoğurt, limon, yağ, tuzlu su veya başka bir ev karışımı verme. Bilinçsiz kişiye ağızdan hiçbir şey verme."
+        },
+        {
+          "heading": "Yutma şüphesi",
+          "bullets": [
+            "Kişiyi kusturmaya çalışma; kusturmak maddeyi yeniden yemek borusu ve solunum yoluna taşıyabilir.",
+            "Ambalajı veya ürün adını bul; sağlık profesyoneline danışmadan yiyecek, içecek, aktif kömür veya ilaç verme.",
+            "Ağızda kalan madde varsa tükürmesini sağla; bilinç ve solunumunu izle."
+          ]
+        },
+        {
+          "heading": "Cilt ve göz teması",
+          "bullets": [
+            "Kirlenmiş giysileri güvenliyse çıkar; ciltteki maddeyi bol akan suyla uzaklaştır. Kendi cildini koru.",
+            "Göz teması varsa göz kapaklarını açık tutarak temiz, ılık akan suyla sürekli durula; kontakt lensi kolayca çıkıyorsa çıkar.",
+            "Kuru kimyasal toz varsa su kullanmadan önce güvenli şekilde kuru maddeyi uzaklaştırmak gerekebilir; ürün talimatı ve profesyonel yönlendirmeyi izle."
+          ]
+        },
+        {
+          "heading": "Ne zaman acil?",
+          "bullets": [
+            "Nefes darlığı, nöbet, bayılma, bilinç bulanıklığı, ciddi yanık, göğüs ağrısı veya hızla kötüleşme varsa acil yardım çağır.",
+            "Çocukta ilaç veya kimyasal yutma şüphesini belirti beklemeden acil zehir danışma/sağlık hizmetine bildir.",
+            "Türkiye'de zehir danışmanlığı için Ulusal Zehir Danışma Merkezi 114 hattı da kullanılabilir; ağır belirti veya yaşam tehdidinde acil yardım çağrısı önceliklidir."
+          ]
+        },
+        {
+          "heading": "Sakın yapma",
+          "paragraphs": [
+            "Kişiyi kusturma, nötralize etmeye çalışma, bilinmeyen maddeyi koklama/tatma, kimyasalları karıştırma veya ambalajı atma."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "karbonmonoksit-gaz",
+      "title": "Karbonmonoksit ve Gaz Zehirlenmesi",
+      "summary": "Görünmez ve kokusuz karbonmonoksit tehlikesini tanı; maruziyetten güvenle uzaklaş.",
+      "category": "Zehirlenme",
+      "icon": "⚠️",
+      "readingMinutes": 5,
+      "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
+      "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "Karbonmonoksit nasıl anlaşılır?",
+          "bullets": [
+            "Karbonmonoksit renksiz ve kokusuzdur; soba, şofben, kombi, mangal, jeneratör veya araç egzozundan kaynaklanabilir.",
+            "Baş ağrısı, baş dönmesi, bulantı, halsizlik, sersemlik, göğüs ağrısı ve bilinç bulanıklığı görülebilir.",
+            "Aynı ortamda birden fazla kişinin veya evcil hayvanın benzer belirtiler göstermesi şüpheyi artırır."
+          ],
+          "callout": "Karbonmonoksiti koku ile fark edemezsin. Belirti varsa ortamdan çık; içeride teşhis etmeye çalışma."
+        },
+        {
+          "heading": "Maruziyet şüphesinde",
+          "bullets": [
+            "Hemen temiz havaya, açık alana çık. Başkalarını da uyar; binaya geri girme.",
+            "Kapı/pencere açmak için içeri dönme. Kurtarma için gazlı/şüpheli alana korumasız girme.",
+            "Acil yardım çağır ve karbonmonoksit şüphesini açıkça belirt.",
+            "Etkilenen kişiyi yürütme veya efor yaptırma; rahat pozisyonda dinlendir, sıcak tut ve solunumunu izle.",
+            "Normal solunum yoksa acil çağrı görevlisinin talimatıyla CPR başlat; eğitimliysen temel yaşam desteği uygula."
+          ]
+        },
+        {
+          "heading": "Önleme",
+          "bullets": [
+            "Mangal, kamp ocağı, kömür sobası veya jeneratörü asla kapalı alanda, garajda ya da pencere/kapı/havalandırma girişine yakın çalıştırma.",
+            "Jeneratörü üretici talimatına göre açık havada, yaşam alanlarından ve hava girişlerinden uzakta kullan.",
+            "Soba, baca, şofben ve kombinin bakımını yetkili kişilere yaptır; bacaları düzenli kontrol ettir.",
+            "Uygun yerlere standartlara uygun karbonmonoksit alarmı tak ve alarmı düzenli test et."
+          ]
+        },
+        {
+          "heading": "Gaz kokusu ile farkı",
+          "paragraphs": [
+            "Doğalgaz kokusu karbonmonoksit kokusu değildir. Gaz kokusu alırsan elektrik düğmelerini kullanma, ateş yakma, fiş çekme; güvenliyse binayı terk et ve dışarıdan yetkili gaz/acil birime haber ver."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hipotermi-soguk",
+      "title": "Hipotermi: Soğukta Vücut Isısının Tehlikeli Düşmesi",
+      "summary": "Soğukta titreme, bilinç değişikliği ve güvenli ısıtma.",
+      "category": "İlk Yardım",
+      "icon": "🥶",
+      "readingMinutes": 5,
+      "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
+      "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "Belirtileri tanı",
+          "bullets": [
+            "Erken belirtiler: yoğun titreme, soğuk-soluk cilt, beceriksizlik, peltek konuşma, yorgunluk ve kafa karışıklığı.",
+            "Ağır hipotermide titreme durabilir; kişi uykuya meyilli, tepkisiz veya bilinçsiz olabilir. Titremenin kesilmesi iyileşme anlamına gelmez.",
+            "Islak giysi, rüzgâr, soğuk su, yetersiz beslenme ve uzun süre dışarıda kalma riski artırır."
+          ],
+          "callout": "Bilinç değişikliği, belirgin sersemlik veya titremenin durması acil durumdur."
+        },
+        {
+          "heading": "Güvenli ilk yaklaşım",
+          "bullets": [
+            "Kişiyi soğuktan ve rüzgârdan korunan yere al; bunu yapmak güvenliyse ıslak giysileri çıkarıp kuru katmanlarla ört.",
+            "Baş ve boyun dahil vücudu kuru battaniye/giysiyle sar; yerden yalıt.",
+            "Kişiyi nazikçe hareket ettir; kolları/bacakları sertçe ovalama veya masaj yapma.",
+            "Bilinci açık ve güvenle yutabiliyorsa ılık, alkolsüz ve kafeinsiz tatlı içecek verilebilir. Bilinci bulanık veya yutması bozuk kişiye ağızdan hiçbir şey verme.",
+            "Isı kaynağını doğrudan cilde dayama; yanık oluşturabilecek sıcak su torbası veya çok sıcak banyo kullanma."
+          ]
+        },
+        {
+          "heading": "Acil yardım ve izlem",
+          "bullets": [
+            "Ağır belirtilerde acil yardım çağır. Solunum ve bilinci izle.",
+            "Normal solunum yoksa acil çağrı görevlisinin talimatıyla CPR uygula; hipotermide profesyonel yardım gelene kadar müdahaleyi sürdür.",
+            "Alkol verme; kişiyi yalnız bırakma ve tekrar soğuğa maruz bırakma."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sicak-carpmasi",
+      "title": "Sıcak Çarpması ve Aşırı Isınma",
+      "summary": "Sıcak çarpmasını erken tanı, hızla soğut ve gecikmeden acil yardım iste.",
+      "category": "İlk Yardım",
+      "icon": "☀️",
+      "readingMinutes": 5,
+      "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
+      "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "Tehlike işaretleri",
+          "bullets": [
+            "Baş dönmesi, yoğun terleme, baş ağrısı, bulantı, kas krampları ve halsizlik sıcak bitkinliğinde görülebilir.",
+            "Çok yüksek vücut ısısı, bilinç bulanıklığı, davranış değişikliği, nöbet veya bayılma sıcak çarpması düşündürür.",
+            "Sıcak çarpmasında cilt kuru olmak zorunda değildir; kişi terli de olabilir."
+          ],
+          "callout": "Bilinç değişikliği, nöbet veya bayılma varsa sıcak çarpması kabul et ve acil yardım çağır."
+        },
+        {
+          "heading": "Hemen soğut",
+          "bullets": [
+            "Kişiyi güneşten çıkarıp gölge/serin yere al; fazla giysileri gevşet veya çıkar.",
+            "Vücudu hızla soğut: serin suyla ıslat, fanla hava akımı oluştur, boyun/koltuk altı/kasık çevresine bezle sarılmış soğuk paket koy.",
+            "Bilinci açık, tamamen uyanık ve rahat yutabiliyorsa küçük yudumlarla su içebilir. Bilinç bulanıksa veya kusuyorsa ağızdan sıvı verme.",
+            "Egzersizi durdur; kişi kendini iyi hissetse bile aynı gün yoğun aktiviteye dönmesin."
+          ]
+        },
+        {
+          "heading": "Yapma",
+          "bullets": [
+            "Bilinç bulanıklığı olan kişiye su/ilaç verme veya zorla içirme.",
+            "Alkol, enerji içeceği veya çok tuzlu karışım verme.",
+            "Kişiyi yalnız bırakma ya da kendi başına araç kullanmasına izin verme."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elektrik-kazasi",
+      "title": "Elektrik Çarpması ve Elektrik Kaynaklı Yangın",
+      "summary": "Akımı kesmeden kişiye dokunma; elektrik ve su tehlikesini birlikte değerlendir.",
+      "category": "Yangın ve Kazalar",
+      "icon": "⚡",
+      "readingMinutes": 5,
+      "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
+      "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "İlk kural: dokunma",
+          "bullets": [
+            "Elektrik akımı sürüyorsa kişiye çıplak elle dokunma. Kişi ve çevresindeki metal/su yüzeyleri hâlâ elektrik taşıyor olabilir.",
+            "Elektrik kaynağını güvenli ve uzaktan ana şalterden kesmek mümkünse kes. Yüksek gerilim hattına veya düşmüş kabloya yaklaşma.",
+            "Kaynağın kesildiğinden emin değilsen yaklaşma; çevredekileri uzaklaştır ve profesyonel ekip çağır."
+          ],
+          "callout": "Akım kesilmeden kişiye dokunmak ikinci bir can kaybına neden olabilir."
+        },
+        {
+          "heading": "Akım kesildikten sonra",
+          "bullets": [
+            "Ortam güvenliyse bilinç ve normal solunumu kontrol et.",
+            "Yanıtsız ve normal solumuyorsa acil yardım çağır, AED/OED iste ve göğüs basısına başla; cihaz talimatlarını izle.",
+            "Yanık varsa yapışmış giysiyi çekme, buz veya krem sürme. Temiz ve yapışmayan örtüyle kapat.",
+            "Elektrik çarpması sonrası dışarıdan iz görünmese bile kalp ritmi ve iç yaralanma riski nedeniyle tıbbi değerlendirme gerekir."
+          ]
+        },
+        {
+          "heading": "Yangın veya düşmüş hat",
+          "bullets": [
+            "Elektrik kaynaklı yangında su dökme. Uygun söndürücü ve güvenli tahliye konusunda eğitimli değilsen uzaklaş.",
+            "Yüksek gerilim hattı, kopmuş kablo veya elektrik direğine yaklaşma; güvenli mesafede kal ve yetkili ekibe haber ver.",
+            "Su basmış odada elektrikli cihazlara ve panoya dokunma."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yildirim-firtina",
+      "title": "Fırtına, Yıldırım ve Şiddetli Hava",
+      "summary": "Açık alanda, araçta ve kapalı mekânda yıldırım ve fırtınadan korunma.",
+      "category": "Sel ve Fırtına",
+      "icon": "🌩️",
+      "readingMinutes": 5,
+      "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
+      "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "Yıldırım yaklaşırken",
+          "bullets": [
+            "Gök gürültüsünü duyuyorsan yıldırım tehlikesi vardır. Hemen sağlam, kapalı bir binaya veya camları kapalı sert tavanlı araca gir.",
+            "Açık alan, tepe, sahil, su kenarı, tek başına ağaç altı, metal çit ve direklerden uzaklaş.",
+            "Çadır, sundurma, açık garaj veya ağaç yıldırıma karşı güvenli barınak değildir.",
+            "Son gök gürültüsünden sonra en az 30 dakika geçmeden açık alana dönme."
+          ]
+        },
+        {
+          "heading": "Sığınak yoksa",
+          "bullets": [
+            "En yakın güvenli binaya/kapalı araca ulaşmaya çalış. Grup hâlindeysen birbirinizden ayrılarak yayıl.",
+            "Yıldırım düşmesi yakın görünüyorsa yere tamamen uzanma; ayaklarını birleştirip çömel, başını eğ ve yere temasını en aza indir. Bu geçici ve son çaredir.",
+            "Suya girme, yüzme veya tekne kullanma; su kenarından uzaklaş."
+          ]
+        },
+        {
+          "heading": "Kapalı mekânda",
+          "bullets": [
+            "Fırtına sırasında kablolu elektronik cihazları ve prize bağlı ekipmanı kullanma; duş, musluk ve tesisatla temastan kaçın.",
+            "Pencerelerden, balkonlardan ve gevşek çatı/cephe elemanlarından uzak dur.",
+            "Şiddetli rüzgârda dışarı çıkma; ağaç, tabela, cam ve elektrik hatlarından uzak kal."
+          ]
+        },
+        {
+          "heading": "Yıldırım çarpması",
+          "paragraphs": [
+            "Yıldırım çarpan kişiye dokunmak güvenlidir; üzerinde elektrik kalmaz. Önce çevrenin güvenliğini kontrol et, acil yardım çağır. Kişi yanıtsız ve normal solumuyorsa CPR/AED hayat kurtarabilir."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heyelan-toprak-kaymasi",
+      "title": "Heyelan ve Kaya Düşmesi",
+      "summary": "Heyelan öncesi uyarı işaretleri, kaçış yönü ve olay sonrası güvenlik.",
+      "category": "Sel ve Fırtına",
+      "icon": "⛰️",
+      "readingMinutes": 5,
+      "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
+      "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "Ön uyarı işaretleri",
+          "bullets": [
+            "Zeminde, yolda veya duvarlarda yeni ve büyüyen çatlaklar.",
+            "Kapı/pencerelerin aniden sıkışması; temel, istinat duvarı veya merdivenlerde yeni ayrılmalar.",
+            "Ağaç, direk veya çitlerin eğilmesi; zeminden yeni su çıkışı, eğimli arazide kabarma.",
+            "Uğultu, çatırdama, taşların yuvarlanma sesi veya ani su bulanıklığı."
+          ],
+          "callout": "Bu işaretleri görürsen fotoğraf çekmek için oyalanma; güvenli güzergâhtan bölgeden uzaklaş."
+        },
+        {
+          "heading": "Hareket başladıysa",
+          "bullets": [
+            "Heyelan akış hattından mümkünse akışa dik yönde ve daha yüksek güvenli zemine kaç.",
+            "Vadi tabanı, dere yatağı ve yamaç altlarında bekleme; köprü veya menfezlerden uzak dur.",
+            "Araçtaysan heyelan güzergâhına girmeden güvenli yerde dur ve bölgeden uzaklaş.",
+            "Kaçış mümkün değilse başını ve boynunu koru; sağlam bir engelin arkasına sığınmaya çalış."
+          ]
+        },
+        {
+          "heading": "Sonrasında",
+          "bullets": [
+            "İlk kaymadan sonra ikinci heyelan olabilir; yamaç ve akış hattına geri dönme.",
+            "Hasarlı binaya, köprüye veya yola girme. Gaz, elektrik ve su hatlarına dokunma.",
+            "Yaralıları kurtarmak için dengesiz enkaz veya yamaç içine kontrolsüz girme; profesyonel ekibi bekle.",
+            "Yaralıya güvenli alanda ulaşabiliyorsan kanamayı kontrol et, sıcak tut ve durumunu izle."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cig-guvenligi",
+      "title": "Çığ: Yakalanmadan Önce ve Çığ Altında",
+      "summary": "Çığ riskini tanı, güvenli rotayı seç ve çığa yakalanırsan hayatta kalma şansını artır.",
+      "category": "Sel ve Fırtına",
+      "icon": "❄️",
+      "readingMinutes": 6,
+      "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
+      "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "Risk azaltma",
+          "bullets": [
+            "Yoğun kar yağışı, rüzgârla kar taşınması, ani ısınma veya yağmur sonrası dik yamaçlar ve dar vadiler riskli olabilir.",
+            "Resmî çığ uyarılarını kontrol et; riskli eğimli yamaçlara ve vadi tabanlarına girmemeye çalış.",
+            "Çığ riskli arazide tek başına ilerleme; eğitim, uygun ekipman ve rota planı olmadan faaliyete çıkma."
+          ]
+        },
+        {
+          "heading": "Çığ hareket ederse",
+          "bullets": [
+            "Çığın kenarına veya daha az hızlı akan kısmına yönelerek akış hattından çıkmaya çalış; güvenli kaçış varsa gecikme.",
+            "Çevrendekileri yüksek sesle uyar. Büyük ağaç/kaya gibi sabit engellerin arkasına geçmek mümkünse dene.",
+            "Çığa kapılırsan yüzme hareketleriyle yüzeye yakın kalmaya çalış; başını ve göğsünü koru.",
+            "Kar yavaşlamaya başladığında yüzünün önünde hava boşluğu oluşturmaya çalış; durduğunda ağzını/burnunu koru ve sakin kal."
+          ]
+        },
+        {
+          "heading": "Çığ altında kalan kişi",
+          "bullets": [
+            "Çığ durduktan sonra konumunu ve çevredekilerin yerini belirle; ikinci çığ tehlikesi olan yamaca kontrolsüz girme.",
+            "Eğitim ve ekipmanın varsa arama cihazı, sonda ve kürekle sistematik arama yap; yoksa profesyonel kurtarma ekiplerini yönlendir.",
+            "Çığ altında kalan kişiyi bulduğunda hava yolunu açmaya öncelik ver; solunumunu kontrol et ve acil yardım iste.",
+            "Kişiyi sertçe çekiştirme; hipotermi ve travma olasılığını dikkate al, profesyonel ekibi bekle."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kaybolma-acik-arazi",
+      "title": "Açık Arazide Kaybolma ve Geceyi Güvenle Geçirme",
+      "summary": "Kaybolduğunda panikle ilerlemek yerine konumunu koru, görünür ol ve soğuktan korun.",
+      "category": "Afet Sonrası Yaşam",
+      "icon": "🧭",
+      "readingMinutes": 6,
+      "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
+      "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "İlk karar",
+          "bullets": [
+            "Dur, sakinleş ve mevcut konumunu değerlendir. Yaralı, susuz veya hava koşullarına açık durumdaysan hareket kararını buna göre ver.",
+            "Telefon GPS'i ve çevrimdışı harita varsa konumunu kaydet; pil tasarrufu yap, ekran parlaklığını düşür.",
+            "Rotayı bildiğin güvenli bir yola dönmek mümkün değilse rastgele ilerleme; kaybolduğunu güvenilir kişiye/arama kurtarmaya bildir.",
+            "Son bilinen konum, kişi sayısı, kıyafet, sağlık durumu ve çevresel işaretleri paylaş."
+          ]
+        },
+        {
+          "heading": "Barınak ve ısı",
+          "bullets": [
+            "Rüzgâr, yağış ve zeminden korunacak sağlam bir sığınak seç; taş düşmesi, dere yatağı, kuru ağaç ve çığ/heyelan hattından uzak dur.",
+            "Islak giysileri mümkünse kuru katmanlarla değiştir; zeminden yalıtım sağla.",
+            "Gece görüşü azaldığında tehlikeli araziyi geçmeye çalışma. Güvenli yerde kalmak çoğu zaman daha iyidir.",
+            "Kapalı barınakta ateş veya yakıtlı ocak yakma; karbonmonoksit ölümcül olabilir."
+          ]
+        },
+        {
+          "heading": "Sinyal verme ve su",
+          "bullets": [
+            "Telefonu belirli aralıklarla açıp mesaj/konum göndermek pil tasarrufu sağlayabilir; acil çağrı için gerekli olduğunda bekleme.",
+            "Islık, ışık ve parlak kumaşla konumunu belli et.",
+            "Şüpheli suyu doğrudan içme; kimyasal kirlenme ihtimali olan su kaynatmayla güvenli hâle gelmeyebilir.",
+            "Yiyecek aramak için riskli bölgeye girme; enerjini koru ve arama kurtarma ekiplerinin seni bulmasını kolaylaştır."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tahliye-guvenli-barinma",
+      "title": "Tahliye, Toplanma ve Geçici Barınma",
+      "summary": "Aile tahliye planı, güvenli rota, temel ihtiyaçlar ve kalabalık barınma alanında hijyen.",
+      "category": "Afet Sonrası Yaşam",
+      "icon": "🏠",
+      "readingMinutes": 6,
+      "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
+      "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "Tahliye öncesi plan",
+          "bullets": [
+            "Aile üyeleriyle iki buluşma noktası ve şehir dışından bir irtibat kişisi belirle.",
+            "Çocuklar, yaşlılar, engelliler, evcil hayvanlar ve düzenli ilaç kullananlar için ayrı ihtiyaç planı hazırla.",
+            "Çıkış yollarını açık tut; ayakkabı, fener, anahtar, telefon, powerbank ve afet çantası erişilebilir yerde olsun.",
+            "Yetkililerin tahliye emri varsa eşya toplamak için gecikme; belirtilen güvenli güzergâhı izle."
+          ]
+        },
+        {
+          "heading": "Tahliye sırasında",
+          "bullets": [
+            "Asansör kullanma; yangın, duman, gaz, sel ve yapısal hasar riskini değerlendir.",
+            "Su basmış alt geçit, dere yatağı, köprü ve kapalı yolları kullanma. Barikatları aşma.",
+            "Kimlik, temel ilaç, su, fener, şarj, sıcak giysi ve hijyen malzemelerini alabiliyorsan al; hayatını riske atma.",
+            "Aile üyeleri ayrılırsa önceden belirlenen irtibat kişisine kısa mesajla konum ve durum bildir."
+          ]
+        },
+        {
+          "heading": "Geçici barınma alanında",
+          "bullets": [
+            "İçme suyu ve yemek dağıtımında yetkililerin yönlendirmesine uy; su ve gıdayı temiz alanlarda sakla.",
+            "Tuvalet sonrası, yemek öncesi ve bebek bakımından sonra el hijyenini sağla.",
+            "Solunum yolu hastalığı belirtisi varsa mümkün olduğunda mesafe ve havalandırma sağla; ağır belirti gösteren kişiyi sağlık ekibine bildir.",
+            "İlaçları orijinal ambalajında tut; doz değişikliğini sağlık personeliyle görüş.",
+            "Çocukları ve hassas kişileri kayıt/teslim planı olmadan yabancılarla göndermeyin."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "afet-psikolojik-ilk-yardim",
+      "title": "Afet Sonrası Psikolojik İlk Yardım",
+      "summary": "Şok, panik ve yoğun stres yaşayan kişiye güvenli, sakin ve saygılı destek.",
+      "category": "Afet Sonrası Yaşam",
+      "icon": "🤝",
+      "readingMinutes": 5,
+      "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
+      "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "Önce güvenlik ve temel ihtiyaç",
+          "bullets": [
+            "Kişiyi fiziksel tehlikeden uzak, mümkün olduğunca sakin bir alana al.",
+            "Su, sıcaklık, barınma, ilaç, yakınlarıyla bağlantı ve tıbbi ihtiyaçlarını değerlendir.",
+            "Kendini tanıt, izin iste ve sakin, açık, kısa cümlelerle konuş. Kişiyi zorla konuşturma."
+          ]
+        },
+        {
+          "heading": "Nasıl destek olunur?",
+          "bullets": [
+            "Dinle; kişinin duygusunu küçümseme veya yargılama. Sessiz kalmasına da izin ver.",
+            "Somut ve küçük adımlar öner: güvenli yere oturmak, yakınına haber vermek, su bulmak gibi.",
+            "Çocuklarla yaşına uygun, dürüst ve basit konuş; bakım verenlerinden gereksiz ayırma.",
+            "Mahremiyete saygı göster; kişinin izni olmadan fotoğrafını çekme veya hikâyesini paylaşma."
+          ]
+        },
+        {
+          "heading": "Acil profesyonel destek gerektiren durumlar",
+          "bullets": [
+            "Kişi kendine/başkasına zarar verme riski taşıyorsa, ağır kafa karışıklığı, nöbet, bilinç kaybı veya ciddi tıbbi belirti varsa acil yardım iste.",
+            "Şiddet, istismar veya korunma riski varsa kişiyi güvenli alana al ve yetkili koruma/sağlık birimlerine bildir.",
+            "İlaç başlatma, kesme veya doz değiştirme önerisi verme."
+          ]
+        },
+        {
+          "heading": "Kaçınılması gerekenler",
+          "paragraphs": [
+            "'Güçlü ol', 'unut gitsin' gibi yargılayıcı sözler söyleme. Gerçek dışı güvence verme, kişiyi ayrıntıları anlatmaya zorlama veya doğrulanmamış bilgi aktarma."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "afet-iletisim-pil",
+      "title": "Elektrik ve İletişim Kesintisi: Pil, Telefon ve Bilgi",
+      "summary": "Şebeke ve elektrik kesintisinde telefonunu, bataryanı ve haberleşmeni verimli kullan.",
+      "category": "Afet Sonrası Yaşam",
+      "icon": "🔋",
+      "readingMinutes": 5,
+      "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
+      "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
+      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "Telefonu hazırla",
+          "bullets": [
+            "Ekran parlaklığını azalt, güç tasarrufu modunu aç, gereksiz Bluetooth/Wi-Fi/GPS taramalarını kapat; ihtiyaç duyduğunda yeniden aç.",
+            "Telefonu sıcak ve kuru tut; aşırı soğuk bataryayı hızla tüketebilir. Şişmiş, hasarlı veya aşırı ısınan bataryayı kullanma.",
+            "Powerbank'i önceden doldur; şarj kablosu ve araç adaptörünü hazır bulundur.",
+            "Önemli telefon numaralarını, adresleri, ilaç listesini ve aile planını çevrimdışı erişilebilir biçimde sakla."
+          ]
+        },
+        {
+          "heading": "Haberleşme",
+          "bullets": [
+            "Şebeke yoğunken uzun aramalar yerine kısa SMS veya veri mesajı kullan; aynı mesajı tekrar tekrar göndermemeye çalış.",
+            "Mesajında kim olduğunu, konumunu, kişi sayısını, acil ihtiyacını ve geri dönüş yöntemini belirt.",
+            "Telefonun çekmiyorsa yüksek ve güvenli bir noktaya geçmek bazen yardımcı olabilir; tehlikeli enkaz/çatıya çıkma.",
+            "Yerel Wi-Fi ağı ve SENTINEL gibi yerel iletişim araçları yakın çevreyle haberleşmeyi sürdürebilir; internet veya acil çağrı erişimi sağladığı varsayılmamalıdır."
+          ]
+        },
+        {
+          "heading": "Bilgi kirliliği",
+          "bullets": [
+            "Yalnızca yetkili kurumların güncel ve doğrulanmış duyurularını paylaş.",
+            "Eski ekran görüntüsü, teyitsiz kayıp listesi, sahte yardım çağrısı veya doğrulanmamış adresi yayma.",
+            "Yanlış bilgi fark edersen yaymayı durdur ve mümkünse düzeltmeyi aynı kanaldan paylaş."
           ]
         }
       ]
