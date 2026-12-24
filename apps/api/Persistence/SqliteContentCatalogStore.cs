@@ -4,8 +4,8 @@ namespace Sentinel.Api.Persistence;
 
 /// <summary>
 /// Creates the shared content-catalog schema in the existing SENTINEL database.
-/// This class deliberately exposes no network/API write operations; catalog CRUD
-/// and file storage are separate follow-up tasks.
+/// This class deliberately exposes no network/API write operations. Binary payloads
+/// are handled by the separate IContentFileStorage abstraction.
 /// </summary>
 public sealed class SqliteContentCatalogStore
 {
