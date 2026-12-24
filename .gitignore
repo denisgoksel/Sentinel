@@ -19,7 +19,7 @@ secrets/
 # Local data and databases
 data/
 # Large offline Kiwix archives (kept outside Git)
- /data/kiwix/
+/data/kiwix/
 *.db
 *.db-shm
 *.db-wal
