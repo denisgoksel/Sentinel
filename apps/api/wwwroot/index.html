@@ -1,77 +1,120 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#081321">
-<title>SENTINEL | Mesajlaşma</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071522">
+<meta name="description" content="SENTINEL çevrimdışı afet dayanışma ve bilgi ağı">
+<title>SENTINEL | Afet Dayanışma ve Bilgi Ağı</title>
 <style>
-:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#081321;color:#edf4ff}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,#173b5c 0,transparent 55%),#081321}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid #315878;background:#15334e;color:#dff2ff;border-radius:10px;padding:10px 12px;font-size:12px;font-weight:750}button.primary{background:#137b70;border-color:#199b88;color:#fff}button:disabled{opacity:.5;cursor:not-allowed}
-.shell{width:min(100% - 20px,980px);margin:auto;padding:18px 0 calc(22px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;gap:11px;margin:0 2px 16px}.logo{width:42px;height:42px;border:1px solid #31577b;border-radius:13px;display:grid;place-items:center;background:#10243a;color:#83d0ff;font-size:21px;font-weight:900}.brand{font-size:10px;letter-spacing:.2em;color:#8eb9db;font-weight:800}.brand-name{font-size:21px;letter-spacing:.12em;font-weight:850}.status{margin-left:auto;display:flex;align-items:center;gap:7px;color:#9ee8c5;font-size:11px}.dot{width:8px;height:8px;border-radius:50%;background:#43dfa0}.dot.off{background:#ffb86b}
-.panel{border:1px solid #24415e;border-radius:18px;background:linear-gradient(145deg,#11263c,#0d1b2c);box-shadow:0 18px 55px #0004;overflow:hidden}.profile{padding:15px;border-bottom:1px solid #203950;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.profile-left{min-width:0}.kicker{font-size:10px;letter-spacing:.13em;color:#87a5c0;text-transform:uppercase}.my-code{font-size:26px;letter-spacing:.12em;font-weight:850;color:#a9e0ff;margin-top:3px}.profile-actions{display:flex;gap:7px;align-items:center}.name-row{display:flex;gap:7px;margin-top:9px}.name-row input{max-width:240px}
-input,textarea{width:100%;border:1px solid #294660;border-radius:10px;background:#081725;color:#edf6ff;padding:11px;outline:none;font-size:14px}input:focus,textarea:focus{border-color:#59b9ec;box-shadow:0 0 0 3px #59b9ec20}
-.workspace{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:520px}.sidebar{border-right:1px solid #203950;min-width:0}.side-head{padding:15px;border-bottom:1px solid #203950}.side-title{font-weight:800;font-size:14px}.add-row{display:grid;grid-template-columns:1fr auto;gap:7px;margin-top:11px}.hint{font-size:10px;color:#829bb3;line-height:1.5;margin:8px 0 0}.threads{max-height:470px;overflow:auto}.thread{width:100%;display:flex;gap:10px;align-items:center;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid #1c3348;border-radius:0;background:transparent}.thread.active{background:#17324a}.avatar{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:#1c405d;color:#b9e5ff;font-weight:800}.thread-info{min-width:0;flex:1}.thread-name{font-size:13px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.thread-preview{font-size:11px;color:#8ca6bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}.thread-time{font-size:9px;color:#7994ad;align-self:flex-start}.unread{display:inline-block;width:7px;height:7px;border-radius:50%;background:#54d6ae;margin-left:5px}
-.chat{min-width:0;display:flex;flex-direction:column}.chat-top{padding:15px 17px;border-bottom:1px solid #203950;display:flex;align-items:center;gap:10px}.chat-name{font-weight:800;font-size:14px}.chat-sub{font-size:10px;color:#8ca6bf;margin-top:3px}.chat-scroll{padding:16px;display:flex;flex-direction:column;gap:9px;overflow:auto;flex:1;min-height:300px;max-height:54vh;background:#091725}.empty{margin:auto;text-align:center;color:#839bb3;font-size:12px;line-height:1.7;padding:24px}.bubble{max-width:86%;padding:10px 12px;border:1px solid #29435b;border-radius:14px;background:#12263a;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}.bubble.mine{align-self:flex-end;background:#10453f;border-color:#1b6b60}.body{font-size:13px;line-height:1.5}.meta{font-size:9px;color:#91a9bd;margin-top:5px}.mine .meta{text-align:right;color:#a4d5ca}.composer{padding:13px;border-top:1px solid #203950;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}.composer textarea{resize:vertical;min-height:43px;max-height:110px}.send{height:43px;min-width:76px}.toast{min-height:17px;padding:0 14px 9px;font-size:11px;color:#9fe6c8}.security{padding:11px 14px;background:#332719;border-top:1px solid #5a4328;color:#e6bd83;font-size:10px;line-height:1.5}
-@media(max-width:650px){.shell{width:calc(100% - 12px);padding-top:10px}.workspace{grid-template-columns:112px minmax(0,1fr);min-height:470px}.side-head{padding:10px}.side-title{font-size:12px}.add-row{grid-template-columns:1fr;gap:5px}.add-row button{width:100%}.hint{display:none}.thread{padding:10px 7px;gap:6px;flex-direction:column;align-items:flex-start}.avatar{width:30px;height:30px;font-size:11px}.thread-name{font-size:10px;white-space:normal;overflow-wrap:anywhere}.thread-preview{font-size:9px}.thread-time{display:none}.chat-top{padding:12px}.chat-scroll{padding:11px;min-height:280px;max-height:50vh}.profile{padding:11px}.my-code{font-size:22px}.profile-actions button{padding:9px}.name-row input{max-width:180px}.security{font-size:9px}}
+:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#071522;color:#edf5fb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,#17405a 0,transparent 52%),#071522}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.shell{width:min(100% - 28px,1040px);margin:auto;padding:22px 0 calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;margin-bottom:28px}.logo{width:46px;height:46px;border:1px solid #37627a;border-radius:15px;display:grid;place-items:center;background:#102b40;color:#9fe1ff;font-size:23px;font-weight:900;box-shadow:0 8px 25px #0003}
+.brand-kicker{font-size:10px;letter-spacing:.18em;color:#91b8ce;font-weight:800}.brand-name{font-size:22px;letter-spacing:.13em;font-weight:900}.node-status{margin-left:auto;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #28513f;border-radius:999px;background:#102b28;color:#a9edce;font-size:11px;font-weight:750}.dot{width:8px;height:8px;border-radius:50%;background:#4de0a2;box-shadow:0 0 12px #4de0a277}.dot.off{background:#f4ae68;box-shadow:none}
+.hero{position:relative;overflow:hidden;padding:clamp(22px,5vw,42px);border:1px solid #294a61;border-radius:25px;background:linear-gradient(120deg,#15364d 0%,#10283a 55%,#102333 100%);box-shadow:0 22px 65px #0003}
+.hero:after{content:"S";position:absolute;right:4%;top:-42px;font-size:clamp(150px,28vw,270px);font-weight:950;color:#ffffff08;line-height:1;pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:.2em;font-weight:850;color:#8bc9df}.hero h1{position:relative;z-index:1;max-width:680px;margin:12px 0 10px;font-size:clamp(28px,5vw,43px);line-height:1.12;letter-spacing:-.035em}.hero p{position:relative;z-index:1;max-width:620px;margin:0;color:#b7cbd8;font-size:14px;line-height:1.75}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:30px 2px 14px}.section-head h2{margin:0;font-size:17px;letter-spacing:-.02em}.section-head p{margin:5px 0 0;color:#829caf;font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{position:relative;display:flex;gap:14px;align-items:flex-start;min-height:132px;padding:18px;border:1px solid #25445a;border-radius:18px;background:linear-gradient(145deg,#10283b,#0c1d2c);transition:border-color .15s,transform .15s;cursor:pointer;text-align:left;color:inherit}
+.tile:active{transform:scale(.99)}.tile:hover{border-color:#4c819b}.tile.featured{border-color:#34766d;background:linear-gradient(145deg,#123a3a,#102a35)}
+.tile-icon{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:#1b3b51;color:#a9dcf2;font-size:22px}.featured .tile-icon{background:#1b514a;color:#a8f0d3}
+.tile-copy{min-width:0;flex:1}.tile h3{margin:1px 0 6px;font-size:16px;font-weight:850}.tile p{margin:0;color:#9bb1c1;font-size:12px;line-height:1.55}.tile-foot{display:flex;align-items:center;gap:7px;margin-top:12px;color:#8bbbd0;font-size:10px;font-weight:800;letter-spacing:.04em}.soon{color:#d8b889}.arrow{margin-left:auto;font-size:17px;color:#6e9bb1}
+.notice{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding:14px 16px;border:1px solid #5c482d;border-radius:14px;background:#2a241b;color:#e7c99c;font-size:11px;line-height:1.6}.notice strong{color:#f3d9ae}
+.system{margin-top:22px;padding:17px;border:1px solid #223e53;border-radius:17px;background:#0c1d2b}.system-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.system h2{margin:0;font-size:13px}.system-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.metric{padding:11px;border-radius:11px;background:#102638;min-width:0}.metric span{display:block;color:#819caf;font-size:9px;letter-spacing:.08em;text-transform:uppercase}.metric strong{display:block;margin-top:5px;font-size:12px;overflow-wrap:anywhere;color:#d6e9f4}
+footer{padding:20px 4px 4px;text-align:center;color:#617d91;font-size:10px;line-height:1.7}
+.dialog-backdrop{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:20px;background:#020a11cc}.dialog-backdrop.open{display:flex}.dialog{width:min(100%,420px);padding:22px;border:1px solid #34566b;border-radius:19px;background:#102638;box-shadow:0 25px 80px #0009}.dialog h2{margin:0 0 8px;font-size:19px}.dialog p{margin:0;color:#a8bfce;font-size:13px;line-height:1.7}.dialog button{margin-top:18px;padding:10px 16px;border:1px solid #3a7188;border-radius:10px;background:#17435a;color:#e4f6ff;font-weight:750}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:150px;padding:20px}}
+@media(max-width:430px){.shell{width:calc(100% - 18px);padding-top:14px}.brand-name{font-size:19px}.brand-kicker{font-size:8px}.logo{width:42px;height:42px}.node-status{padding:8px;font-size:9px}.grid{gap:9px}.tile{min-height:145px;padding:13px;gap:10px;flex-direction:column}.tile-icon{width:39px;height:39px;font-size:19px;border-radius:12px}.tile h3{font-size:14px}.tile p{font-size:11px}.tile-foot{margin-top:9px;font-size:9px}.system-grid{grid-template-columns:1fr 1fr}.hero{border-radius:20px}}
 </style>
 </head>
-<body><div class="shell">
-<header><div class="logo">S</div><div><div class="brand">OFFLINE-FIRST EMERGENCY NETWORK</div><div class="brand-name">SENTINEL</div></div><div class="status"><span class="dot" id="dot"></span><span id="status">Bağlanıyor…</span></div></header>
-<main class="panel">
-<section class="profile">
-<div class="profile-left"><div class="kicker">SENTINEL kodun · paylaş ve sana ulaşsınlar</div><div class="my-code" id="myCode">•••• ••••</div><div class="name-row"><input id="displayName" maxlength="32" placeholder="Cihaz / görünen ad"><button id="saveName">Kaydet</button></div></div>
-<div class="profile-actions"><button id="copyCode">Kodu kopyala</button></div>
+<body>
+<div class="shell">
+<header>
+ <div class="logo">S</div>
+ <div><div class="brand-kicker">AFET DAYANIŞMA VE BİLGİ AĞI</div><div class="brand-name">SENTINEL</div></div>
+ <div class="node-status"><span class="dot" id="statusDot"></span><span id="statusText">Sunucu kontrol ediliyor</span></div>
+</header>
+<main>
+<section class="hero">
+ <div class="eyebrow">YEREL AĞ · ÇEVRİMDIŞI ERİŞİM HEDEFİ</div>
+ <h1>Bilgiye, iletişime ve dayanışmaya tek noktadan ulaş.</h1>
+ <p>SENTINEL; internet bağlantısı kesilse bile yerel ağ üzerinden bilgiye ve birbirimize erişebilmemiz için geliştirilen afet dayanışma platformudur.</p>
 </section>
-<div class="workspace">
-<aside class="sidebar">
-<div class="side-head"><div class="side-title">Sohbetler</div><div class="add-row"><input id="newCode" inputmode="numeric" maxlength="9" placeholder="8 haneli kod"><button id="addContact">Ekle</button></div><p class="hint">Kodunu bilen herkes sana yazabilir. Kişi eklemek mesaj almanın şartı değildir.</p></div>
-<div class="threads" id="threads"><div class="empty">Sohbet yok</div></div>
-</aside>
-<section class="chat">
-<div class="chat-top"><div class="avatar" id="chatAvatar">S</div><div><div class="chat-name" id="chatName">Bir sohbet seç</div><div class="chat-sub" id="chatSub">Gelen mesajlar burada görünecek</div></div></div>
-<div class="chat-scroll" id="chatMessages"><div class="empty">Sol taraftan bir sohbet seç veya sana ilk mesajın gelmesini bekle.</div></div>
-<div class="composer"><textarea id="message" rows="2" maxlength="4000" placeholder="Mesaj yaz…" disabled></textarea><button class="primary send" id="send" disabled>Gönder</button></div>
-<div class="toast" id="toast"></div>
+<div class="section-head"><div><h2>Platform</h2><p>İhtiyacın olan bölümü seç.</p></div></div>
+<section class="grid" aria-label="SENTINEL modülleri">
+ <button class="tile" type="button" data-module="Bilgi Merkezi" data-description="Wikipedia ve ansiklopedi arşivi, yerel arama ve makale görüntüleme bu bölümde sunulacak.">
+  <span class="tile-icon" aria-hidden="true">▤</span><span class="tile-copy"><h3>Bilgi Merkezi</h3><p>Wikipedia ve ansiklopedi</p><span class="tile-foot soon">MODÜL HAZIRLANIYOR <span class="arrow">›</span></span></span>
+ </button>
+ <button class="tile" type="button" data-module="Pratik Bilgiler" data-description="Videolar, tarifler, tamir içerikleri ve kısa eğitimler bu bölümde yer alacak.">
+  <span class="tile-icon" aria-hidden="true">▶</span><span class="tile-copy"><h3>Pratik Bilgiler</h3><p>Videolar ve kısa eğitimler</p><span class="tile-foot soon">MODÜL HAZIRLANIYOR <span class="arrow">›</span></span></span>
+ </button>
+ <button class="tile" type="button" data-module="Kütüphane" data-description="PDF dokümanları, e-kitaplar ve çevrimdışı okunabilir kaynaklar bu bölümde toplanacak.">
+  <span class="tile-icon" aria-hidden="true">▧</span><span class="tile-copy"><h3>Kütüphane</h3><p>PDF ve e-kitaplar</p><span class="tile-foot soon">MODÜL HAZIRLANIYOR <span class="arrow">›</span></span></span>
+ </button>
+ <button class="tile featured" type="button" data-module="Acil Durum" data-description="Hayati bilgiler ve rehberler: deprem, yangın, ilk yardım, temiz su, gıda güvenliği ve afet sonrası yaşam içerikleri hazırlanacak.">
+  <span class="tile-icon" aria-hidden="true">✚</span><span class="tile-copy"><h3>Acil Durum</h3><p>Hayati bilgiler ve rehberler</p><span class="tile-foot soon">MODÜL HAZIRLANIYOR <span class="arrow">›</span></span></span>
+ </button>
+ <button class="tile" type="button" data-module="Haritalar" data-description="Çevrimdışı konum bilgileri, bölgesel haritalar ve önemli noktalar bu bölümde sunulacak.">
+  <span class="tile-icon" aria-hidden="true">⌖</span><span class="tile-copy"><h3>Haritalar</h3><p>Çevrimdışı konum bilgileri</p><span class="tile-foot soon">MODÜL HAZIRLANIYOR <span class="arrow">›</span></span></span>
+ </button>
+ <a class="tile" href="/messages.html">
+  <span class="tile-icon" aria-hidden="true">☷</span><span class="tile-copy"><h3>Mesajlaşma</h3><p>Yerel iletişim ağı</p><span class="tile-foot">MESAJLAŞMAYI AÇ <span class="arrow">›</span></span></span>
+ </a>
 </section>
+<div class="notice"><span aria-hidden="true">ⓘ</span><div><strong>Önemli:</strong> Bu platform resmî acil yardım hizmetlerinin yerine geçmez. Telefon hattına erişiminiz varsa Türkiye'de acil durumlar için 112'yi arayın. Henüz geliştirilmemiş modüller aktif hizmet gibi gösterilmez.</div></div>
+<section class="system">
+ <div class="system-top"><h2>Yerel sunucu durumu</h2><span id="checkedAt" style="font-size:10px;color:#7894a8">Kontrol bekleniyor</span></div>
+ <div class="system-grid">
+  <div class="metric"><span>Bağlantı</span><strong id="metricStatus">Kontrol ediliyor</strong></div>
+  <div class="metric"><span>Sunucu</span><strong id="metricNode">—</strong></div>
+  <div class="metric"><span>Sürüm / Port</span><strong id="metricVersion">—</strong></div>
+ </div>
+</section>
+</main>
+<footer>SENTINEL · Afet Dayanışma ve Bilgi Ağı<br>Yerel ağda çalışmak üzere tasarlanan açık geliştirme projesi.</footer>
 </div>
-<div class="security">Test sürümü: 8 haneli kod, bu SENTINEL sunucusunda cihazını bulmak için kullanılan herkese açık bir adrestir; parola veya güvenlik doğrulaması değildir. Mesajlar HTTP üzerinden gider. Hassas bilgi göndermeyin.</div>
-</main></div>
+<div class="dialog-backdrop" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+ <div class="dialog"><h2 id="dialogTitle">Modül</h2><p id="dialogText"></p><button type="button" id="closeDialog">Tamam</button></div>
+</div>
 <script>
-(()=>{
+(function(){
 'use strict';
-const $=id=>document.getElementById(id),MY_KEY='sentinel.device.id.v1',NAME_KEY='sentinel.display.name.v1',CONTACTS_KEY='sentinel.contacts.v2',HISTORY_KEY='sentinel.chat.history.v1';
-function uuid(){if(crypto&&crypto.randomUUID)return crypto.randomUUID();return'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}
-function last(items){return items.length?items[items.length-1]:undefined}
-function read(key,fallback){try{return localStorage.getItem(key)||fallback}catch{return fallback}}
-function write(key,value){try{localStorage.setItem(key,value)}catch{}}
-const myId=read(MY_KEY,uuid());write(MY_KEY,myId);
-let myCode='',displayName=read(NAME_KEY,'SENTINEL cihazı'),contacts=[],messages=[],activePeerId='',polling=false,registered=false;
-try{contacts=JSON.parse(read(CONTACTS_KEY,'[]'))||[]}catch{contacts=[]}
-try{messages=JSON.parse(read(HISTORY_KEY,'[]'))||[]}catch{messages=[]}
-$('displayName').value=displayName;
-const codeFormat=v=>v.length===8?v.slice(0,4)+' '+v.slice(4):v;
-const validCode=v=>/^\d{8}$/.test(v);
-function toast(msg,error=false){$('toast').textContent=msg;$('toast').style.color=error?'#ffb4a8':'#9fe6c8'}
-function setStatus(ok){$('status').textContent=ok?'Sunucu çevrimiçi':'Bağlantı yok';$('dot').classList.toggle('off',!ok)}
-async function api(url,options){const r=await fetch(url,{cache:'no-store',...options});if(!r.ok){let msg='HTTP '+r.status;try{const d=await r.json();msg=d.title||d.error||msg}catch{}throw Error(msg)}return r.json()}
-function saveAll(){write(CONTACTS_KEY,JSON.stringify(contacts));write(HISTORY_KEY,JSON.stringify(messages.slice(-500)))}
-function contactFor(id){return contacts.find(c=>c.deviceId===id)}
-function peerMeta(id){const saved=contactFor(id);if(saved)return saved;const m=messages.find(x=>x.senderId===id&&x.senderName);return{deviceId:id,code:m?.senderCode||'',name:m?.senderName||'Yeni kişi',saved:false}}
-function allPeers(){const map=new Map();for(const c of contacts)map.set(c.deviceId,c);for(const m of messages){const id=m.senderId===myId?m.recipientId:m.senderId;if(id&&id!==myId&&!map.has(id))map.set(id,peerMeta(id))}return [...map.values()].sort((a,b)=>{const ma=last(messages.filter(m=>m.senderId===a.deviceId||m.recipientId===a.deviceId));const mb=last(messages.filter(m=>m.senderId===b.deviceId||m.recipientId===b.deviceId));return new Date(mb?.createdAtUtc||0)-new Date(ma?.createdAtUtc||0)})}
-function threadMessages(id){return messages.filter(m=>(m.senderId===myId&&m.recipientId===id)||(m.senderId===id&&m.recipientId===myId)).sort((a,b)=>new Date(a.createdAtUtc||0)-new Date(b.createdAtUtc||0))}
-function renderThreads(){const box=$('threads');box.replaceChildren();const peers=allPeers();if(!peers.length){const e=document.createElement('div');e.className='empty';e.textContent='Henüz sohbet yok. Kodunu paylaş veya birinden mesaj bekle.';box.append(e);return}
-for(const p of peers){const list=threadMessages(p.deviceId),lastMessage=last(list),b=document.createElement('button');b.className='thread'+(p.deviceId===activePeerId?' active':'');const av=document.createElement('span');av.className='avatar';av.textContent=(p.name||'K').trim().charAt(0).toUpperCase();const info=document.createElement('span');info.className='thread-info';const name=document.createElement('span');name.className='thread-name';name.textContent=p.name||'Yeni kişi';const preview=document.createElement('span');preview.className='thread-preview';preview.textContent=lastMessage?(lastMessage.senderId===myId?'Sen: ':'')+lastMessage.body:(p.code?'Kod '+codeFormat(p.code):'Yeni mesaj');info.append(name,preview);b.append(av,info);b.addEventListener('click',()=>selectPeer(p.deviceId));box.append(b)}}
-function renderChat(){const box=$('chatMessages');box.replaceChildren();if(!activePeerId){const e=document.createElement('div');e.className='empty';e.textContent='Sol taraftan bir sohbet seç veya sana ilk mesajın gelmesini bekle.';box.append(e);$('chatName').textContent='Bir sohbet seç';$('chatSub').textContent='Gelen mesajlar burada görünecek';$('chatAvatar').textContent='S';$('message').disabled=true;$('send').disabled=true;return}
-const p=peerMeta(activePeerId);$('chatName').textContent=p.name||'Yeni kişi';$('chatSub').textContent=p.code?'SENTINEL kodu '+codeFormat(p.code):(p.saved?'Kayıtlı kişi':'Sana mesaj gönderen cihaz');$('chatAvatar').textContent=(p.name||'K').charAt(0).toUpperCase();$('message').disabled=false;$('send').disabled=false;
-if(!p.saved){const add=document.createElement('button');add.textContent='Kişilere kaydet';add.style.alignSelf='flex-start';add.addEventListener('click',()=>{if(!p.code){toast('Bu cihazın kayıtlı kodu bulunamadı; kişi olarak eklenemiyor.',true);return}contacts.push({deviceId:p.deviceId,code:p.code,name:p.name||'Kişi'});saveAll();renderThreads();renderChat();toast('Kişilere eklendi.')});box.append(add)}
-const list=threadMessages(activePeerId);if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent='Henüz mesaj yok. Merhaba diyebilirsin.';box.append(e)}
-for(const m of list){const item=document.createElement('div');item.className='bubble'+(m.senderId===myId?' mine':'');const body=document.createElement('div');body.className='body';body.textContent=m.body;const meta=document.createElement('div');meta.className='meta';meta.textContent=new Date(m.createdAtUtc||Date.now()).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});item.append(body,meta);box.append(item)}box.scrollTop=box.scrollHeight}
-function selectPeer(id){activePeerId=id;renderThreads();renderChat();$('message').focus()}
-async function register(){const data=await api('/api/devices/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({deviceId:myId,displayName})});myCode=data.code;$('myCode').textContent=codeFormat(myCode);registered=true;setStatus(true)}
-async function sync(){if(polling||!registered)return;polling=true;try{const incoming=await api('/api/messages?recipientId='+encodeURIComponent(myId)+'&limit=100');let changed=false;for(const m of incoming){if(!messages.some(x=>x.id===m.id)){messages.push(m);changed=true}}if(changed){saveAll();renderThreads();renderChat()}setStatus(true)}catch(e){setStatus(false)}finally{polling=false}}
-async function addContact(){const code=$('newCode').value.replace(/\s/g,'');if(!validCode(code)){toast('8 haneli sayısal SENTINEL kodu gir.',true);return}try{const device=await api('/api/devices/code/'+code);if(device.deviceId===myId){toast('Bu senin kendi kodun.',true);return}const existing=contactFor(device.deviceId);if(existing){toast('Bu kişi zaten kayıtlı.');selectPeer(device.deviceId);return}contacts.push({deviceId:device.deviceId,code:device.code,name:device.displayName||'Kişi'});saveAll();$('newCode').value='';renderThreads();selectPeer(device.deviceId);toast('Kişi eklendi.')}catch(e){toast(e.message==='device_not_found'?'Bu kodla kayıtlı cihaz bulunamadı.':e.message,true)}}
-async function saveName(){const value=$('displayName').value.trim();if(!value||value.length>32){toast('İsim 1-32 karakter olmalı.',true);return}displayName=value;write(NAME_KEY,displayName);try{await register();toast('Görünen ad kaydedildi; kodun değişmedi.')}catch(e){toast('Kaydedilemedi: '+e.message,true)}}
-async function send(){if(!activePeerId)return;const body=$('message').value.trim();if(!body){toast('Önce mesaj yaz.',true);return}const button=$('send');button.disabled=true;const payload={id:uuid(),conversationId:uuid(),senderId:myId,recipientId:activePeerId,body};try{const result=await api('/api/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});messages.push({...payload,createdAtUtc:result.createdAtUtc||new Date().toISOString(),status:result.status||'accepted',senderName:displayName,senderCode:myCode});saveAll();$('message').value='';renderThreads();renderChat();toast('Mesaj sunucuya kaydedildi.')}catch(e){toast('Gönderilemedi: '+e.message,true)}finally{button.disabled=false}}
-$('addContact').addEventListener('click',addContact);$('newCode').addEventListener('keydown',e=>{if(e.key==='Enter')addContact()});$('saveName').addEventListener('click',saveName);$('send').addEventListener('click',send);$('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
-$('copyCode').addEventListener('click',async()=>{if(!myCode)return;try{await navigator.clipboard.writeText(myCode);toast('SENTINEL kodun kopyalandı.')}catch{toast('Kodun: '+codeFormat(myCode))}});
-(async()=>{try{await register();renderThreads();await sync();setInterval(sync,3000)}catch(e){setStatus(false);toast('Cihaz kaydı yapılamadı: '+e.message,true)}})();
+var $=function(id){return document.getElementById(id)};
+var dialog=$('dialog');
+document.querySelectorAll('[data-module]').forEach(function(tile){
+ tile.addEventListener('click',function(){
+  $('dialogTitle').textContent=tile.getAttribute('data-module');
+  $('dialogText').textContent=tile.getAttribute('data-description')+' Bu modül henüz kullanıma açık değil.';
+  dialog.classList.add('open');$('closeDialog').focus();
+ });
+});
+function closeDialog(){dialog.classList.remove('open')}
+$('closeDialog').addEventListener('click',closeDialog);
+dialog.addEventListener('click',function(e){if(e.target===dialog)closeDialog()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDialog()});
+function setStatus(ok){
+ $('statusText').textContent=ok?'Yerel sunucu bağlı':'Sunucuya ulaşılamıyor';
+ $('statusDot').classList.toggle('off',!ok);
+ $('metricStatus').textContent=ok?'Çevrimiçi':'Bağlantı yok';
+ $('checkedAt').textContent='Son kontrol: '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+}
+function refresh(){
+ Promise.all([
+  fetch('/health',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('health');return r.json()}),
+  fetch('/api/node',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('node');return r.json()})
+ ]).then(function(data){
+  var h=data[0],n=data[1];setStatus(true);
+  $('metricNode').textContent=n.name||h.node||'SENTINEL';
+  $('metricVersion').textContent=(n.version||h.version||'—')+' · '+(n.port||h.port||'—');
+ }).catch(function(){
+  setStatus(false);$('metricNode').textContent='—';$('metricVersion').textContent='—';
+ });
+}
+refresh();setInterval(refresh,15000);
 })();
-</script></body></html>
+</script>
+</body>
+</html>
