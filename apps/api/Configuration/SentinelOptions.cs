@@ -9,6 +9,7 @@ public sealed record SentinelOptions(
     string NodeName,
     int HttpPort,
     string DataDirectory,
+    string ContentDirectory,
     string EnvironmentName,
     LogLevel LogLevel)
 {
@@ -54,6 +55,20 @@ public sealed record SentinelOptions(
             dataDirectory = Path.Combine(environment.ContentRootPath, "data");
         }
 
+        var configuredContentDirectory = configuration["SENTINEL_CONTENT_DIR"];
+        string contentDirectory;
+        try
+        {
+            contentDirectory = string.IsNullOrWhiteSpace(configuredContentDirectory)
+                ? Path.Combine(dataDirectory, "content")
+                : Path.GetFullPath(configuredContentDirectory, environment.ContentRootPath);
+        }
+        catch (Exception exception) when (exception is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            errors.Add("SENTINEL_CONTENT_DIR must be a valid filesystem path.");
+            contentDirectory = Path.Combine(dataDirectory, "content");
+        }
+
         var logLevelText = configuration["SENTINEL_LOG_LEVEL"];
         var logLevel = LogLevel.Information;
         if (!string.IsNullOrWhiteSpace(logLevelText) &&
@@ -73,6 +88,7 @@ public sealed record SentinelOptions(
             nodeName,
             port,
             dataDirectory,
+            contentDirectory,
             environment.EnvironmentName,
             logLevel);
     }
