@@ -920,7 +920,8 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - **GitHub Actions CI passed:** run #31 on 2026-12-24; Release build and 28/28 tests passed, 0 failed/skipped. Dependency vulnerability scan reported no vulnerable packages. An initial test assertion queried the wrong PRAGMA result column; the test was corrected and the subsequent full run passed.
 - **MacBook Air M4 doğrulaması başarılı:** Kullanıcı testlerin başarılı olduğunu bildirdi. Ayrıntılı test sayısı/çıktısı paylaşılmadığından sayı kaydedilmedi.
 - **LG V20 güncelleme öncesi salt-okunur baseline (2026-12-24):** `/root/.local/share/SENTINEL/sentinel.db`; `PRAGMA integrity_check=ok`, `Messages=35`, `Devices=2`, `ContentItems=0`; `ContentItems.StorageKey` henüz yok. Bu değerler güncelleme sonrası veri koruma ve eklemeli migration kontrolü için referanstır. DB kontrolü read-only modda yapıldı.
-- **Pending:** LG V20 üzerinde güvenli güncelleme sonrası startup, eklemeli `StorageKey` migration ve mevcut mesajlaşma regresyonu doğrulanmalı. Actual microSD mounting/path access remains unverified. No network file endpoints were added.
+- **LG V20 güncelleme ve migration doğrulaması başarılı (2026-12-24):** Güncelleme sonrası `/health` status=ok, SQLite `integrity_check=ok`, `Messages=35` (güncelleme öncesi 35; korundu), `Devices=3` (güncelleme öncesi 2; yeni cihaz kaydı olasılığı var, henüz açıklanmadı), `ContentItems=0`, `ContentItems.StorageKey` mevcut ve `IX_ContentItems_StorageKey` mevcut. Veritabanı salt-okunur kontrol edildi.
+- **Pending:** iPhone/istemci üzerinden mesajlaşma regresyonu son güncelleme sonrası tekrar doğrulanmalı. Actual microSD mounting/path access remains unverified. No network file endpoints were added.
 
 ### S1-03 — Mac ve LG V20 doğrulamaları başarılı — 2026-12-24
 
