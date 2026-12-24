@@ -21,7 +21,7 @@ public sealed class FileSystemContentStorageTests
             Assert.Equal(bytes.LongLength, stored.LengthBytes);
             Assert.Equal(Convert.ToHexStringLower(SHA256.HashData(bytes)), stored.Sha256);
             Assert.Matches("^[0-9a-f]{32}$", stored.StorageKey);
-            Assert.DoesNotContain(root, stored.StorageKey, StringComparison.Ordinal);
+            Assert.DoesNotContain(Path.DirectorySeparatorChar, stored.StorageKey);
 
             await using var readStream = await storage.OpenReadAsync(stored.StorageKey);
             using var result = new MemoryStream();
@@ -66,7 +66,9 @@ public sealed class FileSystemContentStorageTests
             var storage = new FileSystemContentStorage(root);
 
             await Assert.ThrowsAsync<ArgumentException>(async () =>
-                await storage.OpenReadAsync("../sentinel.db"));
+            {
+                await storage.OpenReadAsync("../sentinel.db");
+            });
         }
         finally
         {
@@ -88,7 +90,7 @@ public sealed class FileSystemContentStorageTests
             Assert.False(await storage.DeleteAsync(first.StorageKey));
 
             await using var remaining = await storage.OpenReadAsync(second.StorageKey);
-            Assert.Equal(3, remaining.Length);
+            Assert.Equal(3L, remaining.Length);
         }
         finally
         {
@@ -106,7 +108,9 @@ public sealed class FileSystemContentStorageTests
             var storage = new FileSystemContentStorage(missingStorage);
 
             var exception = await Assert.ThrowsAsync<ContentStorageUnavailableException>(async () =>
-                await storage.OpenReadAsync(Guid.NewGuid().ToString("N")));
+            {
+                await storage.OpenReadAsync(Guid.NewGuid().ToString("N"));
+            });
 
             Assert.Contains("not mounted or available", exception.Message);
         }
