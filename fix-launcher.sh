@@ -14,7 +14,57 @@ export PROOT_NO_SECCOMP=1
 ACTION="${1:-status}"
 PID_FILE="$HOME/.sentinel-proot.pid"
 LOG_FILE="$HOME/.sentinel-proot.log"
+KIWIX_PID_FILE="$HOME/.sentinel-kiwix-proot.pid"
+KIWIX_LOG_FILE="$HOME/.sentinel-kiwix.log"
 PORT=8080
+KIWIX_PORT=8081
+ZIM_FILE="/opt/sentinel/data/kiwix/wikipedia_tr_all_maxi_2026-09.zim"
+
+start_kiwix() {
+  if curl -fsS --max-time 2 "http://127.0.0.1:$KIWIX_PORT/" >/dev/null 2>&1; then
+    echo "Kiwix zaten calisiyor (port $KIWIX_PORT)."
+    return 0
+  fi
+  echo "Kiwix kontrol ediliyor ve baslatiliyor..."
+  if ! proot-distro login debian -- bash -lc 'test -s /opt/sentinel/data/kiwix/wikipedia_tr_all_maxi_2026-09.zim && find /opt/kiwix-tools -type f -name kiwix-serve -perm -111 -print -quit | grep -q .' >/dev/null 2>&1; then
+    echo "UYARI: Kiwix ikilisi veya Wikipedia ZIM arsivi bulunamadi; SENTINEL yine de baslatilacak."
+    return 1
+  fi
+  nohup proot-distro login debian -- bash -lc 'BIN="$(find /opt/kiwix-tools -type f -name kiwix-serve -perm -111 -print -quit)"; ZIM="/opt/sentinel/data/kiwix/wikipedia_tr_all_maxi_2026-09.zim"; test -x "$BIN" && test -s "$ZIM" || exit 1; exec "$BIN" --port=8081 "$ZIM"' </dev/null >>"$KIWIX_LOG_FILE" 2>&1 &
+  echo $! > "$KIWIX_PID_FILE"
+  for i in $(seq 1 15); do
+    if curl -fsS --max-time 2 "http://127.0.0.1:$KIWIX_PORT/" >/dev/null 2>&1; then
+      echo "Kiwix hazir: port $KIWIX_PORT."
+      return 0
+    fi
+    sleep 1
+  done
+  echo "UYARI: Kiwix 15 saniye icinde HTTP yaniti vermedi. Log: $KIWIX_LOG_FILE"
+  tail -30 "$KIWIX_LOG_FILE" 2>/dev/null || true
+  return 1
+}
+
+stop_kiwix() {
+  echo "Kiwix durduruluyor..."
+  local pids
+  pids="$(ps -ef | awk '$0 ~ /kiwix-serve/ && $0 ~ /wikipedia_tr_all_maxi_2026-09.zim/ && $0 !~ /proot-distro login/ && $0 !~ /awk/ {print $2}')"
+  if [ -n "$pids" ]; then
+    for pid in $pids; do kill -TERM "$pid" 2>/dev/null || true; done
+    sleep 2
+  fi
+  if curl -fsS --max-time 1 "http://127.0.0.1:$KIWIX_PORT/" >/dev/null 2>&1; then
+    pids="$(ps -ef | awk '$0 ~ /kiwix-serve/ && $0 ~ /wikipedia_tr_all_maxi_2026-09.zim/ && $0 !~ /proot-distro login/ && $0 !~ /awk/ {print $2}')"
+    for pid in $pids; do kill -KILL "$pid" 2>/dev/null || true; done
+    sleep 1
+  fi
+  rm -f "$KIWIX_PID_FILE"
+  if curl -fsS --max-time 1 "http://127.0.0.1:$KIWIX_PORT/" >/dev/null 2>&1; then
+    echo "HATA: Kiwix hala yanit veriyor."
+    return 1
+  fi
+  echo "Kiwix durduruldu."
+  return 0
+}
 MAX_LOG_BYTES=524288
 
 write_log() {
@@ -39,6 +89,7 @@ case "$ACTION" in
       exit 0
     fi
     rm -f "$PID_FILE"
+    start_kiwix || true
     rotate_log_if_needed
     write_log "SENTINEL start requested."
     echo "SENTINEL baslatiliyor..."
@@ -51,6 +102,11 @@ case "$ACTION" in
         echo "Port: $PORT"
         echo "Yerel: http://127.0.0.1:$PORT"
         echo "Log: $LOG_FILE"
+        if curl -fsS --max-time 2 "http://127.0.0.1:$KIWIX_PORT/" >/dev/null 2>&1; then
+          echo "Kiwix: calisiyor (port $KIWIX_PORT)"
+        else
+          echo "Kiwix: baslatilamadi; log: $KIWIX_LOG_FILE"
+        fi
         exit 0
       fi
       sleep 1
@@ -64,6 +120,11 @@ case "$ACTION" in
     if curl -fsS --max-time 3 "http://127.0.0.1:$PORT/health"; then
       echo
       echo "SENTINEL calisiyor (HTTP OK), port $PORT."
+      if curl -fsS --max-time 2 "http://127.0.0.1:$KIWIX_PORT/" >/dev/null 2>&1; then
+        echo "Kiwix calisiyor, port $KIWIX_PORT."
+      else
+        echo "Kiwix calismiyor, port $KIWIX_PORT. Log: $KIWIX_LOG_FILE"
+      fi
     else
       echo "SENTINEL calismiyor (HTTP yaniti yok)."
       echo "Log: $LOG_FILE"
@@ -79,6 +140,7 @@ case "$ACTION" in
     ;;
   stop)
     write_log "SENTINEL stop requested."
+    stop_kiwix || true
     echo "Termux uzerinden SENTINEL surecleri durduruluyor..."
     PIDS=$(ps -ef | awk '$0 ~ /\/opt\/dotnet\/dotnet \/opt\/sentinel\/bin\/Release\/net10.0\/Sentinel.Api.dll/ && $0 !~ /\/usr\/bin\/proot/ && $0 !~ /awk/ {print $2}')
     if [ -n "$PIDS" ]; then
