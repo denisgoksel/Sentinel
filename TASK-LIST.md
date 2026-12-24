@@ -975,3 +975,14 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - Mevcut `update-web.sh` dağıtımı yalnızca `src`, `wwwroot` ve `bin/Release/net10.0` yollarını değiştirir; `/opt/sentinel/data` ve `/opt/sentinel/library` alanlarına dokunmaz. Uçtan uca yeni güncelleme testi henüz yapılmadı.
 - Kullanıcıdan beklenen cihaz işlemi: Mac'te arşivi `~/Projects/Sentinel/data/kiwix/` altına; LG V20'de mevcut `/opt/sentinel/library/kiwix/` arşivini `/opt/sentinel/data/kiwix/` altına taşımak. Taşıma öncesi/sonrası dosya bütünlüğü hash ile doğrulanmalı.
 - İlgili GitHub değişiklikleri: installer commit `4d41d11`, README commit `e061b9c`, `.gitignore` son commit `9b94f99` (sonraki eşzamanlı commit'lerle ana dalda birleşmiş durumdadır).
+
+
+### 2026-12-24 — Kiwix yerel sunucu ve Bilgi Merkezi bağlantısı
+
+- MacBook Air M4 üzerinde Kiwix Tools 4.0.0 çalıştırıldı; Türkçe Wikipedia ZIM arşivi 8081 portunda yayınlandı. Kullanıcı arama sonuçlarını ve makale sayfasını tarayıcıda doğruladı.
+- LG V20 / Debian 13.8 / ARM64 üzerinde Kiwix Server kuruldu; aynı 8.3 GB ZIM arşivi `/opt/sentinel/data/kiwix/` altından 8081 portunda yayınlandı.
+- Kullanıcı iPhone'dan LG V20 hotspot adresi `http://192.168.43.1:8081` üzerinden Kiwix arayüzünün açıldığını doğruladı.
+- Ana sayfadaki Bilgi Merkezi kartı artık aynı cihazdaki Kiwix sunucusuna dinamik olarak `http(s)://<SENTINEL-host>:8081/` bağlantısı verir; yeni sekmede açılır. Böylece LAN IP adresi sabitlenmez ve Mac/LG V20 aynı arayüz kodunu kullanır.
+- UI değişikliği: `apps/api/wwwroot/index.html`, commit `25b9ea8`.
+- **Bekleyen doğrulama:** Kullanıcı GitHub'dan güncel kodu Mac'e çekip update-web.sh ile LG V20'ye dağıttıktan sonra ana sayfadaki Bilgi Merkezi kartına basarak yönlendirmeyi test etmeli. Mac ve LG V20 Kiwix süreçlerinin yeniden başlatma sonrası otomatik açılması henüz yapılandırılmadı; şu an elle başlatılıyorlar.
+- **Henüz yapılmadı:** Tam internet kesintisi testi, Kiwix servislerinin kalıcı/arka plan servisleri olarak yönetimi ve Kiwix durum sağlık göstergesi.
