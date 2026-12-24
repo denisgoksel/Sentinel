@@ -21,7 +21,7 @@ public sealed class FileSystemContentStorageTests
             Assert.Equal(bytes.LongLength, stored.LengthBytes);
             Assert.Equal(Convert.ToHexStringLower(SHA256.HashData(bytes)), stored.Sha256);
             Assert.Matches("^[0-9a-f]{32}$", stored.StorageKey);
-            Assert.DoesNotContain(Path.DirectorySeparatorChar, stored.StorageKey);
+            Assert.False(stored.StorageKey.Contains(Path.DirectorySeparatorChar));
 
             await using var readStream = await storage.OpenReadAsync(stored.StorageKey);
             using var result = new MemoryStream();
