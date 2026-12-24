@@ -85,6 +85,33 @@ async function openArticle(row){
     const doc=new DOMParser().parseFromString(html,'text/html');
     doc.querySelectorAll('script,form,iframe,object,embed').forEach(n=>n.remove());
     const basePath='/content/'+archive+'/';
+    function localResourceUrl(rawUrl){
+      if(!rawUrl||rawUrl.startsWith('data:')||rawUrl.startsWith('blob:'))return rawUrl;
+      try{
+        const resolved=new URL(rawUrl,'http://local'+basePath+path);
+        if(resolved.origin!=='http://local')return '';
+        let resource='';
+        const contentMarker='/content/'+archive+'/';
+        if(resolved.pathname.includes(contentMarker))resource=decodeURIComponent(resolved.pathname.split(contentMarker)[1]);
+        else if(resolved.pathname.startsWith('/-/'))resource=decodeURIComponent(resolved.pathname.slice(1));
+        else if(resolved.pathname.startsWith('/'))resource=decodeURIComponent(resolved.pathname.slice(1));
+        else resource=decodeURIComponent(resolved.pathname);
+        if(!resource||resource.split('/').some(part=>part==='..'))return '';
+        return '/api/wiki/resource?path='+encodeURIComponent(resource);
+      }catch{return '';}
+    }
+    doc.querySelectorAll('img[src],source[src],video[poster]').forEach(el=>{
+      const attr=el.tagName==='VIDEO'?'poster':'src';
+      const rewritten=localResourceUrl(el.getAttribute(attr));
+      if(rewritten)el.setAttribute(attr,rewritten);else el.removeAttribute(attr);
+    });
+    doc.querySelectorAll('[srcset]').forEach(el=>{
+      const candidates=(el.getAttribute('srcset')||'').split(',').map(item=>{
+        const bits=item.trim().split(/\\s+/);const url=localResourceUrl(bits.shift());
+        return url?[url,...bits].join(' '):'';
+      }).filter(Boolean);
+      if(candidates.length)el.setAttribute('srcset',candidates.join(', '));else el.removeAttribute('srcset');
+    });
     doc.querySelectorAll('a[href]').forEach(a=>{
       const href=a.getAttribute('href')||'';
       if(!href||href.startsWith('#')||/^javascript:/i.test(href))return;
