@@ -23,7 +23,7 @@ header{display:flex;align-items:center;gap:12px;margin-bottom:28px}.logo{width:4
 .tile-icon{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:#1b3b51;color:#a9dcf2;font-size:22px}.featured .tile-icon{background:#1b514a;color:#a8f0d3}
 .tile-copy{min-width:0;flex:1}.tile h3{margin:1px 0 6px;font-size:16px;font-weight:850}.tile p{margin:0;color:#9bb1c1;font-size:12px;line-height:1.55}.tile-foot{display:flex;align-items:center;gap:7px;margin-top:12px;color:#8bbbd0;font-size:10px;font-weight:800;letter-spacing:.04em}.soon{color:#d8b889}.arrow{margin-left:auto;font-size:17px;color:#6e9bb1}
 .notice{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding:14px 16px;border:1px solid #5c482d;border-radius:14px;background:#2a241b;color:#e7c99c;font-size:11px;line-height:1.6}.notice strong{color:#f3d9ae}
-.system{margin-top:22px;padding:17px;border:1px solid #223e53;border-radius:17px;background:#0c1d2b}.system-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.system h2{margin:0;font-size:13px}.system-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.metric{padding:11px;border-radius:11px;background:#102638;min-width:0}.metric span{display:block;color:#819caf;font-size:9px;letter-spacing:.08em;text-transform:uppercase}.metric strong{display:block;margin-top:5px;font-size:12px;overflow-wrap:anywhere;color:#d6e9f4}
+.system{margin-top:22px;padding:17px;border:1px solid #223e53;border-radius:17px;background:#0c1d2b}.system-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.system h2{margin:0;font-size:13px}.system-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.metric{padding:11px;border-radius:11px;background:#102638;min-width:0}.metric span{display:block;color:#819caf;font-size:9px;letter-spacing:.08em;text-transform:uppercase}.metric strong{display:block;margin-top:5px;font-size:12px;overflow-wrap:anywhere;color:#d6e9f4}
 footer{padding:20px 4px 4px;text-align:center;color:#617d91;font-size:10px;line-height:1.7}
 .dialog-backdrop{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:20px;background:#020a11cc}.dialog-backdrop.open{display:flex}.dialog{width:min(100%,420px);padding:22px;border:1px solid #34566b;border-radius:19px;background:#102638;box-shadow:0 25px 80px #0009}.dialog h2{margin:0 0 8px;font-size:19px}.dialog p{margin:0;color:#a8bfce;font-size:13px;line-height:1.7}.dialog button{margin-top:18px;padding:10px 16px;border:1px solid #3a7188;border-radius:10px;background:#17435a;color:#e4f6ff;font-weight:750}
 @media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:150px;padding:20px}}
@@ -71,6 +71,7 @@ footer{padding:20px 4px 4px;text-align:center;color:#617d91;font-size:10px;line-
   <div class="metric"><span>Bağlantı</span><strong id="metricStatus">Kontrol ediliyor</strong></div>
   <div class="metric"><span>Sunucu</span><strong id="metricNode">—</strong></div>
   <div class="metric"><span>Sürüm / Port</span><strong id="metricVersion">—</strong></div>
+  <div class="metric"><span>Depolama / İçerik</span><strong id="metricStorage">Kontrol ediliyor</strong></div>
  </div>
 </section>
 </main>
@@ -113,7 +114,15 @@ function refresh(){
   setStatus(false);$('metricNode').textContent='—';$('metricVersion').textContent='—';
  });
 }
-refresh();setInterval(refresh,15000);
+function refreshStorage(){
+ fetch('/health/storage',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('storage');return r.json()}).then(function(s){
+  var free=typeof s.availableBytes==='number'?Math.round(s.availableBytes/1073741824*10)/10+' GB boş':'—';
+  var count=typeof s.contentItemCount==='number'?s.contentItemCount+' içerik':'katalog yok';
+  $('metricStorage').textContent=count+' · '+free;
+  $('metricStorage').title='Depolama: '+s.status+'; dizin: '+(s.storageDirectoryExists?'hazır':'bulunamadı');
+ }).catch(function(){$('metricStorage').textContent='Bilgi alınamadı'});
+}
+refresh();refreshStorage();setInterval(refresh,15000);setInterval(refreshStorage,30000);
 })();
 </script>
 </body>
