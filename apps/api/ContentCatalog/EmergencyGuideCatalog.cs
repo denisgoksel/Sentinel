@@ -54,7 +54,7 @@ public sealed class EmergencyGuideCatalog(string dataDirectory)
             LIMIT $limit;
             """;
         command.Parameters.AddWithValue("$query", string.IsNullOrWhiteSpace(query) ? DBNull.Value : query.Trim());
-        var pattern = string.IsNullOrWhiteSpace(query)
+        object pattern = string.IsNullOrWhiteSpace(query)
             ? DBNull.Value
             : "%" + query.Trim().Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_") + "%";
         command.Parameters.AddWithValue("$pattern", pattern);
