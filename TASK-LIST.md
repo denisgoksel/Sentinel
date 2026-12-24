@@ -963,3 +963,15 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - Güncel ilk yardım içeriği ERC 2025 First Aid ve Adult BLS kılavuzları; yerel eğitim kapsamı MEB ve Türk Kızılay ilk yardım materyalleri temel alınarak düzenlendi.
 - **Uzman incelemesi bekliyor:** Bu içerikler klinik/afet uzmanı onayından geçmiş protokol değildir. Yaygınlaştırma öncesi yetkin ilk yardım eğitmeni ve ilgili sağlık uzmanlarınca gözden geçirilmelidir.
 - Kalan 19 rehberin de aynı ayrıntı seviyesine getirilmesi, resimli adım kartları ve gerçek telefon testleri açık iştir.
+
+
+### 2026-12-24 — Kiwix arşivi için kalıcı yerel veri dizini
+
+- Mac geliştirme checkout'u ve LG V20 çalışma alanı için ortak arşiv yolu standartlaştırıldı: `data/kiwix/wikipedia_tr_all_maxi_2026-09.zim`.
+- `data/` Git tarafından tamamen yok sayılır; 8.3 GB ZIM arşivi GitHub'a yüklenmez.
+- Root `.gitignore` yerel runtime verisinin Git dışında kalacağını açıkça belirtir.
+- Root README'ye Mac ve LG V20 için aynı göreli veri düzeni ve kalıcılık kuralı eklendi.
+- `install-termux.sh` yeniden kurulum sırasında `/opt/sentinel/data` ve mevcut `/opt/sentinel/library` dizinlerini silmeyecek şekilde düzeltildi.
+- Mevcut `update-web.sh` dağıtımı yalnızca `src`, `wwwroot` ve `bin/Release/net10.0` yollarını değiştirir; `/opt/sentinel/data` ve `/opt/sentinel/library` alanlarına dokunmaz. Uçtan uca yeni güncelleme testi henüz yapılmadı.
+- Kullanıcıdan beklenen cihaz işlemi: Mac'te arşivi `~/Projects/Sentinel/data/kiwix/` altına; LG V20'de mevcut `/opt/sentinel/library/kiwix/` arşivini `/opt/sentinel/data/kiwix/` altına taşımak. Taşıma öncesi/sonrası dosya bütünlüğü hash ile doğrulanmalı.
+- İlgili GitHub değişiklikleri: installer commit `4d41d11`, README commit `e061b9c`, `.gitignore` son commit `9b94f99` (sonraki eşzamanlı commit'lerle ana dalda birleşmiş durumdadır).
