@@ -2,7 +2,7 @@
 
 ## Status
 
-This document defines the first read-only public content API contract. It is a design contract, not a claim that these routes are already implemented. The current API still has no content HTTP endpoints.
+This document defines the first read-only public content API contract. It is a design contract, not a claim that these routes are already implemented. The general content API remains planned. The first read-only emergency-guide endpoints are implemented.
 
 Content write, replacement and deletion operations remain disabled over the network until the invitation-based identity, authentication and authorization design is implemented and verified. Do not expose anonymous upload or delete endpoints.
 
@@ -17,7 +17,15 @@ Content write, replacement and deletion operations remain disabled over the netw
 - File responses stream from storage; do not buffer a whole video, PDF or archive in RAM.
 - Responses must not reveal filesystem paths or storage keys.
 
-## Read endpoints (planned)
+## Implemented emergency-guide read endpoints
+
+- `GET /api/emergency/guides?q=&limit=` — returns at most 50 published, reviewed `guide` records.
+- `GET /api/emergency/guides/categories` — categories represented by published, reviewed guides.
+- `GET /api/emergency/guides/{id}` — one published, reviewed guide by UUID.
+
+A guide is public only when `PublicationStatus = 'published'` **and** `ReviewedAtUtc` is non-null. Existing and newly inserted records default to `draft`. Public responses omit storage keys and filesystem paths. The endpoints currently expose metadata only; guide file streaming is not yet implemented.
+
+## General content read endpoints (planned)
 
 ### `GET /api/content`
 
@@ -83,7 +91,7 @@ Expected statuses:
 
 ## Acceptance checklist for implementation
 
-- [ ] Read routes return only curated public catalog metadata.
+- [x] Emergency-guide read routes return only reviewed, published public metadata.
 - [ ] Search, type, category and tag filters compose safely.
 - [ ] Pagination is bounded and stable under equal timestamps.
 - [ ] File reads stream and support byte ranges without loading the full file into memory.
