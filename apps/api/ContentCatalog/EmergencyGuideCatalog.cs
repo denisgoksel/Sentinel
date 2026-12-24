@@ -49,7 +49,8 @@ public sealed class EmergencyGuideCatalog(string dataDirectory)
               AND i.ReviewedAtUtc IS NOT NULL
               AND ($query IS NULL OR
                    i.Title LIKE $pattern ESCAPE '\' OR
-                   COALESCE(i.Description, '') LIKE $pattern ESCAPE '\')
+                   COALESCE(i.Description, '') LIKE $pattern ESCAPE '\' OR
+                   COALESCE(c.Name, '') LIKE $pattern ESCAPE '\')
             ORDER BY i.AddedAtUtc DESC, i.Id ASC
             LIMIT $limit;
             """;
