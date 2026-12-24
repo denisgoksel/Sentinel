@@ -1007,3 +1007,10 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - İlgili commitler: API `e1904c7`, article response düzeltmesi `ef738dc`, okuyucu `0bd2423`, ana sayfa `b782496`.
 - **Test bekliyor:** Mac üzerinde Release build ve gerçek Kiwix arşiviyle XML yanıt biçimi/makale URL'si doğrulanmalı; ardından LG V20'ye dağıtılıp arama, makale açma, geri dönme ve internet kapalı LAN testi yapılmalı. Kiwix kapalıyken API'nin 503 vermesi beklenir.
 - Not: Kiwix'in `/search` XML yapısı ve ZIM link biçimi farklı arşiv/kiwix sürümlerinde gerçek cihazda doğrulanmadan tamamlanmış kabul edilmemeli. Kiwix'in resmî API dokümanı: `/search` XML ve `/raw/ZIMNAME/content/PATH`.
+
+### 2026-12-25 — Wikipedia makale içi medya proxy'si (ilk uygulama)
+
+- Kiwix ham içerik uç noktasından görsel/medya kaynaklarını SENTINEL aynı-origin API üzerinden sunmak için `GET /api/wiki/resource?path=...` eklendi.
+- Kaynak yolu doğrulaması, 20 MiB yanıt sınırı ve upstream içerik türünün korunması eklendi.
+- Wikipedia okuyucusunda makale içindeki `img[src]`, `source[src]`, `video[poster]` ve `srcset` yolları yerel SENTINEL proxy'sine dönüştürülüyor.
+- **Henüz test edilmedi:** Mac'te derleme, gerçek bir makalede görsel isteği ve LG V20'de çevrimdışı görsel yükleme doğrulanmalı. Bazı özel Kiwix medya yolları veya CSS arka plan görselleri için ek eşleme gerekebilir.
