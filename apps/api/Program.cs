@@ -66,6 +66,36 @@ app.MapGet("/api/wiki/search", async (string? q, int? start, HttpContext context
         return Results.Problem(title: "Wikipedia search timed out.", statusCode: StatusCodes.Status504GatewayTimeout);
     }
 });
+app.MapGet("/api/wiki/resource", async (string? path, HttpContext context) =>
+{
+    if (string.IsNullOrWhiteSpace(path) || path.Length > 2048 ||
+        path.StartsWith('/') || path.Contains("..", StringComparison.Ordinal) ||
+        path.Any(char.IsControl) || Uri.TryCreate(path, UriKind.Absolute, out _))
+        return Results.BadRequest(new { error = "invalid_resource_path" });
+    try
+    {
+        var upstreamPath = "raw/wikipedia_tr_all_maxi_2026-09/content/" +
+            string.Join("/", path.Split('/').Select(Uri.EscapeDataString));
+        using var response = await kiwixHttp.GetAsync(upstreamPath, context.RequestAborted);
+        if (!response.IsSuccessStatusCode)
+            return Results.StatusCode((int)response.StatusCode);
+        if (response.Content.Headers.ContentLength is > 20_971_520)
+            return Results.StatusCode(StatusCodes.Status413PayloadTooLarge);
+        var bytes = await response.Content.ReadAsByteArrayAsync(context.RequestAborted);
+        if (bytes.Length > 20_971_520)
+            return Results.StatusCode(StatusCodes.Status413PayloadTooLarge);
+        var contentType = response.Content.Headers.ContentType?.ToString() ?? "application/octet-stream";
+        return Results.Bytes(bytes, contentType);
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(title: "Kiwix is not running.", statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+    catch (TaskCanceledException) when (!context.RequestAborted.IsCancellationRequested)
+    {
+        return Results.Problem(title: "Wikipedia resource request timed out.", statusCode: StatusCodes.Status504GatewayTimeout);
+    }
+});
 app.MapGet("/api/wiki/article", async (string? path, HttpContext context) =>
 {
     if (string.IsNullOrWhiteSpace(path) || path.Length > 1024 ||
