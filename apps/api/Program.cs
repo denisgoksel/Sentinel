@@ -40,6 +40,58 @@ await messageStore.InitializeAsync();
 await contentCatalogStore.InitializeAsync();
 var logger = app.Logger;
 
+// Kiwix adapter: keep the ZIM server private to the node and expose only
+// bounded search/article reads through the SENTINEL origin.
+var kiwixHttp = new HttpClient { BaseAddress = new Uri("http://127.0.0.1:8081/"), Timeout = TimeSpan.FromSeconds(30) };
+app.MapGet("/api/wiki/search", async (string? q, int? start, HttpContext context) =>
+{
+    if (string.IsNullOrWhiteSpace(q) || q.Length > 120 || q.Any(char.IsControl))
+        return Results.BadRequest(new { error = "invalid_query" });
+    var offset = Math.Clamp(start ?? 0, 0, 10000);
+    try
+    {
+        using var response = await kiwixHttp.GetAsync(
+            "search?content=wikipedia_tr_all_maxi_2026-09&pattern=" + Uri.EscapeDataString(q) +
+            "&format=xml&pageLength=25&start=" + offset, context.RequestAborted);
+        var body = await response.Content.ReadAsStringAsync(context.RequestAborted);
+        return Results.Content(body, response.Content.Headers.ContentType?.ToString() ?? "application/xml",
+            Encoding.UTF8, (int)response.StatusCode);
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(title: "Kiwix is not running.", statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+    catch (TaskCanceledException) when (!context.RequestAborted.IsCancellationRequested)
+    {
+        return Results.Problem(title: "Wikipedia search timed out.", statusCode: StatusCodes.Status504GatewayTimeout);
+    }
+});
+app.MapGet("/api/wiki/article", async (string? path, HttpContext context) =>
+{
+    if (string.IsNullOrWhiteSpace(path) || path.Length > 1024 ||
+        path.StartsWith('/') || path.Contains("..", StringComparison.Ordinal) ||
+        path.Any(char.IsControl) || Uri.TryCreate(path, UriKind.Absolute, out _))
+        return Results.BadRequest(new { error = "invalid_article_path" });
+    try
+    {
+        using var response = await kiwixHttp.GetAsync(
+            "raw/wikipedia_tr_all_maxi_2026-09/content/" + string.Join("/", path.Split('/').Select(Uri.EscapeDataString)),
+            context.RequestAborted);
+        var body = await response.Content.ReadAsByteArrayAsync(context.RequestAborted);
+        return Results.Bytes(body, response.Content.Headers.ContentType?.ToString() ?? "text/html; charset=utf-8",
+            statusCode: (int)response.StatusCode);
+    }
+    catch (HttpRequestException)
+    {
+        return Results.Problem(title: "Kiwix is not running.", statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+    catch (TaskCanceledException) when (!context.RequestAborted.IsCancellationRequested)
+    {
+        return Results.Problem(title: "Wikipedia article request timed out.", statusCode: StatusCodes.Status504GatewayTimeout);
+    }
+});
+
+
 app.Use(async (context, next) =>
 {
     var started = Stopwatch.GetTimestamp();
