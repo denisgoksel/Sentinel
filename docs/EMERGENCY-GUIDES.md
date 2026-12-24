@@ -4,47 +4,51 @@
 
 - Veri: `apps/api/wwwroot/data/emergency-guides.json`
 - Arayüz: `apps/api/wwwroot/emergency.html`
-- Ana sayfa bağlantısı: `apps/api/wwwroot/index.html`
-- Rehber sayısı: 24
+- Rehber sayısı: 25
 - Dil: Türkçe
 - Dağıtım: ASP.NET Core `wwwroot` içindeki statik JSON. İçerikler yerel SENTINEL sunucusundan okunur; rehberleri açmak ve aramak için internet gerekmez.
-- Kullanıcı arayüzünde kaynak URL'si gösterilmez. Kaynak isimleri/inceleme bilgileri içerik paketinin editoryal metadata alanlarında tutulabilir.
+- Kullanıcı arayüzünde kaynak URL'si gösterilmez. Kaynak adları editoryal izleme amacıyla pakette tutulur.
 
-## Kapsam
+## Rehber derinliği standardı
 
-Paket, afet öncesi hazırlık ve afet anında karar vermeyi destekleyen pratik başvuru rehberlerinden oluşur:
+Kritik rehberler tek paragraf bilgi kartı olarak değil, olay anında başvurulabilecek senaryo rehberi olarak yazılır:
 
-- Deprem ve afet çantası
-- Yangın, tahliye ve elektrik kazaları
-- Sel, taşkın, fırtına, yıldırım, heyelan ve çığ
-- Olay yeri güvenliği, temel ilk yardım, ciddi kanama, kırık ve yanık
-- Kalp krizi, inme, kalp durması, CPR ve AED/OED
-- Hava yolu tıkanması/boğulma
-- İlaç/kimyasal zehirlenmesi ve karbonmonoksit
-- Hipotermi ve sıcak çarpması
-- Güvenli su, hijyen ve gıda güvenliği
-- Tahliye, geçici barınma, açık arazide kaybolma, iletişim/pil yönetimi ve psikolojik ilk yardım
+1. "Şimdi oluyorsa" ilk eylem ve en kritik tehlike.
+2. Tehlikeyi/şiddeti tanıma ve ayırt etme.
+3. İlk 10–60 saniyede öncelik sırası.
+4. Adım adım güvenli müdahale.
+5. Kesinlikle yapılmaması gerekenler.
+6. Çocuk/bebek ve özel durum farkları.
+7. Yardım gelene kadar izlem, teslim ve olay sonrası güvenlik.
+
+İlk genişletme dalgasında 6 kritik rehber ayrıntılı saha akışına dönüştürüldü: genel ilk yardım/ABCDE, ciddi kanama-kırık-yanık, yetişkin CPR/AED, hava yolu tıkanması, zehirlenme ve suda boğulma. Suda boğulma, yiyecek/yabancı cisimle hava yolu tıkanmasından ayrı bir konu olarak eklendi.
 
 ## İçerik güvenliği ve sınırlar
 
-Bu paket bir **çevrimdışı acil durum başvuru kaynağıdır**; klinik olarak uzman onayından geçmiş tıbbi protokol veya sertifikalı ilk yardım eğitimi değildir. Özellikle CPR, AED/OED, boğulma, çocuk/bebek ilk yardımı, zehirlenme ve travma başlıklarında uygulama; kişinin eğitimi, olayın koşulları ve acil çağrı görevlisinin yönlendirmesiyle yapılmalıdır.
+Bu paket bir **çevrimdışı acil durum saha rehberi taslağıdır**; klinik olarak uzman onayından geçmiş tıbbi protokol veya sertifikalı ilk yardım eğitimi değildir. CPR, AED/OED, bebek ilk yardımı, turnike, boğulma, zehirlenme ve travma gibi uygulamalar için uygulamalı eğitim ve olay anında acil çağrı görevlisinin yönlendirmesi önemlidir.
 
 - Önce olay yeri güvenliği: kurtarıcıyı ikinci yaralı hâline getirecek müdahale yapılmaz.
-- Yaşamı tehdit eden durumda acil yardım çağrısı geciktirilmez; görevlinin yönlendirmesi izlenir.
+- Yaşamı tehdit eden durumda acil yardım çağrısı geciktirilmez.
 - Bilinmeyen ilaç dozu, kimyasal karışım, kusturma veya tehlikeli kurtarma manevrası önerilmez.
 - Yerel yetkili kurumların güncel tahliye, yangın, su güvenliği ve afet talimatları bu genel rehberlerin üzerindedir.
-- İçerikler yayımdan önce ilgili uzmanlarca ayrıca gözden geçirilmeli; uzman onayı alınmadan “uzman onaylı” olarak sunulmamalıdır.
+- Uzman incelemesi tamamlanmadan "uzman onaylı" olarak sunulmaz.
+
+## Kaynak ve editoryal temel
+
+İlk yardımın güncel bölümlerinde European Resuscitation Council 2025 First Aid ve Adult Basic Life Support kılavuzları; Türkiye'deki uygulama başlıklarında Millî Eğitim Bakanlığı İlk Yardım portalı ve Türk Kızılay ilk yardım materyalleri editoryal temel olarak kullanılır. Deprem/afet içeriklerinde AFAD ve ilgili kamu kurumlarının rehberleri esas alınır. Kaynak URL'leri kullanıcı arayüzünde gösterilmez.
 
 ## Mobil arayüz
 
 - Kategori kartları iki sütunlu dar ekran düzenine geçer.
-- Arama alanı mobilde kolay erişilebilir ve dokunmaya uygun tutulur.
+- Arama alanı mobilde kolay erişilebilir ve dokunmaya uygundur.
 - Rehber metinleri okunabilir satır aralığı ve dokunma alanlarıyla gösterilir.
 - Uzun başlıklar ve paragraflar yatay taşma oluşturmamalıdır.
 
 ## Sonraki işler
 
-- İçerik sürümü/hash doğrulaması ve güvenli paket güncelleme mekanizması.
+- Kalan rehberleri aynı senaryo derinliğine yükselt: deprem, bina yangını, sel, fırtına/heyelan/çığ, karbonmonoksit, sıcak/soğuk, kalp krizi/inme, alerjik reaksiyon, astım, kan şekeri düşmesi, nöbet ve tahliye.
 - Tıbbi ve teknik açıdan kritik rehberler için uzman inceleme/versiyon kaydı.
-- İçeriklerin çevrimdışı kullanılabilirliğini ve arama davranışını gerçek iPhone/Android cihazlarda doğrulama.
-- Mesajlaşma veritabanı ve çalışan mesajlaşma akışından bağımsız kalmaya devam et.
+- Rehberler için resimli/şemalı, düşük bant genişlikli ve çevrimdışı görsel kartlar.
+- İçerik sürümü/hash doğrulaması ve güvenli paket güncelleme mekanizması.
+- Gerçek iPhone Safari ve Android cihazlarda görsel ve dokunma kabul testi.
+- Mesajlaşma veritabanı ve çalışan mesajlaşma akışından bağımsız kal.
