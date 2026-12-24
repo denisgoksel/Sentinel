@@ -102,6 +102,51 @@ public sealed class EmergencyGuideCatalogTests
         }
     }
 
+    [Fact]
+    public async Task SearchAsync_MatchesCategoryName()
+    {
+        var root = CreateTemporaryDirectory();
+        try
+        {
+            var store = new SqliteContentCatalogStore(root);
+            await store.InitializeAsync();
+            var categoryId = Guid.NewGuid();
+            var guideId = Guid.NewGuid();
+            var now = DateTimeOffset.UtcNow.ToString("O");
+
+            await using (var connection = new SqliteConnection(
+                new SqliteConnectionStringBuilder { DataSource = Path.Combine(root, "sentinel.db") }.ToString()))
+            {
+                await connection.OpenAsync();
+                await using var command = connection.CreateCommand();
+                command.CommandText = """
+                    INSERT INTO ContentCategories (Id, Name, CreatedAtUtc)
+                    VALUES ($category, 'Temiz Su', $now);
+                    INSERT INTO ContentItems
+                        (Id, ContentType, Title, Description, CategoryId, CreatedAtUtc, AddedAtUtc,
+                         PublicationStatus, ReviewedAtUtc)
+                    VALUES
+                        ($guide, 'guide', 'Su kaynaklarını değerlendirme', 'Güvenli suya erişim',
+                         $category, $now, $now, 'published', $now);
+                    """;
+                command.Parameters.AddWithValue("$category", categoryId.ToString("D"));
+                command.Parameters.AddWithValue("$guide", guideId.ToString("D"));
+                command.Parameters.AddWithValue("$now", now);
+                await command.ExecuteNonQueryAsync();
+            }
+
+            var results = await new EmergencyGuideCatalog(root).SearchAsync("temiz su", 20);
+
+            var guide = Assert.Single(results);
+            Assert.Equal(guideId, guide.Id);
+            Assert.Equal("Temiz Su", guide.Category);
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
     private static string CreateTemporaryDirectory()
     {
         var path = Path.Combine(Path.GetTempPath(), $"sentinel-emergency-guides-{Guid.NewGuid():N}");
