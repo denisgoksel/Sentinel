@@ -1,43 +1,50 @@
-# SENTINEL Emergency Guides — Offline Content Pack
+# SENTINEL — Çevrimdışı Acil Durum Ansiklopedisi
 
-## Status
+## Güncel paket
 
-Initial Turkish-language offline guide pack added on 2026-12-24.
+- Veri: `apps/api/wwwroot/data/emergency-guides.json`
+- Arayüz: `apps/api/wwwroot/emergency.html`
+- Ana sayfa bağlantısı: `apps/api/wwwroot/index.html`
+- Rehber sayısı: 24
+- Dil: Türkçe
+- Dağıtım: ASP.NET Core `wwwroot` içindeki statik JSON. İçerikler yerel SENTINEL sunucusundan okunur; rehberleri açmak ve aramak için internet gerekmez.
+- Kullanıcı arayüzünde kaynak URL'si gösterilmez. Kaynak isimleri/inceleme bilgileri içerik paketinin editoryal metadata alanlarında tutulabilir.
 
-- Bundle: `apps/api/wwwroot/data/emergency-guides.json`
-- UI: `apps/api/wwwroot/emergency.html`
-- Dashboard entry: `apps/api/wwwroot/index.html`
-- Guide count: 9
-- Categories: Deprem, Hazırlık, Yangın, Sel ve Fırtına, İlk Yardım, Temiz Su, Gıda Güvenliği, Afet Sonrası Yaşam
-- Delivery: static JSON served from the ASP.NET Core `wwwroot` tree; once deployed, guide content is served by the local SENTINEL node and does not require internet access.
+## Kapsam
 
-## Editorial policy
+Paket, afet öncesi hazırlık ve afet anında karar vermeyi destekleyen pratik başvuru rehberlerinden oluşur:
 
-The pack contains concise summaries prepared from official public sources, with the source name, source URL, source publication/update date where available, and a visible scope disclaimer on every article.
+- Deprem ve afet çantası
+- Yangın, tahliye ve elektrik kazaları
+- Sel, taşkın, fırtına, yıldırım, heyelan ve çığ
+- Olay yeri güvenliği, temel ilk yardım, ciddi kanama, kırık ve yanık
+- Kalp krizi, inme, kalp durması, CPR ve AED/OED
+- Hava yolu tıkanması/boğulma
+- İlaç/kimyasal zehirlenmesi ve karbonmonoksit
+- Hipotermi ve sıcak çarpması
+- Güvenli su, hijyen ve gıda güvenliği
+- Tahliye, geçici barınma, açık arazide kaybolma, iletişim/pil yönetimi ve psikolojik ilk yardım
 
-This is a source-checked public-information compilation, **not** a medical or clinical expert review. First-aid content is intentionally limited to basic safety, calling 112, direct pressure for external bleeding, immobilization precautions, burn cooling and following dispatcher/OED prompts. It is not a substitute for certified practical first-aid training, medical assessment or emergency services. Do not represent these pages as professionally certified medical advice.
+## İçerik güvenliği ve sınırlar
 
-Local official emergency instructions and live warnings always override this general library. The interface prominently directs life-threatening emergencies to Türkiye's 112 emergency call system.
+Bu paket bir **çevrimdışı acil durum başvuru kaynağıdır**; klinik olarak uzman onayından geçmiş tıbbi protokol veya sertifikalı ilk yardım eğitimi değildir. Özellikle CPR, AED/OED, boğulma, çocuk/bebek ilk yardımı, zehirlenme ve travma başlıklarında uygulama; kişinin eğitimi, olayın koşulları ve acil çağrı görevlisinin yönlendirmesiyle yapılmalıdır.
 
-## Content inventory
+- Önce olay yeri güvenliği: kurtarıcıyı ikinci yaralı hâline getirecek müdahale yapılmaz.
+- Yaşamı tehdit eden durumda acil yardım çağrısı geciktirilmez; görevlinin yönlendirmesi izlenir.
+- Bilinmeyen ilaç dozu, kimyasal karışım, kusturma veya tehlikeli kurtarma manevrası önerilmez.
+- Yerel yetkili kurumların güncel tahliye, yangın, su güvenliği ve afet talimatları bu genel rehberlerin üzerindedir.
+- İçerikler yayımdan önce ilgili uzmanlarca ayrıca gözden geçirilmeli; uzman onayı alınmadan “uzman onaylı” olarak sunulmamalıdır.
 
-- **Deprem: Önce, Sırasında ve Sonrasında** — Deprem. Source: [AFAD — Deprem öncesi, anı ve sonrası](https://www.afad.gov.tr/deprem-oncesi-ani-ve-sonrasi-alabileceginiz-onlemleri-biliyor-musunuz).
-- **Afet Çantası: İlk 72 Saat** — Hazırlık. Source: [AFAD — Afet ve Acil Durum Çantası](https://www.afad.gov.tr/afet-ve-acil-durum-cantasi-nasil-hazirlanmali).
-- **Yangın: Fark Et, Uyar, Güvenle Tahliye Ol** — Yangın. Source: [AFAD — Yangın / 112 Acil Çağrı Merkezi](https://afad.gov.tr/afadem/yangin).
-- **Sel ve Taşkın: Suya Girme, Yükseğe Çık** — Sel ve Fırtına. Source: [AFAD Hazırım — Sel ve Taşkın](https://hazirim.gov.tr/tr/afetler/sel-ve-taskin).
-- **İlk Yardım: Olay Yerinde Güvenlik ve 112** — İlk Yardım. Source: [T.C. Sağlık Bakanlığı — İlk Yardım Eğitim Sunumları](https://acilafet.saglik.gov.tr/TR-79263/ilk-yardim-egitim-sunumlari.html).
-- **Kanama, Kırık ve Yanıkta İlk Yaklaşım** — İlk Yardım. Source: [Sağlık Bakanlığı hastane ilk yardım bilgilendirmeleri](https://goynukdh.saglik.gov.tr/TR-740969/kanamalarda-ilk-yardim.html).
-- **Afet Sonrası Güvenli Su ve Hijyen** — Temiz Su. Source: [WHO — Flooding: How can I make sure my water is safe?](https://www.who.int/docs/librariesprovider2/default-document-library/202411_flooding_bifoldbrochure_edited_eupub.pdf).
-- **Gıda Güvenliği: Elektrik Kesintisi ve Sel Sonrası** — Gıda Güvenliği. Source: [Tarım ve Orman Bakanlığı — Elektrik Kesintilerinde Gıda Güvenilirliği](https://guvenilirgida.tarimorman.gov.tr/Haber/Detay/19239).
-- **Afet Sonrası İlk Günler: Barınma, İletişim ve Dayanışma** — Afet Sonrası Yaşam. Source: [AFAD — Deprem sonrası ilk saatler ve güvenli yaşam rehberi](https://afad.gov.tr/deprem-sonrasi-ilk-6-saate-dikkat---basin-bulteni).
+## Mobil arayüz
 
-## Offline behavior
+- Kategori kartları iki sütunlu dar ekran düzenine geçer.
+- Arama alanı mobilde kolay erişilebilir ve dokunmaya uygun tutulur.
+- Rehber metinleri okunabilir satır aralığı ve dokunma alanlarıyla gösterilir.
+- Uzun başlıklar ve paragraflar yatay taşma oluşturmamalıdır.
 
-The emergency UI fetches only `/data/emergency-guides.json`, a same-origin static asset. Category counts, text search, guide details and source links are rendered locally from that bundle. No external CDN, remote font, third-party script or internet API is required for reading the guides. Source links naturally require connectivity if the reader chooses to open them.
+## Sonraki işler
 
-## Future work
-
-- Add a controlled content import/publishing workflow into SQLite only after authenticated operator permissions are designed.
-- Add expert review metadata for clinical or technically sensitive articles before claiming expert approval.
-- Add version/hash validation and a safe content-pack update mechanism.
-- Keep the messaging subsystem and its records independent from guide content.
+- İçerik sürümü/hash doğrulaması ve güvenli paket güncelleme mekanizması.
+- Tıbbi ve teknik açıdan kritik rehberler için uzman inceleme/versiyon kaydı.
+- İçeriklerin çevrimdışı kullanılabilirliğini ve arama davranışını gerçek iPhone/Android cihazlarda doğrulama.
+- Mesajlaşma veritabanı ve çalışan mesajlaşma akışından bağımsız kalmaya devam et.
