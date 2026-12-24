@@ -42,7 +42,7 @@ public sealed class SqliteContentCatalogStoreTests
             Assert.Contains("IX_ContentItemTags_TagId_ContentId", indexes);
             Assert.Contains("IX_ContentItems_StorageKey", indexes);
 
-            var contentColumns = await ReadNamesAsync(connection, "PRAGMA table_info(ContentItems);");
+            var contentColumns = await ReadNamesAsync(connection, "SELECT name FROM pragma_table_info('ContentItems');");
             Assert.Contains("StorageKey", contentColumns);
         }
         finally
@@ -188,7 +188,7 @@ public sealed class SqliteContentCatalogStoreTests
                 }.ToString());
             await verify.OpenAsync();
 
-            var columns = await ReadNamesAsync(verify, "PRAGMA table_info(ContentItems);");
+            var columns = await ReadNamesAsync(verify, "SELECT name FROM pragma_table_info('ContentItems');");
             Assert.Contains("StorageKey", columns);
             Assert.Equal(1, await ScalarLongAsync(verify,
                 "SELECT COUNT(*) FROM ContentItems WHERE Title = 'Mevcut kayıt';"));
