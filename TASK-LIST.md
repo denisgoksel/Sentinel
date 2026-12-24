@@ -908,8 +908,13 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - **Verification pending:** user must run `dotnet test Sentinel.sln -c Release` on MacBook Air M4 and report the complete result. If successful, deploy to LG V20 only after review and verify startup against the existing database; preserve all existing message/device records.
 
 
-### S1-03 — Mac Release testleri başarılı — 2026-12-22
+### S1-03 — Mac ve LG V20 doğrulamaları başarılı — 2026-12-24
 
-- Kullanıcı yeni içerik kataloğu kodunu çekip `dotnet test Sentinel.sln -c Release` çalıştırdı ve testlerin başarılı olduğunu bildirdi.
-- Ayrıntılı test sayısı/çıktısı paylaşılmadığı için sayı belirtilmiyor.
-- **Mac doğrulaması başarılı; S1-03 LG V20 açılış/regresyon kontrolü tamamlanana kadar açık.**
+- Kullanıcı yeni içerik kataloğu kodunu MacBook Air M4'e çekip `dotnet test Sentinel.sln -c Release` çalıştırdı ve testlerin başarılı olduğunu bildirdi. Ayrıntılı test sayısı paylaşılmadı.
+- LG V20'de güncelleme sonrası `/health` endpoint'i HTTP 200 OK döndürdü; API 8080 portunda çalışıyor.
+- Mevcut kalıcı veritabanı `/root/.local/share/SENTINEL/sentinel.db` olarak doğrulandı.
+- SQLite `PRAGMA integrity_check` sonucu `ok`.
+- Mevcut kayıtlar korundu: `Messages=28`, `Devices=2`.
+- İçerik kataloğu şeması başarıyla oluşturuldu: `ContentCategories`, `ContentItems`, `ContentTags`, `ContentItemTags`; toplam tablolar ayrıca mevcut `Messages` ve `Devices` tablolarını içeriyor. `ContentItems=0` beklenen başlangıç durumudur.
+- PRoot komutunda bir assertion uyarısı ilk denemede görülse de sonraki komutta veritabanı sorguları tamamlandı ve bütünlük kontrolü başarılı oldu.
+- **S1-03 Mac testleri ve LG V20 şema/DB bütünlüğü doğrulaması tamamlandı.** Mevcut mesajlaşma UI'sinden cihazlar arası yeni bir mesaj gönderme/alma regresyon testi bu güncellemeden sonra henüz tekrar yapılmadı; bu ayrı smoke test olarak takip edilecek.
