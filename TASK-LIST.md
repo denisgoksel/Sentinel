@@ -1015,3 +1015,10 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - Wikipedia okuyucusunda makale içindeki `img[src]`, `source[src]`, `video[poster]` ve `srcset` yolları yerel SENTINEL proxy'sine dönüştürülüyor.
 - **Mac üzerinde kullanıcı doğrulaması başarılı (2026-12-25):** Kullanıcı güncel kodu çekip derledikten sonra Wikipedia makale görsellerinin SENTINEL okuyucusunda yüklendiğini doğruladı.
 - **Kalan doğrulama:** LG V20 üzerinde, internet bağlantısı kapalıyken görsellerin yüklenmesi; ayrıca özel Kiwix medya yolları ve CSS arka plan görsellerinin kapsamı kontrol edilmeli.
+
+### 2026-12-25 — Android Wikipedia makale içi bağlantı düzeltmesi
+
+- LG V20 testinde arama sonucu ve ilk makale açılıyor; makale içi bağlantıya dokununca okuyucunun arama ekranına döndüğü bildirildi.
+- `apps/api/wwwroot/wiki.html` içindeki iframe bağlantı yakalama mantığı, eski Android tarayıcılarında daha uyumlu olması için document-level delegated click yerine her makale bağlantısına doğrudan `onclick` handler bağlayacak şekilde güncellendi. Handler varsayılan iframe navigasyonunu engelliyor ve makaleyi SENTINEL okuyucusunda `openArticle` üzerinden açıyor.
+- Commit: `6390fdb`.
+- **LG V20 doğrulaması bekliyor:** Mac'te güncel kodu çekip `update-web.sh` ile telefona dağıt; aynı makalede iç bağlantı ve ardışık 2-3 makale geçişini test et.
