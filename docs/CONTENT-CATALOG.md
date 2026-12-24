@@ -26,6 +26,8 @@ One row per catalog item.
 | MimeType | Optional media type |
 | Sha256 | Optional lowercase 64-character SHA-256 digest |
 | ContentVersion | Positive content revision, defaults to 1 |
+| PublicationStatus | `draft` by default; public content must be explicitly marked `published` |
+| ReviewedAtUtc | Required for public emergency-guide visibility; records review timestamp |
 | CreatedAtUtc | UTC timestamp recorded for the catalog item |
 | AddedAtUtc | UTC timestamp when this node added/imported the item |
 
@@ -51,8 +53,8 @@ Tags are normalized and case-insensitive. `ContentItemTags` provides a many-to-m
 ## Deliberate boundaries
 
 - Binary payloads are stored outside SQLite through the filesystem storage abstraction described in `docs/CONTENT-STORAGE.md`; the catalog stores only an opaque `StorageKey`.
-- No API endpoints or unauthenticated write operations: S1-05 must preserve the security gate.
-- No category/tag CRUD service yet; this task establishes the shared schema and typed records.
+- Emergency-guide metadata has read-only public endpoints. Public visibility requires both `PublicationStatus = 'published'` and a non-null `ReviewedAtUtc`; all existing rows migrate as `draft`. No unauthenticated write/publish operation exists.
+- No category/tag CRUD service or operator publishing workflow yet. Content must be curated offline until a secure operator workflow exists.
 - No full-text search index yet; search behavior will be chosen after the initial content types and expected device limits are measured.
 - Existing Messages and Devices tables remain in the same database and are not modified by this schema.
 
