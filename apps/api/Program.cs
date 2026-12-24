@@ -29,6 +29,7 @@ builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.W
 builder.Services.AddSingleton<SentinelReadiness>();
 builder.Services.AddSingleton(new SqliteMessageStore(options.DataDirectory));
 builder.Services.AddSingleton(new SqliteContentCatalogStore(options.DataDirectory));
+builder.Services.AddSingleton(new SentinelStorageHealth(options.DataDirectory, options.ContentDirectory));
 builder.Services.AddSingleton<IContentFileStorage>(_ => new FileSystemContentStorage(options.ContentDirectory));
 
 var app = builder.Build();
@@ -96,6 +97,13 @@ app.MapGet("/health", (HttpContext context) => Results.Ok(new
         port = options.HttpPort,
     utc = DateTimeOffset.UtcNow
 }));
+
+// Read-only storage and content-catalog diagnostics. Filesystem paths are not exposed.
+app.MapGet("/health/storage", async (SentinelStorageHealth storageHealth, HttpContext context) =>
+{
+    var snapshot = await storageHealth.GetSnapshotAsync(context.RequestAborted);
+    return Results.Ok(snapshot);
+});
 
  // Liveness only answers whether the process can serve an HTTP request.
 app.MapGet("/health/live", () => Results.Ok(new
