@@ -84,6 +84,18 @@ dotnet run --project apps/api/Sentinel.Api.csproj
 
 The current prototype listens on port `8080`. See [LG V20 quickstart](docs/LG-V20-QUICKSTART.md) and [Termux commands](docs/TERMUX-COMMANDS.md) for the experimental phone deployment. Start with the architecture and threat-model documents before implementing protocol or persistence details.
 
+## Local data and offline libraries
+
+Large offline archives and operator data are stored outside Git in the local `data/` directory. For example, keep the Kiwix archive at:
+
+```text
+data/
+  kiwix/
+    wikipedia_tr_all_maxi_2026-09.zim
+```
+
+The same relative layout is used on the Mac development checkout and the LG V20 host (`/opt/sentinel/data/kiwix/`). The entire `data/` directory is ignored by Git and must be preserved during deployments and reinstalls. The updater replaces application source, web assets and build output only; it does not replace `data/`.
+
 ## Security
 
 Do not commit passwords, private keys, access tokens, real user data, or production configuration. Use `infra/config/sentinel.env.example` as a template. Report suspected vulnerabilities privately to the project maintainers.
