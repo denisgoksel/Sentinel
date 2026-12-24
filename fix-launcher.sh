@@ -86,6 +86,7 @@ case "$ACTION" in
   start)
     if curl -fsS --max-time 2 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
       echo "SENTINEL zaten calisiyor: http://127.0.0.1:$PORT"
+      start_kiwix || true
       exit 0
     fi
     rm -f "$PID_FILE"
