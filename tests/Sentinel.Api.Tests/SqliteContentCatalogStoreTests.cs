@@ -40,6 +40,10 @@ public sealed class SqliteContentCatalogStoreTests
             Assert.Contains("IX_ContentItems_CategoryId_AddedAtUtc", indexes);
             Assert.Contains("IX_ContentItems_Title", indexes);
             Assert.Contains("IX_ContentItemTags_TagId_ContentId", indexes);
+            Assert.Contains("IX_ContentItems_StorageKey", indexes);
+
+            var contentColumns = await ReadNamesAsync(connection, "PRAGMA table_info(ContentItems);");
+            Assert.Contains("StorageKey", contentColumns);
         }
         finally
         {
@@ -140,6 +144,54 @@ public sealed class SqliteContentCatalogStoreTests
                     """,
                     ("$id", Guid.NewGuid().ToString("D")),
                     ("$now", now)));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+ 
+    [Fact]
+    public async Task InitializeAsync_AddsStorageKeyToExistingCatalogWithoutLosingRows()
+    {
+        var root = CreateTemporaryDirectory();
+        try
+        {
+            var store = new SqliteContentCatalogStore(root);
+            await store.InitializeAsync();
+
+            await using (var connection = new SqliteConnection(
+                new SqliteConnectionStringBuilder
+                {
+                    DataSource = Path.Combine(root, "sentinel.db")
+                }.ToString()))
+            {
+                await connection.OpenAsync();
+                await ExecuteAsync(connection, """
+                    INSERT INTO ContentItems
+                        (Id, ContentType, Title, CreatedAtUtc, AddedAtUtc)
+                    VALUES ($id, 'document', 'Mevcut kayıt', $now, $now);
+                    DROP INDEX IX_ContentItems_StorageKey;
+                    ALTER TABLE ContentItems DROP COLUMN StorageKey;
+                    """,
+                    ("$id", Guid.NewGuid().ToString("D")),
+                    ("$now", DateTimeOffset.UtcNow.ToString("O")));
+            }
+
+            await store.InitializeAsync();
+
+            await using var verify = new SqliteConnection(
+                new SqliteConnectionStringBuilder
+                {
+                    DataSource = Path.Combine(root, "sentinel.db")
+                }.ToString());
+            await verify.OpenAsync();
+
+            var columns = await ReadNamesAsync(verify, "PRAGMA table_info(ContentItems);");
+            Assert.Contains("StorageKey", columns);
+            Assert.Equal(1, await ScalarLongAsync(verify,
+                "SELECT COUNT(*) FROM ContentItems WHERE Title = 'Mevcut kayıt';"));
         }
         finally
         {
