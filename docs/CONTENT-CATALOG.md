@@ -19,6 +19,7 @@ One row per catalog item.
 | Title | Required display title (1–200 characters) |
 | Description | Optional summary (up to 4,000 characters) |
 | CategoryId | Optional category reference; becomes NULL if category is removed |
+| StorageKey | Optional unique opaque key for a filesystem payload; NULL for metadata-only items |
 | SourceName / SourceUri | Optional origin/publisher and source reference |
 | LicenseCode / LicenseUri | Optional license identifier and license reference |
 | FileSizeBytes | Optional non-negative payload size |
@@ -49,7 +50,7 @@ Tags are normalized and case-insensitive. `ContentItemTags` provides a many-to-m
 
 ## Deliberate boundaries
 
-- No file path or storage key yet: S1-04 will define safe storage roots and file lifecycle.
+- Binary payloads are stored outside SQLite through the filesystem storage abstraction described in `docs/CONTENT-STORAGE.md`; the catalog stores only an opaque `StorageKey`.
 - No API endpoints or unauthenticated write operations: S1-05 must preserve the security gate.
 - No category/tag CRUD service yet; this task establishes the shared schema and typed records.
 - No full-text search index yet; search behavior will be chosen after the initial content types and expected device limits are measured.
@@ -58,6 +59,7 @@ Tags are normalized and case-insensitive. `ContentItemTags` provides a many-to-m
 ## Implementation
 
 - `apps/api/ContentCatalog/ContentCatalogItem.cs` defines the typed catalog metadata records.
-- `apps/api/Persistence/SqliteContentCatalogStore.cs` creates the schema idempotently and enables SQLite foreign-key enforcement for its connections.
+- `apps/api/Persistence/SqliteContentCatalogStore.cs` creates the schema idempotently, performs the additive `StorageKey` migration, and enables SQLite foreign-key enforcement for its connections.
+- Existing databases gain the nullable `StorageKey` column without replacing catalog rows; non-null keys have a unique partial index.
 - API startup initializes the catalog schema alongside the existing message store.
 - `tests/Sentinel.Api.Tests/SqliteContentCatalogStoreTests.cs` covers coexistence with messaging tables, schema idempotency, indexes, constraints and relationships.
