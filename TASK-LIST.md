@@ -921,7 +921,9 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - **MacBook Air M4 doğrulaması başarılı:** Kullanıcı testlerin başarılı olduğunu bildirdi. Ayrıntılı test sayısı/çıktısı paylaşılmadığından sayı kaydedilmedi.
 - **LG V20 güncelleme öncesi salt-okunur baseline (2026-12-24):** `/root/.local/share/SENTINEL/sentinel.db`; `PRAGMA integrity_check=ok`, `Messages=35`, `Devices=2`, `ContentItems=0`; `ContentItems.StorageKey` henüz yok. Bu değerler güncelleme sonrası veri koruma ve eklemeli migration kontrolü için referanstır. DB kontrolü read-only modda yapıldı.
 - **LG V20 güncelleme ve migration doğrulaması başarılı (2026-12-24):** Güncelleme sonrası `/health` status=ok, SQLite `integrity_check=ok`, `Messages=35` (güncelleme öncesi 35; korundu), `Devices=3` (güncelleme öncesi 2; yeni cihaz kaydı olasılığı var, henüz açıklanmadı), `ContentItems=0`, `ContentItems.StorageKey` mevcut ve `IX_ContentItems_StorageKey` mevcut. Veritabanı salt-okunur kontrol edildi.
-- **Pending:** iPhone/istemci üzerinden mesajlaşma regresyonu son güncelleme sonrası tekrar doğrulanmalı. Actual microSD mounting/path access remains unverified. No network file endpoints were added.
+- **iPhone mesajlaşma regresyonu başarılı (2026-12-24):** Kullanıcı son LG V20 güncellemesinden sonra istemci üzerinden mesajlaşmanın çalıştığını doğruladı.
+- **S1-04 tamamlandı:** MacBook Air M4 testleri, CI (28/28), LG V20 deployment/startup, SQLite bütünlüğü, 35 mevcut mesajın korunması, `StorageKey` sütunu ve unique index migration doğrulandı. Mesajlaşma regresyonu da başarılı.
+- **Kalan ayrı doğrulama:** Gerçek microSD mount yolunun Android/Termux/PRoot içinden erişilebilirliği henüz test edilmedi. Bu, S1-04 dosya depolama servisinin tamamlanmasını engellemez; kart entegrasyonu için ayrıca doğrulanacaktır. No public content upload/download/delete endpoints were added.
 
 ### S1-03 — Mac ve LG V20 doğrulamaları başarılı — 2026-12-24
 
