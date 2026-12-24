@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "language": "tr-TR",
+  "bundleTitle": "SENTINEL Acil Durum Rehberleri",
+  "bundleUpdatedAt": "2026-12-24",
+  "editorialNote": "Bu içerikler kamu kurumlarının yayımladığı kaynaklardan derlenmiş bilgilendirme özetleridir. Tıbbi uzman onayı veya resmî kurum talimatı yerine geçmez. Afet anında yetkili kurumların güncel uyarı ve tahliye talimatları önceliklidir.",
+  "guides": [
+    {
+      "id": "deprem-guvenli-davranis",
+      "title": "Deprem: Önce, Sırasında ve Sonrasında",
+      "summary": "Evin hazırlanması, Çök-Kapan-Tutun, tahliye, artçılar ve güvenli toplanma.",
+      "category": "Deprem",
+      "icon": "⌁",
+      "readingMinutes": 7,
+      "sourceName": "AFAD — Deprem öncesi, anı ve sonrası",
+      "sourceUrl": "https://www.afad.gov.tr/deprem-oncesi-ani-ve-sonrasi-alabileceginiz-onlemleri-biliyor-musunuz",
+      "sourcePublishedAt": "2018-03-05",
+      "reviewStatus": "Resmî kaynak kontrol edildi; uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "Deprem olmadan önce",
+          "paragraphs": [
+            "Hazırlık, deprem anındaki doğru hareket kadar önemlidir. Aile üyeleriyle haberleşme ve buluşma planı yapın; evde güvenli noktaları önceden belirleyin."
+          ],
+          "bullets": [
+            "Dolap, kitaplık, televizyon ve devrilebilecek ağır eşyaları uygun bağlantı elemanlarıyla sabitleyin. Ağır eşyaları mümkünse alt raflarda tutun.",
+            "Yatakları camlardan ve devrilebilecek eşyalardan uzağa yerleştirin; çıkış yollarını eşya ile kapatmayın.",
+            "Aile afet planı hazırlayın: şehir dışından bir irtibat kişisi, iki buluşma noktası ve çocukların okul/teslim planı belirleyin.",
+            "Acil durum çantasını kolay ulaşılabilir yerde tutun. İlaç, belge ve özel ihtiyaçları düzenli kontrol edin.",
+            "Binanın taşıyıcı kolon, kiriş ve duvarlarına müdahale etmeyin. Yapısal güvenlik değerlendirmesi için yetkili uzmanlara başvurun."
+          ]
+        },
+        {
+          "heading": "Sarsıntı sırasında — Çök, Kapan, Tutun",
+          "callout": "Koşarak merdivene veya dışarı çıkmaya çalışma. Asansör, balkon ve pencerelerden uzak dur.",
+          "bullets": [
+            "ÇÖK: Dizlerinin üzerine çökerek alçal.",
+            "KAPAN: Başını ve enseni kollarınla koru; mümkünse sağlam bir masa altına gir. Camlardan, dolaplardan ve devrilebilecek eşyalardan uzak dur.",
+            "TUTUN: Sağlam bir mobilyaya tutun; sarsıntı bitene kadar bulunduğun yerde korun.",
+            "Masa yoksa iç duvar yanında, camlardan ve düşebilecek eşyalardan uzakta kapanıp başını koru.",
+            "Tekerlekli sandalye kullanıyorsan tekerlekleri kilitle, baş ve boynunu koru.",
+            "Dışarıdaysan binalardan, duvarlardan, direklerden ve enerji hatlarından uzak açık bir alana geç. Araçtaysan güvenli bir yerde dur; köprü, üst geçit, bina ve enerji hatlarından uzak kal."
+          ]
+        },
+        {
+          "heading": "Sarsıntı durduktan sonra",
+          "bullets": [
+            "Önce kendini kontrol et; sonra çevrendekilerin yaralanma ve sıkışma durumuna bak. Hayati tehlike varsa 112'yi ara.",
+            "Gaz kokusu, yangın veya ciddi yapısal hasar varsa binayı terk et. Kibrit/çakmak yakma; elektrik düğmelerine dokunma. Gaz vanasına yalnızca güvenle erişebiliyorsan müdahale et.",
+            "Asansör kullanma. Merdiven ve çıkış yolunu dikkatle kullan; artçı sarsıntı ihtimalini unutma.",
+            "Hasarlı binaya tekrar girme. Yetkililerin güvenli olduğunu bildirmesini bekle.",
+            "Acil durum çantanı alabiliyorsan al ve önceden belirlediğin güvenli toplanma alanına yürü. Acil yardım araçlarının geçişini engelleme.",
+            "Telefon görüşmelerini zorunlu durumlarla sınırla; SMS ve internet tabanlı mesajlaşmayı tercih et. Resmî duyuruları takip et."
+          ]
+        },
+        {
+          "heading": "Kaynak ve kapsam",
+          "paragraphs": [
+            "Bu özet AFAD'ın deprem öncesi, anı ve sonrası davranış önerilerinden derlenmiştir. Bina güvenliği, tahliye ve yerel tehlikeler için AFAD ve ilgili yerel idarelerin güncel talimatları esas alınmalıdır."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "afet-cantasi-72-saat",
+      "title": "Afet Çantası: İlk 72 Saat",
+      "summary": "Ev, iş ve araç için temel malzemeler; çocuk, yaşlı, engelli ve evcil hayvan ihtiyaçları.",
+      "category": "Hazırlık",
+      "icon": "🎒",
+      "readingMinutes": 6,
+      "sourceName": "AFAD — Afet ve Acil Durum Çantası",
+      "sourceUrl": "https://www.afad.gov.tr/afet-ve-acil-durum-cantasi-nasil-hazirlanmali",
+      "sourcePublishedAt": "2019-03-12",
+      "reviewStatus": "Resmî kaynak kontrol edildi.",
+      "sections": [
+        {
+          "heading": "Çantayı nasıl hazırlamalı?",
+          "paragraphs": [
+            "Afet sonrası yardımın ulaşması zaman alabilir. Çanta, evden hızlı çıkarken taşınabilecek, kolay erişilen ve hane halkının gerçek ihtiyaçlarına göre hazırlanmış olmalıdır. Ev, iş yeri ve araç için ayrı çözümler düşünün."
+          ]
+        },
+        {
+          "heading": "Temel malzemeler",
+          "bullets": [
+            "İçme suyu ve açılmamış, uzun süre dayanabilen yiyecekler; kişi sayısına ve özel ihtiyaçlara göre miktar belirleyin.",
+            "Pilli veya kurmalı radyo, el feneri, yedek pil ve düdük.",
+            "İlk yardım seti ve düzenli kullanılan ilaçlar; ilaçların isim/doz bilgisi ve reçete kopyaları.",
+            "Kimlik ve önemli belge fotokopileri; bunların şifreli dijital kopyaları, bir miktar nakit ve acil telefon listesi.",
+            "Mevsime uygun giysi, sağlam ayakkabı, yağmurluk, battaniye veya acil durum örtüsü.",
+            "Sabun, diş fırçası/macunu, tuvalet kâğıdı, hijyenik ped, ıslak mendil, çöp poşeti ve el dezenfektanı.",
+            "Telefon şarj kablosu, powerbank ve gerekli adaptörler.",
+            "Konserve açacağı, eldiven, maske, küçük not defteri ve kalem. Kesici aletleri güvenli şekilde muhafaza edin."
+          ]
+        },
+        {
+          "heading": "Hane halkına özel ihtiyaçlar",
+          "bullets": [
+            "Bebekler için mama, bez, bakım malzemeleri ve yaşına uygun yiyecekler.",
+            "Yaşlılar ve kronik hastalığı olanlar için ilaç, gözlük, işitme cihazı pili ve tıbbi cihazların yedek güç ihtiyacı.",
+            "Engelli bireyler için yardımcı cihazlar, yedek parçalar ve kişisel destek planı.",
+            "Evcil hayvanlar için mama, su kabı, taşıma çantası, tasma ve aşı/kimlik bilgileri."
+          ]
+        },
+        {
+          "heading": "Bakım ve yerleşim",
+          "bullets": [
+            "Çantayı çıkışa yakın, herkesin bildiği ve çocukların tehlikeye girmeden erişebileceği bir yerde tutun.",
+            "Gıda, su, pil ve ilaçların son kullanma tarihlerini düzenli kontrol edin; AFAD'ın önerdiği şekilde çantayı dönemsel olarak yenileyin.",
+            "Aile bireyleri çantanın yerini, buluşma noktalarını ve şehir dışı irtibat kişisini bilsin. Çantayı yılda en az iki kez gözden geçirmek için takvime hatırlatma koyun."
+          ]
+        },
+        {
+          "heading": "Kaynak",
+          "paragraphs": [
+            "AFAD'ın çanta listesi temel alınmıştır. Miktarlar; kişi sayısı, iklim, tahliye süresi, sağlık ve özel ihtiyaçlara göre uyarlanmalıdır."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yangin-ev-ve-bina",
+      "title": "Yangın: Fark Et, Uyar, Güvenle Tahliye Ol",
+      "summary": "Ev yangınını önleme, dumanlı ortamdan çıkış, mahsur kalma ve yanıkta ilk adımlar.",
+      "category": "Yangın",
+      "icon": "♨",
+      "readingMinutes": 6,
+      "sourceName": "AFAD — Yangın / 112 Acil Çağrı Merkezi",
+      "sourceUrl": "https://afad.gov.tr/afadem/yangin",
+      "sourcePublishedAt": "Kaynak sayfası",
+      "reviewStatus": "Resmî kaynak kontrol edildi.",
+      "sections": [
+        {
+          "heading": "Yangın çıkmadan önce",
+          "bullets": [
+            "Duman alarmı kullanın ve üretici talimatına göre test edin; pillerini kontrol edin.",
+            "Elektrik prizlerini aşırı yüklemeyin. Hasarlı kablo ve cihazları kullanmayın; elektrik tesisatını yetkili kişiye kontrol ettirin.",
+            "Ocakta yemek pişirirken başından ayrılmayın. Yağ yangınına su dökmeyin.",
+            "Çıkış yollarını ve kapıları eşya ile kapatmayın. Hane halkıyla iki çıkış alternatifi ve dışarıdaki buluşma noktasını belirleyin.",
+            "Yangın söndürücüyü yalnızca uygun türdeyse, kullanmayı biliyorsanız ve kaçış yolunuz açıksa kullanın."
+          ]
+        },
+        {
+          "heading": "Yangın anında",
+          "callout": "Öncelik insanları uyarmak ve güvenli biçimde tahliye olmaktır. Duman veya büyüyen alev varsa söndürmeye çalışarak zaman kaybetme.",
+          "bullets": [
+            "112'yi ara veya birine arat. Adresi, bina/kat bilgisini, yangının yerini ve içeride mahsur kalan olup olmadığını açıkça söyle.",
+            "Güvenli çıkış varsa merdivenleri kullan; asansöre binme. Dumanlı alanda mümkün olduğunca alçaktan ilerle ve çıkış kapılarını arkandan kapat.",
+            "Kapı kolu veya kapı sıcaksa açma; diğer çıkışı kullan. Kapalı kapının arkasında duman varsa kapıyı açarak dumanın içeri girmesine izin verme.",
+            "Çıkamıyorsan kapısı kapanabilen bir odada kal, kapıyı kapat, duman girişini mümkünse kumaşla azalt; 112'ye konumunu bildir ve pencereden/ışıkla yardım işareti ver.",
+            "Dışarı çıktıktan sonra binaya geri girme. İtfaiyeye içeride kalan kişiler ve tehlikeli maddeler hakkında bilgi ver."
+          ]
+        },
+        {
+          "heading": "Giysi tutuşursa",
+          "bullets": [
+            "Koşma; hareket alevi büyütebilir.",
+            "Yere yatıp yüzünü koru ve yuvarlanarak alevleri söndürmeye çalış.",
+            "Alev söndükten sonra yanık için tıbbi yardım iste; ciddi yanıkta 112'yi ara."
+          ]
+        },
+        {
+          "heading": "Kaynak ve önemli not",
+          "paragraphs": [
+            "AFAD'ın yangın bilgilendirmesi esas alınmıştır. Eski kaynaklarda geçen 110 gibi numaralar yerine Türkiye'de tek acil çağrı numarası 112'dir. Elektrik, gaz ve yapı güvenliği konusunda yetkililerin talimatı olmadan tesisata müdahale etmeyin."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sel-taskin",
+      "title": "Sel ve Taşkın: Suya Girme, Yükseğe Çık",
+      "summary": "Tahliye, araçta mahsur kalma, elektrik riski ve sel sonrası hijyen.",
+      "category": "Sel ve Fırtına",
+      "icon": "🌊",
+      "readingMinutes": 7,
+      "sourceName": "AFAD Hazırım — Sel ve Taşkın",
+      "sourceUrl": "https://hazirim.gov.tr/tr/afetler/sel-ve-taskin",
+      "sourcePublishedAt": "Kaynak sayfası",
+      "reviewStatus": "Resmî kaynak kontrol edildi.",
+      "sections": [
+        {
+          "heading": "Önceden hazırlık",
+          "bullets": [
+            "Yaşadığınız yerdeki taşkın riskini ve güvenli yüksek alanları öğrenin. Aile buluşma noktası ve tahliye güzergâhı belirleyin.",
+            "Acil durum çantasını hazır tutun; resmî uyarıları, yerel yönetim ve meteoroloji duyurularını takip edin.",
+            "Tahliye uyarısı verilirse gecikmeden yetkililerin gösterdiği güzergâha çıkın. Bodrum ve düşük kotlu alanlarda kalmayın."
+          ]
+        },
+        {
+          "heading": "Sel sırasında",
+          "callout": "Sel suyunda yürümeyin, yüzmeyin ve araç kullanmayın. Suyun derinliği ve akıntısı gözle anlaşılamaz.",
+          "bullets": [
+            "Güvenli yüksek bir noktaya geç. Su basmış alt geçit, bodrum, dere yatağı ve köprülerden uzak dur.",
+            "Barikatları aşma; kapalı yolu kullanma. Akan suya girmeye veya aracı su içinden geçirmeye çalışma.",
+            "Kopmuş elektrik telleri ve su birikintilerinden uzak dur. Suya basmış elektrikli cihazlara dokunma.",
+            "Binada mahsur kaldıysan daha yüksek kata çık ve yardım sinyali ver. Kapalı çatı arasına sıkışma riskini değerlendirmeden girme; 112'ye konumunu bildir.",
+            "Suda sürüklenen kişiyi kurtarmak için suya girme. Güvenli bir noktadan ip, can simidi veya uzun bir cisim uzat; 112'yi ara."
+          ]
+        },
+        {
+          "heading": "Sel sonrasında",
+          "bullets": [
+            "Hasarlı binaya ve su basmış yola yetkililer güvenli olduğunu söylemeden girme.",
+            "Kopmuş kabloya, ıslak elektrikli cihaza ve hasarlı gaz tesisatına dokunma.",
+            "Yetkililer çeşme suyunun güvenli olduğunu duyurana kadar içme, yemek hazırlama ve diş fırçalama için kapalı şişe veya güvenli olduğu doğrulanmış su kullan.",
+            "Sel suyuyla temas eden yiyecekleri tüketme. Temizlikte eldiven, çizme ve uygun koruyucu giysi kullan.",
+            "Yaralanma olduysa sağlık kuruluşuna başvur; tetanoz aşısı gereksinimini sağlık personeline sor."
+          ]
+        },
+        {
+          "heading": "Kaynak",
+          "paragraphs": [
+            "AFAD Hazırım sel ve taşkın rehberinden derlenmiştir. Yerel tahliye ve su güvenliği duyuruları bu genel özetin üzerindedir."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ilk-yardim-acil-durum",
+      "title": "İlk Yardım: Olay Yerinde Güvenlik ve 112",
+      "summary": "Önce kendi güvenliğin, bilinç-solunum kontrolü, acil çağrı ve temel yaklaşım.",
+      "category": "İlk Yardım",
+      "icon": "✚",
+      "readingMinutes": 6,
+      "sourceName": "T.C. Sağlık Bakanlığı — İlk Yardım Eğitim Sunumları",
+      "sourceUrl": "https://acilafet.saglik.gov.tr/TR-79263/ilk-yardim-egitim-sunumlari.html",
+      "sourcePublishedAt": "21.12.2026",
+      "reviewStatus": "Resmî eğitim kaynağı kontrol edildi; uygulama eğitiminin yerine geçmez.",
+      "sections": [
+        {
+          "heading": "Önce olay yeri güvenliği",
+          "callout": "Kendini ikinci bir yaralı hâline getirme. Yangın, trafik, elektrik, gaz, çökme veya kimyasal tehlike varsa güvenli değilse yaklaşma.",
+          "bullets": [
+            "Olay yerini uzaktan değerlendir; tehlike sürüyorsa güvenli alana geç ve 112'yi ara.",
+            "Eldiven gibi bariyer kullanabiliyorsan kan ve vücut sıvılarıyla doğrudan temastan kaçın.",
+            "Yaralıyı yalnızca bulunduğu yerde kalması yaşamını tehdit ediyorsa ve güvenli şekilde mümkünse taşı. Omurga yaralanması şüphesinde gereksiz hareket ettirme."
+          ]
+        },
+        {
+          "heading": "Bilinç ve solunum",
+          "bullets": [
+            "Kişiye seslen ve omzuna hafifçe dokunarak yanıt verip vermediğini kontrol et.",
+            "Yanıt yoksa 112'yi hoparlöre alarak ara; adresi, olayın ne olduğunu ve yaralının durumunu söyle. Operatörün sorularını ve yönlendirmesini izle.",
+            "Normal solunum olup olmadığını en fazla 10 saniye değerlendir. Tek tük iç çekme/gasping normal solunum değildir.",
+            "Kişi yanıtsız ve normal solumuyorsa 112 görevlisinin yönlendirmesiyle temel yaşam desteğine başla. Eğitimliysen öğrendiğin güncel CPR uygulamasını uygula.",
+            "OED/AED cihazı varsa aç ve cihazın sesli-görsel talimatlarını izle. Cihaz analiz/şok sırasında kimsenin kişiye dokunmadığından emin ol."
+          ]
+        },
+        {
+          "heading": "Yardım gelene kadar",
+          "bullets": [
+            "Kişiyi sıcak tut, gereksiz hareket ettirme ve durumundaki değişiklikleri takip et.",
+            "Bilinç bozukluğu, ciddi yaralanma veya ameliyat ihtimali olabilecek kişiye yiyecek, içecek ya da ilaç verme.",
+            "Nefes almayan veya bilinci kapalı kişiye ağızdan hiçbir şey verme.",
+            "112'ye tekrar bilgi ver: solunum, bilinç, kanama veya çevresel tehlikede değişiklik olduysa bildir."
+          ]
+        },
+        {
+          "heading": "Eğitim şart",
+          "paragraphs": [
+            "Bu sayfa uygulamalı ilk yardım eğitiminin yerini tutmaz. Temel yaşam desteği, hava yolu tıkanıklığı ve OED kullanımı için Sağlık Bakanlığı onaylı ilk yardım eğitimine katılın."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kanama-kirik-yanik",
+      "title": "Kanama, Kırık ve Yanıkta İlk Yaklaşım",
+      "summary": "Ciddi kanamada doğrudan bası, kırığı sabitleme ve yanığı doğru soğutma.",
+      "category": "İlk Yardım",
+      "icon": "🩹",
+      "readingMinutes": 7,
+      "sourceName": "Sağlık Bakanlığı hastane ilk yardım bilgilendirmeleri",
+      "sourceUrl": "https://goynukdh.saglik.gov.tr/TR-740969/kanamalarda-ilk-yardim.html",
+      "sourcePublishedAt": "31.03.2022",
+      "reviewStatus": "Resmî sağlık kaynağı kontrol edildi; uzman onayı değildir.",
+      "sections": [
+        {
+          "heading": "Ciddi dış kanama",
+          "bullets": [
+            "112'yi ara veya arat. Yaraya temiz bez veya gazlı bezle doğrudan ve sürekli bası uygula.",
+            "Bez kanla dolarsa ilk bezi kaldırma; üzerine yeni bez koyup basıyı sürdür.",
+            "Yaraya saplanmış cismi çıkarma; cismin çevresine bası uygula ve sağlık ekibini bekle.",
+            "Turnike, yalnızca uygun eğitim ve koşullarda, yaşamı tehdit eden uzuv kanamasında uygulanmalıdır. Gelişigüzel turnike yapma.",
+            "Solukluk, soğuk terleme, bilinç değişikliği veya bayılma şok belirtisi olabilir; 112'yi beklerken kişiyi sıcak tut ve yiyecek-içecek verme."
+          ]
+        },
+        {
+          "heading": "Kırık ve çıkık şüphesi",
+          "bullets": [
+            "Şekil bozukluğu, şiddetli ağrı, şişlik veya hareket kaybı varsa kırık olabileceğini düşün.",
+            "Kemiği veya eklemi yerine oturtmaya çalışma. Bölgeyi bulunduğu pozisyonda destekle ve gereksiz hareket ettirme.",
+            "Açık yarayı temiz bir örtüyle kapat; dışarı çıkan kemiğe bastırma.",
+            "Yüzük ve saat gibi sıkabilecek eşyaları, şişlik başlamadan ve bölgeyi oynatmadan çıkarabiliyorsan çıkar.",
+            "Ciddi yaralanma, uyuşma, soğukluk, renk değişimi veya açık kırıkta 112'yi ara."
+          ]
+        },
+        {
+          "heading": "Isı yanığı",
+          "bullets": [
+            "Yanma kaynağından uzaklaştır. Alev sürüyorsa koşma; yere yatıp yuvarlanarak söndürmeye çalış.",
+            "Yanık bölgeyi mümkün olan en kısa sürede serin/soğuk akan su altında yaklaşık 20 dakika soğut. Buz kullanma.",
+            "Yapışmamış yüzük, saat ve takıları şişmeden önce çıkar. Deriye yapışmış giysiyi çekme.",
+            "Kabarcıkları patlatma; yağ, diş macunu, krem veya başka ev ürünü sürme.",
+            "Yanığı temiz, yapışmayan bir örtüyle kapat. Geniş, derin, yüz/el/eklem/genital bölge yanığı veya solunum yolu etkilenmesinde 112/sağlık kuruluşuna başvur."
+          ]
+        },
+        {
+          "heading": "Kaynak ve sınırlar",
+          "paragraphs": [
+            "Kanama ve kırık özetleri Sağlık Bakanlığına bağlı hastane bilgilendirmelerinden; yanık yaklaşımı ilgili ilk yardım eğitim materyalinden derlenmiştir. Elektrik ve kimyasal yanıklar, çocuk/bebek yanıkları ve geniş yanıklar acil profesyonel değerlendirme gerektirir."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenli-su-hijyen",
+      "title": "Afet Sonrası Güvenli Su ve Hijyen",
+      "summary": "İçme suyunun güvenliğini değerlendirme, kaynatma, saklama ve el hijyeni.",
+      "category": "Temiz Su",
+      "icon": "◉",
+      "readingMinutes": 6,
+      "sourceName": "WHO — Flooding: How can I make sure my water is safe?",
+      "sourceUrl": "https://www.who.int/docs/librariesprovider2/default-document-library/202411_flooding_bifoldbrochure_edited_eupub.pdf",
+      "sourcePublishedAt": "2024-11",
+      "reviewStatus": "WHO kaynağı kontrol edildi.",
+      "sections": [
+        {
+          "heading": "Önce suyun kaynağını doğrula",
+          "callout": "Sel, kanalizasyon veya kimyasal kirlenme şüphesi olan suyu doğrudan içme. Yetkililerin 'içilebilir' duyurusunu takip et.",
+          "bullets": [
+            "Şebeke suyu için belediye, su idaresi ve sağlık otoritesinin duyurularını takip et.",
+            "Mümkünse etiketi ve kapağı sağlam, güvenilir kaynaktan gelen kapalı şişe su kullan.",
+            "Sel suyu, kuyu, dere veya depodan gelen suyun berrak görünmesi güvenli olduğu anlamına gelmez.",
+            "Yakıt, pestisit, ağır metal veya endüstriyel kimyasal karışma şüphesi varsa kaynatma tek başına suyu güvenli hâle getirmez; alternatif güvenli su bul ve yetkili kurum talimatını izle."
+          ]
+        },
+        {
+          "heading": "Kaynatma ve saklama",
+          "bullets": [
+            "Yetkililer kaynatmayı öneriyorsa suyu fokurdayan kaynama noktasına getir; ocaktan alıp doğal şekilde soğut.",
+            "Sıcak suyu çocuklardan uzak tut. Soğuyan suyu temiz, kapaklı ve tercihen dar ağızlı bir kapta sakla.",
+            "Arıtılmış suyu kirli kap, kepçe veya elle temasla yeniden kirletme. Her kullanımda temiz bir kap kullan.",
+            "Kimyasal dezenfeksiyon tableti veya damla kullanıyorsan yalnızca ürünün etiketindeki su miktarı ve bekleme talimatını uygula. Farklı kimyasalları karıştırma."
+          ]
+        },
+        {
+          "heading": "El hijyeni ve sanitasyon",
+          "bullets": [
+            "Tuvalet sonrası, bebek bakımından sonra, yemek hazırlamadan ve yemeden önce ellerini sabunla yıka.",
+            "WHO önerisine göre sabun ve suyla el yıkama 40–60 saniye; alkol bazlı el antiseptiği 20–30 saniye sürmelidir.",
+            "Dışkı ve atıkları içme suyu kaynaklarından uzak tut. Su depolarını kapalı tut; kirli suyun temiz suya karışmasını önle.",
+            "İshal, kusma veya ateş gelişirse özellikle çocuk, yaşlı ve hassas kişiler için sağlık kuruluşuna başvur."
+          ]
+        },
+        {
+          "heading": "Kaynak",
+          "paragraphs": [
+            "WHO'nun sel sonrası halk sağlığı rehberinden derlenmiştir. Yerel su idaresinin kaynatma veya kullanmama uyarısı varsa o talimat geçerlidir."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gida-guvenligi-kesinti-sel",
+      "title": "Gıda Güvenliği: Elektrik Kesintisi ve Sel Sonrası",
+      "summary": "Buzdolabı ve dondurucu süreleri, şüpheli yiyecekler ve çapraz bulaşmayı önleme.",
+      "category": "Gıda Güvenliği",
+      "icon": "◇",
+      "readingMinutes": 6,
+      "sourceName": "Tarım ve Orman Bakanlığı — Elektrik Kesintilerinde Gıda Güvenilirliği",
+      "sourceUrl": "https://guvenilirgida.tarimorman.gov.tr/Haber/Detay/19239",
+      "sourcePublishedAt": "06.11.2026",
+      "reviewStatus": "Resmî kaynak kontrol edildi.",
+      "sections": [
+        {
+          "heading": "Elektrik kesilmeden önce",
+          "bullets": [
+            "Buzdolabı sıcaklığını termometreyle takip et; Bakanlık 1–5 °C aralığını öneriyor.",
+            "Dondurucuda buz aküsü bulundur. Dondurulmuş gıdaları birlikte tutmak soğuğun daha uzun korunmasına yardımcı olur.",
+            "Açılmadan tüketilebilen, dayanıklı gıda bulundur."
+          ]
+        },
+        {
+          "heading": "Kesinti sırasında",
+          "bullets": [
+            "Kesintinin başladığı saati not et.",
+            "Buzdolabı ve derin dondurucunun kapaklarını mümkün olduğunca kapalı tut; sık sık kontrol için açma.",
+            "Bakanlık genel rehberine göre kapalı tutulan buzdolabı yaklaşık 4 saat; tam dolu dondurucu 48 saate, yarı dolu dondurucu yaklaşık 24 saate kadar soğukluğu koruyabilir. Gerçek süre cihaz, doluluk ve ortam koşullarına göre değişir.",
+            "Pişmiş yiyecekleri oda sıcaklığında 2 saatten fazla bekletme."
+          ]
+        },
+        {
+          "heading": "Elektrik geldikten sonra",
+          "bullets": [
+            "Buzdolabı sıcaklığı 5 °C'nin altında kalmışsa uygun saklanan yiyecekler genellikle güvenli kalır.",
+            "Kolay bozulabilen yiyecekler 5 °C'nin üzerinde 2 saatten fazla kaldıysa tüketme; at.",
+            "Şüpheli yiyeceğin tadına bakarak güvenli olup olmadığını test etme. Koku ve görünüş her zaman tehlikeyi göstermez.",
+            "Çözünmüş ama hâlâ soğuk olan dondurulmuş gıdayı bekletmeden kullan; uygun şekilde pişir."
+          ]
+        },
+        {
+          "heading": "Sel sonrası gıda",
+          "bullets": [
+            "Sel suyu ile temas eden açık gıda, ambalajı hasarlı ürün ve temizlenemeyen gözenekli ambalajlı gıdayı tüketme.",
+            "Çiğ et ve balığı pişmiş gıdalardan ayrı tut; temiz kap ve yüzey kullan.",
+            "Güvenli suyla el yıka; mutfak yüzeylerini ve ekipmanları temizle."
+          ]
+        },
+        {
+          "heading": "Kaynak",
+          "paragraphs": [
+            "Türkiye Tarım ve Orman Bakanlığının 6 Kasım 2026 tarihli elektrik kesintisi rehberi ile WHO sel sonrası gıda güvenliği önerileri esas alınmıştır."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "afet-sonrasi-yasam",
+      "title": "Afet Sonrası İlk Günler: Barınma, İletişim ve Dayanışma",
+      "summary": "Güvenli alanda kalma, resmî bilgi, aile haberleşmesi, hijyen ve komşu desteği.",
+      "category": "Afet Sonrası Yaşam",
+      "icon": "⌂",
+      "readingMinutes": 7,
+      "sourceName": "AFAD — Deprem sonrası ilk saatler ve güvenli yaşam rehberi",
+      "sourceUrl": "https://afad.gov.tr/deprem-sonrasi-ilk-6-saate-dikkat---basin-bulteni",
+      "sourcePublishedAt": "02.03.2021",
+      "reviewStatus": "Resmî kaynak kontrol edildi.",
+      "sections": [
+        {
+          "heading": "Güvenli barınma",
+          "bullets": [
+            "Hasarlı veya yetkililerce kontrol edilmemiş binaya girme. Artçı sarsıntılar ek hasara neden olabilir.",
+            "Toplanma alanında veya yetkililerin yönlendirdiği geçici barınma alanında kal. Tahliye ve yer değiştirme talimatlarına uy.",
+            "Açık ateş, mangal veya jeneratörü kapalı alanlarda çalıştırma; karbonmonoksit zehirlenmesi ölümcül olabilir. Jeneratörleri yalnızca dışarıda, bina açıklıklarından uzakta ve üretici talimatına uygun kullan.",
+            "Gaz kokusu veya tesisat hasarı varsa kıvılcım oluşturabilecek düğme/cihaz kullanma; güvenli alana çık ve ilgili acil birime haber ver."
+          ]
+        },
+        {
+          "heading": "İletişim ve bilgi",
+          "bullets": [
+            "Aile üyeleriyle önceden belirlenen irtibat kişisine kısa mesaj gönder; telefon şebekesini gereksiz aramalarla meşgul etme.",
+            "Konum ve durum bilgisini kısa, doğrulanabilir mesajla paylaş. İnternetsiz durumda yerel ağdaki SENTINEL mesajlaşması gibi yakın çevre iletişim araçları yardımcı olabilir; ancak resmî acil çağrı sisteminin yerine geçmez.",
+            "Yalnızca AFAD, valilik, belediye, sağlık ve diğer yetkili kurumların doğrulanmış duyurularını esas al. Eski ekran görüntülerini ve teyitsiz yardım çağrılarını yayma."
+          ]
+        },
+        {
+          "heading": "Sağlık, su ve hijyen",
+          "bullets": [
+            "Güvenli içme suyu kullan; suyun güvenliği açıklanana kadar şebeke suyu hakkında yetkili duyuruyu bekle.",
+            "Tuvalet sonrası ve yemek hazırlamadan önce el hijyenini sağla. Atıkları içme suyu ve gıda alanlarından uzak tut.",
+            "Düzenli ilaç kullananlar ilaçlarını, doz bilgisini ve reçete kopyasını yanında bulundursun; ilaç değişikliğini sağlık personeliyle görüşsün.",
+            "Yaralanma, nefes darlığı, bilinç değişikliği, hipotermi veya ciddi ruhsal sıkıntıda sağlık desteği iste."
+          ]
+        },
+        {
+          "heading": "Komşularla dayanışma",
+          "bullets": [
+            "Yaşlı, engelli, çocuklu veya yalnız yaşayan komşuların durumunu güvenli şekilde kontrol et; kendi güvenliğini riske atma.",
+            "Yardım ihtiyacını tür, kişi sayısı, konum ve aciliyet bilgisiyle yetkililere ilet.",
+            "Yardım dağıtımında kalabalık ve trafik oluşturma; resmî dağıtım noktalarını ve yönlendirmeleri kullan."
+          ]
+        },
+        {
+          "heading": "Kaynak",
+          "paragraphs": [
+            "AFAD'ın deprem sonrası ilk saatler bilgilendirmesi ve güvenli yaşam yaklaşımı esas alınmıştır. Afet türüne göre ek riskler değişebilir; yerel makamların duyuruları önceliklidir."
+          ]
+        }
+      ]
+    }
+  ]
+}
