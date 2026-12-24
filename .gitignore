@@ -16,10 +16,8 @@
 *.pem
 secrets/
 
-# Local data and databases
+# Local runtime data, databases, and large offline archives (never commit)
 data/
-# Large offline Kiwix archives (kept outside Git)
-/data/kiwix/
 *.db
 *.db-shm
 *.db-wal
