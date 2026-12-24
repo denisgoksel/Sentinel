@@ -67,6 +67,7 @@ public sealed class SentinelStorageHealthTests
             var result = await new SentinelStorageHealth(data, missingContent).GetSnapshotAsync();
 
             Assert.False(result.StorageDirectoryExists);
+            Assert.Equal("degraded", result.Status);
             Assert.False(Directory.Exists(missingContent));
             Assert.Equal("ready", result.CatalogStatus);
             Assert.Equal(0, result.ContentItemCount);
