@@ -69,6 +69,9 @@ public sealed class SqliteContentCatalogStore
                            (length(Sha256) = 64 AND Sha256 NOT GLOB '*[^0-9a-f]*')),
                 ContentVersion INTEGER NOT NULL DEFAULT 1
                     CHECK (ContentVersion >= 1),
+                PublicationStatus TEXT NOT NULL DEFAULT 'draft'
+                    CHECK (PublicationStatus IN ('draft', 'published', 'archived')),
+                ReviewedAtUtc TEXT NULL,
                 CreatedAtUtc TEXT NOT NULL,
                 AddedAtUtc TEXT NOT NULL,
                 FOREIGN KEY (CategoryId) REFERENCES ContentCategories(Id)
@@ -129,6 +132,63 @@ public sealed class SqliteContentCatalogStore
             migration.CommandText = "ALTER TABLE ContentItems ADD COLUMN StorageKey TEXT NULL;";
             await migration.ExecuteNonQueryAsync(cancellationToken);
         }
+
+        // Additive publication workflow fields. Existing catalog rows remain drafts
+        // until an operator has reviewed and deliberately published them.
+        var hasPublicationStatus = false;
+        await using (var publicationColumns = connection.CreateCommand())
+        {
+            publicationColumns.CommandText = "PRAGMA table_info(ContentItems);";
+            await using var reader = await publicationColumns.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                if (string.Equals(reader.GetString(1), "PublicationStatus", StringComparison.OrdinalIgnoreCase))
+                {
+                    hasPublicationStatus = true;
+                    break;
+                }
+            }
+        }
+
+        if (!hasPublicationStatus)
+        {
+            await using var publicationMigration = connection.CreateCommand();
+            publicationMigration.CommandText = """
+                ALTER TABLE ContentItems
+                ADD COLUMN PublicationStatus TEXT NOT NULL DEFAULT 'draft'
+                    CHECK (PublicationStatus IN ('draft', 'published', 'archived'));
+                """;
+            await publicationMigration.ExecuteNonQueryAsync(cancellationToken);
+        }
+
+        var hasReviewedAt = false;
+        await using (var reviewColumns = connection.CreateCommand())
+        {
+            reviewColumns.CommandText = "PRAGMA table_info(ContentItems);";
+            await using var reader = await reviewColumns.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                if (string.Equals(reader.GetString(1), "ReviewedAtUtc", StringComparison.OrdinalIgnoreCase))
+                {
+                    hasReviewedAt = true;
+                    break;
+                }
+            }
+        }
+
+        if (!hasReviewedAt)
+        {
+            await using var reviewMigration = connection.CreateCommand();
+            reviewMigration.CommandText = "ALTER TABLE ContentItems ADD COLUMN ReviewedAtUtc TEXT NULL;";
+            await reviewMigration.ExecuteNonQueryAsync(cancellationToken);
+        }
+
+        await using var publicationIndex = connection.CreateCommand();
+        publicationIndex.CommandText = """
+            CREATE INDEX IF NOT EXISTS IX_ContentItems_Publication_ContentType_AddedAtUtc
+                ON ContentItems (PublicationStatus, ContentType, AddedAtUtc DESC, Id);
+            """;
+        await publicationIndex.ExecuteNonQueryAsync(cancellationToken);
 
         await using var indexCommand = connection.CreateCommand();
         indexCommand.CommandText = """
