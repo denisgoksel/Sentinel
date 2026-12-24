@@ -934,3 +934,11 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - İçerik kataloğu şeması başarıyla oluşturuldu: `ContentCategories`, `ContentItems`, `ContentTags`, `ContentItemTags`; toplam tablolar ayrıca mevcut `Messages` ve `Devices` tablolarını içeriyor. `ContentItems=0` beklenen başlangıç durumudur.
 - PRoot komutunda bir assertion uyarısı ilk denemede görülse de sonraki komutta veritabanı sorguları tamamlandı ve bütünlük kontrolü başarılı oldu.
 - **S1-03 Mac testleri, LG V20 şema/DB bütünlüğü ve mesajlaşma regresyon doğrulaması tamamlandı.** Kullanıcı güncelleme sonrası mevcut mesajlaşmanın çalıştığını ayrıca doğruladı.
+
+## Sprint 2 — İlk bilgi ürünleri (P2)
+
+- [x] **S2-01 — Acil Durum rehber kataloğu için güvenli yayın kapısı ve salt-okunur API.** İçerik kayıtlarına `PublicationStatus` (varsayılan `draft`) ve `ReviewedAtUtc` eklendi. Yalnızca `guide` türünde, `published` durumunda ve inceleme tarihi olan kayıtlar `/api/emergency/guides`, `/categories` ve `/{id}` üzerinden görünür. Mevcut kayıtlar otomatik yayımlanmaz. Kaynak/lisans metadatası API yanıtında taşınır. Dosya akışı ve güvenli içerik editör/yayınlama aracı henüz yok.
+- [ ] **S2-02 — Acil Durum rehber içeriği.** Deprem, yangın, ilk yardım, temiz su, gıda güvenliği ve afet sonrası yaşam içeriklerini resmî/güvenilir kaynaklardan derle; her içerik için kaynak, yayın tarihi, gözden geçiren ve son inceleme tarihi doğrulansın. Uzman incelemesi gerektiren içerikleri yayımlama.
+- [ ] **S2-03 — Acil Durum modül arayüzü.** Kategori, arama, makale görünümü ve internet olmadan yerel API üzerinden çalışma.
+- [ ] **S2-04 — İçerik dosyası okuma/akış uçları.** ETag ve byte-range ile güvenli PDF/video akışı; dosya bütünlüğü ve eksik depolama davranışları.
+- [ ] **S2-05 — Bilgi Merkezi ve Kütüphane.** ZIM/Kiwix arşiv araştırması, PDF/e-kitap kataloglama ve yerel okuyucu.
