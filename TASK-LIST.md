@@ -996,3 +996,14 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - GitHub commitleri: `2dbf5d3` ve `256e9a9`.
 - **Henüz LG V20 üzerinde doğrulanmadı.** Kullanıcı internetsiz olduğu için güncel `fix-launcher.sh` dosyasını telefona aktarma adımı bekliyor. Aktarım sonrası start/status/stop ve iPhone LAN erişimi test edilmeli.
 - `install-termux.sh` içindeki gömülü eski başlatıcı henüz bu Kiwix entegrasyonuna eşitlenmedi. Temiz kurulum öncesi ayrıca güncellenmeli.
+
+
+### 2026-12-25 — SENTINEL içinde yerel Wikipedia okuyucu (ilk uygulama)
+
+- Ana sayfadaki Bilgi Merkezi kartı artık `/wiki.html` yerel okuyucu ekranına gider; Kiwix'in kendi ana sayfasını yeni sekmede açmaz.
+- `GET /api/wiki/search?q=...` Kiwix'in XML tam metin aramasını SENTINEL aynı-origin API üzerinden iletir.
+- `GET /api/wiki/article?path=...` seçilen ZIM makale içeriğini Kiwix `/raw` uç noktasından alır. Makale görüntülemesi iframe sandbox içinde yapılır; script/form/iframe/object/embed öğeleri çıkarılır.
+- Yeni dosya: `apps/api/wwwroot/wiki.html`. API: `apps/api/Program.cs`. Ana sayfa: `apps/api/wwwroot/index.html`.
+- İlgili commitler: API `e1904c7`, article response düzeltmesi `ef738dc`, okuyucu `0bd2423`, ana sayfa `b782496`.
+- **Test bekliyor:** Mac üzerinde Release build ve gerçek Kiwix arşiviyle XML yanıt biçimi/makale URL'si doğrulanmalı; ardından LG V20'ye dağıtılıp arama, makale açma, geri dönme ve internet kapalı LAN testi yapılmalı. Kiwix kapalıyken API'nin 503 vermesi beklenir.
+- Not: Kiwix'in `/search` XML yapısı ve ZIM link biçimi farklı arşiv/kiwix sürümlerinde gerçek cihazda doğrulanmadan tamamlanmış kabul edilmemeli. Kiwix'in resmî API dokümanı: `/search` XML ve `/raw/ZIMNAME/content/PATH`.
