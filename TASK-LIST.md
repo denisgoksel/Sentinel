@@ -953,3 +953,13 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - Ana sayfada dar ekran kartları, başlık ve durum alanları; Acil Durum sayfasında kategori/arama/rehber okuma; mesajlaşmada mobil yatay sohbet seçici ve dikey tam genişlikli sohbet düzeni iyileştirildi.
 - Bu değişiklikler kaynak kod/CSS incelemesiyle yapıldı. Gerçek iPhone Safari ve Android cihaz üzerinde görsel ve dokunma kabul testi henüz yapılmadı; bu yüzden “tüm telefonlarda sorunsuz” sonucu henüz iddia edilmiyor.
 - Tıbbi/ilk yardım içerikleri klinik uzman incelemesinden geçmiş protokol değildir. Uzman incelemesi, içerik sürüm/hash kontrolü ve mobil cihaz kabul testi açık işlerdir.
+
+
+### 2026-12-24 — Acil Durum saha rehberi derinleştirmesi
+
+- Acil Durum paketi 24'ten 25 rehbere çıkarıldı; suda boğulma, yiyecek/yabancı cisimle hava yolu tıkanmasından ayrı rehber olarak eklendi.
+- İlk yardım/ABCDE, kanama-kırık-yanık, yetişkin CPR/AED, hava yolu tıkanması ve zehirlenme rehberleri kısa not olmaktan çıkarılıp senaryo temelli adım adım saha akışlarına dönüştürüldü.
+- Kritik rehberlerde "ŞİMDİ OLUYORSA", ilk eylem, tanıma, adım adım müdahale, yapılmaması gerekenler, özel durumlar ve yardım gelene kadar izlem bölümleri kullanıldı.
+- Güncel ilk yardım içeriği ERC 2025 First Aid ve Adult BLS kılavuzları; yerel eğitim kapsamı MEB ve Türk Kızılay ilk yardım materyalleri temel alınarak düzenlendi.
+- **Uzman incelemesi bekliyor:** Bu içerikler klinik/afet uzmanı onayından geçmiş protokol değildir. Yaygınlaştırma öncesi yetkin ilk yardım eğitmeni ve ilgili sağlık uzmanlarınca gözden geçirilmelidir.
+- Kalan 19 rehberin de aynı ayrıntı seviyesine getirilmesi, resimli adım kartları ve gerçek telefon testleri açık iştir.
