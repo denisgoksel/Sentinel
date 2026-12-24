@@ -917,4 +917,4 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - Mevcut kayıtlar korundu: `Messages=28`, `Devices=2`.
 - İçerik kataloğu şeması başarıyla oluşturuldu: `ContentCategories`, `ContentItems`, `ContentTags`, `ContentItemTags`; toplam tablolar ayrıca mevcut `Messages` ve `Devices` tablolarını içeriyor. `ContentItems=0` beklenen başlangıç durumudur.
 - PRoot komutunda bir assertion uyarısı ilk denemede görülse de sonraki komutta veritabanı sorguları tamamlandı ve bütünlük kontrolü başarılı oldu.
-- **S1-03 Mac testleri ve LG V20 şema/DB bütünlüğü doğrulaması tamamlandı.** Mevcut mesajlaşma UI'sinden cihazlar arası yeni bir mesaj gönderme/alma regresyon testi bu güncellemeden sonra henüz tekrar yapılmadı; bu ayrı smoke test olarak takip edilecek.
+- **S1-03 Mac testleri, LG V20 şema/DB bütünlüğü ve mesajlaşma regresyon doğrulaması tamamlandı.** Kullanıcı güncelleme sonrası mevcut mesajlaşmanın çalıştığını ayrıca doğruladı.
