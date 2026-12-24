@@ -938,7 +938,18 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 ## Sprint 2 — İlk bilgi ürünleri (P2)
 
 - [x] **S2-01 — Acil Durum rehber kataloğu için güvenli yayın kapısı ve salt-okunur API.** İçerik kayıtlarına `PublicationStatus` (varsayılan `draft`) ve `ReviewedAtUtc` eklendi. Yalnızca `guide` türünde, `published` durumunda ve inceleme tarihi olan kayıtlar `/api/emergency/guides`, `/categories` ve `/{id}` üzerinden görünür. Mevcut kayıtlar otomatik yayımlanmaz. Kaynak/lisans metadatası API yanıtında taşınır. Dosya akışı ve güvenli içerik editör/yayınlama aracı henüz yok.
-- [x] **S2-02 — İlk Acil Durum içerik paketi.** 9 Türkçe çevrimdışı rehber; deprem, afet çantası, yangın, sel/taşkın, temel ilk yardım, kanama-kırık-yanık, güvenli su/hijyen, gıda güvenliği ve afet sonrası yaşam. AFAD, Sağlık Bakanlığı, Tarım ve Orman Bakanlığı ve WHO kaynakları her rehberde gösterilir. Tıbbi özetler klinik uzman onayı değildir; sertifikalı ilk yardım eğitiminin/112'nin yerine geçmediği açıkça belirtilir. İçerik: `apps/api/wwwroot/data/emergency-guides.json`; editoryal sınırlar: `docs/EMERGENCY-GUIDES.md`.
-- [x] **S2-03 — Acil Durum modül arayüzü.** Ana sayfadan erişim; konu kategorileri, yerel arama, rehber detayları ve kaynak bağlantıları. İçerikler aynı origin altındaki statik JSON paketinden yüklendiğinden okuma için internet gerekmez. `apps/api/wwwroot/emergency.html`.
+- [x] **S2-02 — İlk Acil Durum içerik paketi.** İlk 9 rehberden kapsamlı 24 Türkçe çevrimdışı hayatta kalma/afet rehberine genişletildi. Deprem, yangın, sel, fırtına, yıldırım, heyelan, çığ, CPR/AED, kalp krizi/inme, boğulma, zehirlenme, karbonmonoksit, hipotermi, sıcak çarpması, elektrik kazası, su/gıda güvenliği, tahliye, barınma, iletişim ve psikolojik ilk yardım kapsanıyor. İçerikler klinik uzman onayı değildir; uygulamalı eğitim ve profesyonel yardımın yerine geçmez. Kullanıcı arayüzünde kaynak URL'leri gösterilmez. Veri: `apps/api/wwwroot/data/emergency-guides.json`; editoryal sınırlar: `docs/EMERGENCY-GUIDES.md`.
+- [x] **S2-03 — Acil Durum modül arayüzü.** Ana sayfadan erişim; kategori, yerel arama ve rehber detayları. İçerikler aynı origin altındaki statik JSON paketinden okunur; internet gerekmez. Mobil arayüz iyileştirildi. `apps/api/wwwroot/emergency.html`.
+- [x] **S2-06 — Web sayfaları mobil düzenlemesi (kod incelemesi).** Ana sayfa, mesajlaşma ve Acil Durum sayfası responsive CSS ve dar ekran düzenleriyle güncellendi. Mesajlaşmada dar sol sütun yerine yatay kaydırılabilir sohbet seçici ve tam genişlikli sohbet alanı kullanılır. Gerçek iPhone/Android cihazlarda görsel kabul testi hâlâ yapılmalı.
 - [ ] **S2-04 — İçerik dosyası okuma/akış uçları.** ETag ve byte-range ile güvenli PDF/video akışı; dosya bütünlüğü ve eksik depolama davranışları.
 - [ ] **S2-05 — Bilgi Merkezi ve Kütüphane.** ZIM/Kiwix arşiv araştırması, PDF/e-kitap kataloglama ve yerel okuyucu.
+
+
+### 2026-12-24 — Mobil arayüz ve Acil Durum ansiklopedisi genişletmesi
+
+- Acil Durum JSON paketi 9'dan 24 rehbere genişletildi; yeni başlıklar arasında kalp krizi/inme, kalp durması ve CPR/AED, hava yolu tıkanması, zehirlenme, karbonmonoksit, hipotermi, sıcak çarpması, elektrik kazası, yıldırım/fırtına, heyelan, çığ, kaybolma, tahliye/barınma, psikolojik ilk yardım ve iletişim/pil yönetimi var.
+- Genel ilk yardım rehberinin başlığından 112 ifadesi çıkarıldı; 112 yalnızca acil yardım çağrısı bağlamında geçer, başlı başına bir ansiklopedi konusu değildir.
+- Arayüzde dış kaynak URL'leri kaldırıldı. İçerik, internet olmadan aynı yerel statik JSON paketinden okunur.
+- Ana sayfada dar ekran kartları, başlık ve durum alanları; Acil Durum sayfasında kategori/arama/rehber okuma; mesajlaşmada mobil yatay sohbet seçici ve dikey tam genişlikli sohbet düzeni iyileştirildi.
+- Bu değişiklikler kaynak kod/CSS incelemesiyle yapıldı. Gerçek iPhone Safari ve Android cihaz üzerinde görsel ve dokunma kabul testi henüz yapılmadı; bu yüzden “tüm telefonlarda sorunsuz” sonucu henüz iddia edilmiyor.
+- Tıbbi/ilk yardım içerikleri klinik uzman incelemesinden geçmiş protokol değildir. Uzman incelemesi, içerik sürüm/hash kontrolü ve mobil cihaz kabul testi açık işlerdir.
