@@ -19,7 +19,7 @@ Content write, replacement and deletion operations remain disabled over the netw
 
 ## Implemented emergency-guide read endpoints
 
-- `GET /api/emergency/guides?q=&limit=` — returns at most 50 published, reviewed `guide` records.
+- `GET /api/emergency/guides?q=&limit=` — returns at most 50 published, reviewed `guide` records. Search matches title, description and category name.
 - `GET /api/emergency/guides/categories` — categories represented by published, reviewed guides.
 - `GET /api/emergency/guides/{id}` — one published, reviewed guide by UUID.
 
