@@ -18,6 +18,7 @@ public sealed class SentinelOptionsTests
         Assert.Equal("SENTINEL", options.NodeName);
         Assert.Equal(8080, options.HttpPort);
         Assert.Equal(LogLevel.Information, options.LogLevel);
+        Assert.Equal(Path.Combine(options.DataDirectory, "content"), options.ContentDirectory);
     }
 
     [Fact]
@@ -37,6 +38,44 @@ public sealed class SentinelOptionsTests
         Assert.Equal("TEST-NODE", options.NodeName);
         Assert.Equal(8181, options.HttpPort);
         Assert.Equal(LogLevel.Debug, options.LogLevel);
+    }
+
+
+    [Fact]
+    public void Load_UsesConfiguredContentDirectory()
+    {
+        var environment = CreateEnvironment();
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["SENTINEL_DATA_DIR"] = "sentinel-data",
+                ["SENTINEL_CONTENT_DIR"] = "content-on-sd"
+            })
+            .Build();
+
+        var options = SentinelOptions.Load(configuration, environment);
+
+        Assert.Equal(
+            Path.GetFullPath("content-on-sd", environment.ContentRootPath),
+            options.ContentDirectory);
+    }
+
+    [Fact]
+    public void Load_DefaultsContentDirectoryUnderDataDirectory()
+    {
+        var environment = CreateEnvironment();
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["SENTINEL_DATA_DIR"] = "sentinel-data"
+            })
+            .Build();
+
+        var options = SentinelOptions.Load(configuration, environment);
+
+        Assert.Equal(
+            Path.Combine(Path.GetFullPath("sentinel-data", environment.ContentRootPath), "content"),
+            options.ContentDirectory);
     }
 
     [Theory]
