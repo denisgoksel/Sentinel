@@ -51,6 +51,7 @@ public sealed class SqliteContentCatalogStore
                 Description TEXT NULL
                     CHECK (Description IS NULL OR length(Description) <= 4000),
                 CategoryId TEXT NULL,
+                StorageKey TEXT NULL,
                 SourceName TEXT NULL
                     CHECK (SourceName IS NULL OR length(SourceName) <= 200),
                 SourceUri TEXT NULL
@@ -105,5 +106,36 @@ public sealed class SqliteContentCatalogStore
                 ON ContentItemTags (TagId, ContentId);
             """;
         await command.ExecuteNonQueryAsync(cancellationToken);
+
+        // Additive migration for databases created before S1-04.
+        await using var columnsCommand = connection.CreateCommand();
+        columnsCommand.CommandText = "PRAGMA table_info(ContentItems);";
+        var hasStorageKey = false;
+        await using (var reader = await columnsCommand.ExecuteReaderAsync(cancellationToken))
+        {
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                if (string.Equals(reader.GetString(1), "StorageKey", StringComparison.OrdinalIgnoreCase))
+                {
+                    hasStorageKey = true;
+                    break;
+                }
+            }
+        }
+
+        if (!hasStorageKey)
+        {
+            await using var migration = connection.CreateCommand();
+            migration.CommandText = "ALTER TABLE ContentItems ADD COLUMN StorageKey TEXT NULL;";
+            await migration.ExecuteNonQueryAsync(cancellationToken);
+        }
+
+        await using var indexCommand = connection.CreateCommand();
+        indexCommand.CommandText = """
+            CREATE UNIQUE INDEX IF NOT EXISTS IX_ContentItems_StorageKey
+                ON ContentItems (StorageKey)
+                WHERE StorageKey IS NOT NULL;
+            """;
+        await indexCommand.ExecuteNonQueryAsync(cancellationToken);
     }
 }
