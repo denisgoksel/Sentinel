@@ -40,6 +40,8 @@ var messageStore = app.Services.GetRequiredService<SqliteMessageStore>();
 var contentCatalogStore = app.Services.GetRequiredService<SqliteContentCatalogStore>();
 await messageStore.InitializeAsync();
 await contentCatalogStore.InitializeAsync();
+await ContentLibrarySeeder.SeedAsync(options.DataDirectory,
+    app.Services.GetRequiredService<IContentFileStorage>(), app.Environment.WebRootPath);
 var logger = app.Logger;
 
 // Kiwix adapter: keep the ZIM server private to the node and expose only
