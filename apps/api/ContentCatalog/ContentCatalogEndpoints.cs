@@ -82,7 +82,7 @@ public static class ContentCatalogEndpoints
                     FROM ContentItems i
                     LEFT JOIN ContentCategories c ON c.Id = i.CategoryId
                     WHERE i.PublicationStatus = 'published'
-                      AND ($q IS NULL OR i.Title LIKE $pattern ESCAPE '\\'
+                      AND ($q IS NULL OR i.Title LIKE $pattern ESCAPE '\'
                            OR COALESCE(i.Description, '') LIKE $pattern ESCAPE '\\')
                       AND ($type IS NULL OR i.ContentType = $type)
                       AND ($categoryId IS NULL OR i.CategoryId = $categoryId)
