@@ -1764,6 +1764,121 @@
           ]
         }
       ]
+    },
+    {
+      "id": "astim-atagi",
+      "title": "Astım Atağı ve Ani Nefes Darlığı",
+      "summary": "Astım atağını tanıma, kişinin kendi rahatlatıcı inhalerini kullanmasına destek olma ve acil yardım gerektiren belirtiler.",
+      "category": "İlk Yardım",
+      "icon": "🫁",
+      "readingMinutes": 5,
+      "sourceName": "ERC 2025 First Aid Guidelines; NHS — Asthma",
+      "sourcePublishedAt": "2026-12-26",
+      "reviewStatus": "ERC 2025 ve NHS kaynaklarıyla hazırlanmış editoryal sağlık rehberi taslağı; göğüs hastalıkları uzmanı incelemesi bekliyor.",
+      "sections": [
+        {
+          "heading": "ŞİMDİ OLUYORSA — Solunumu kolaylaştır ve kötüleşmeyi izle",
+          "callout": "Konuşamama, morarma, belirgin bitkinlik, bilinç bulanıklığı veya hızla kötüleşme varsa hemen 112'yi ara.",
+          "bullets": [
+            "Kişiyi dik oturur ve rahat nefes alabildiği pozisyonda tut; yürütme veya efor yaptırma.",
+            "Duman, toz, yoğun koku veya bilinen tetikleyiciden güvenli biçimde uzaklaştır.",
+            "Kişinin kendi reçeteli rahatlatıcı inhalerini ve varsa spacer cihazını bulmasına/kullanmasına yardım et; kendi astım eylem planı ve inhaler talimatını izlesin.",
+            "İnhaler yoksa, kullanamıyorsa veya belirtiler düzelmiyor/kötüleşiyorsa acil yardım çağır. Yalnız bırakma."
+          ]
+        },
+        {
+          "heading": "İnhaler kullanımı konusunda güvenli destek",
+          "bullets": [
+            "İnhalerin türleri ve atak planları farklıdır; tüm inhalerler için geçerli tek bir doz şeması yoktur.",
+            "Kişinin yazılı astım eylem planındaki talimatları uygula. İnhalerin kendi kullanım kılavuzuna uy; spacer varsa kendi cihazıyla kullan.",
+            "Başkasının reçeteli ilacını verme. İnhaler dozunu veya türünü kendin değiştirme.",
+            "Kişi inhalerini doğru kullanamıyorsa veya nefesi kötüleşiyorsa 112 çağrısını geciktirme."
+          ]
+        },
+        {
+          "heading": "Ağır atak belirtileri",
+          "bullets": [
+            "Tam cümle kuramama veya konuşurken nefes alamama.",
+            "Dudaklarda/mukozada morarma, belirgin solunum eforu veya nefes seslerinin çok azalması.",
+            "Uykuya meyil, kafa karışıklığı, bayılma veya bitkinlik.",
+            "Kişisel eylem planındaki rahatlatıcı tedaviye rağmen düzelmeme veya hızla kötüleşme."
+          ]
+        },
+        {
+          "heading": "Yapma",
+          "bullets": [
+            "Kişiyi sırtüstü yatırmaya veya yürütmeye zorlama.",
+            "Buhar, bitkisel karışım veya başkasının ilacını tedavi olarak kullanma.",
+            "Belirtiler ağırsa inhalerin etkisini beklemek için acil çağrıyı geciktirme."
+          ]
+        },
+        {
+          "heading": "Kaynak ve sınırlar",
+          "paragraphs": [
+            "ERC 2025 ilk yardım rehberi, astım atağında kişinin kendi rahatlatıcı inhalerini kullanmasına ve spacer varsa destek olunmasına odaklanır. NHS astım rehberi de atak planının ve inhaler türünün önemini vurgular.",
+            "Bu rehber kişisel astım eylem planının veya tıbbi tedavinin yerine geçmez. Türkiye'de acil durumda 112'yi ara."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nobet-epilepsi-ilk-yardim",
+      "title": "Nöbet ve Epilepsi: Güvenli İlk Yardım",
+      "summary": "Nöbet sırasında kişiyi yaralanmadan koruma, süre tutma, nöbet sonrası izlem ve 112 gerektiren durumlar.",
+      "category": "İlk Yardım",
+      "icon": "🧠",
+      "readingMinutes": 5,
+      "sourceName": "CDC — First Aid for Seizures; Epilepsy Foundation — Seizure First Aid; IFRC 2025 International First Aid Guidelines",
+      "sourcePublishedAt": "2026-12-26",
+      "reviewStatus": "CDC, Epilepsy Foundation ve IFRC 2025 kaynaklarıyla hazırlanmış editoryal ilk yardım rehberi taslağı; nöroloji uzmanı incelemesi bekliyor.",
+      "sections": [
+        {
+          "heading": "ŞİMDİ OLUYORSA — Süre tut, çevreyi güvenli hâle getir",
+          "callout": "İlk nöbet, 5 dakikadan uzun nöbet, arka arkaya nöbet veya solunum/uyanma sorunu acil yardım gerektirir.",
+          "bullets": [
+            "Sakin kal ve nöbetin başladığı zamanı not et; mümkünse bir kişiden 112'yi aramasını iste.",
+            "Yakındaki sert, keskin veya tehlikeli eşyaları uzaklaştır; kişiyi yalnızca yakın tehlike varsa hareket ettir.",
+            "Başının altına yumuşak ve düz bir destek koy; gözlüğünü çıkar, boynunu sıkan giysileri gevşet.",
+            "Hareketleri zorla durdurma. Nöbet sırasında ağzına hiçbir şey koyma.",
+            "Sarsılma durduktan sonra kişi tam uyanık değilse ve solunumu uygunsa, travma şüphesini gözeterek yan pozisyona getir; yanında kal ve solunumunu izle."
+          ]
+        },
+        {
+          "heading": "112 ne zaman aranmalı?",
+          "bullets": [
+            "Nöbet 5 dakikadan uzun sürüyorsa veya kişinin olağan nöbet süresinden belirgin uzunsa.",
+            "Kişi bilincini geri kazanmadan ikinci nöbet başlıyorsa veya nöbetler tekrarlıyorsa.",
+            "İlk kez nöbet geçiriyorsa, ciddi yaralanma olduysa veya nöbet suda gerçekleştiyse.",
+            "Nöbet sonrasında nefes almakta güçlük çekiyor ya da uyanmıyorsa.",
+            "Kişi hamileyse, diyabetliyse ve bilinç kaybı yaşadıysa veya özel bakım planında acil yardım çağrısı belirtilmişse."
+          ]
+        },
+        {
+          "heading": "Nöbet sonrasında",
+          "bullets": [
+            "Kişi tamamen kendine gelene kadar yanında kal; sakin ve kısa cümlelerle nerede olduğunu anlat.",
+            "Başlangıç/bitiş saatini, nöbetin nasıl göründüğünü, yaralanma olup olmadığını ve bilinen tetikleyicileri not et.",
+            "Tam uyanık ve güvenle yutabilir hâle gelmeden yiyecek, içecek veya hap verme.",
+            "Kişinin tıbbi kimlik kartı/bilekliği ve nöbet eylem planı varsa kontrol et; reçeteli kurtarıcı ilacı yalnızca eğitimliysen ve kişisel plan açıkça tarif ediyorsa uygula."
+          ]
+        },
+        {
+          "heading": "Kesinlikle yapma",
+          "bullets": [
+            "Kişiyi tutup hareketlerini bastırma veya zorla sabitleme.",
+            "Ağzına kaşık, parmak, bez, su veya ilaç sokma; dilini yutmasını önlemeye çalışma.",
+            "Nöbet sırasında ağızdan su/yiyecek verme veya kişiyi zorla ayağa kaldırma.",
+            "Tam iyileşmeden yalnız bırakma veya araç kullanmasına izin verme."
+          ]
+        },
+        {
+          "heading": "Kaynak ve sınırlar",
+          "paragraphs": [
+            "Bu rehber CDC'nin nöbet ilk yardımı, Epilepsy Foundation'ın güvenli müdahale ilkeleri ve IFRC 2025 uluslararası ilk yardım rehberine dayalıdır. Beş dakika eşiği ve özel risk durumları acil yardım gereksinimini belirlemede kullanılır.",
+            "Bu metin nöbet tanısı veya kişiye özel ilaç planı değildir. Türkiye'de acil durumda 112'yi ara."
+          ]
+        }
+      ]
     }
   ]
 }
