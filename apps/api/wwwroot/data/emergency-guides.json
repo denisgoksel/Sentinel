@@ -1879,6 +1879,75 @@
           ]
         }
       ]
+    },
+    {
+      "id": "elektrik-kesintisi-tibbi-cihaz-oksijen",
+      "title": "Elektrik Kesintisinde Oksijen ve Yaşam Destek Cihazları",
+      "summary": "Oksijen konsantratörü, ventilatör, CPAP/BiPAP, nebülizatör, beslenme pompası ve soğukta saklanan ilaçlar için afet hazırlığı.",
+      "category": "Afet Sonrası Yaşam",
+      "icon": "🔋",
+      "readingMinutes": 6,
+      "sourceName": "FDA — Medical Devices and Natural Disasters; American Lung Association — Power Outages and Lung Health; FDA — Safe Drug Use After a Natural Disaster",
+      "sourcePublishedAt": "2026-12-26",
+      "reviewStatus": "FDA ve American Lung Association kaynaklarıyla hazırlanmış editoryal rehber taslağı; göğüs hastalıkları ve evde bakım uzmanı incelemesi bekliyor.",
+      "sections": [
+        {
+          "heading": "Afet öncesi hazırlık",
+          "bullets": [
+            "Kullandığın cihazların adını, marka/modelini, seri numarasını, ayarlarını ve tedarikçi/teknik servis telefonlarını kâğıt üzerinde sakla.",
+            "Cihaz üreticisi ve sağlık ekibine pilin ne kadar dayanacağını, yedek pil/araç adaptörü seçeneğini ve elektrik kesintisinde güvenli geçiş planını sor.",
+            "Oksijen konsantratörü kullanıyorsan, elektrik gerektirmeyen yedek oksijen tüpü/alternatif kaynak gereksinimini oksijen tedarikçin ve doktorunla planla.",
+            "Ventilatör veya yaşamı sürdürmek için gerekli başka cihaz kullanılıyorsa yedek güç ve sağlık kuruluşuna güvenli nakil planını önceden oluştur.",
+            "Cihaz, yedek güç, sarf malzemesi, reçete ve sağlık ekibi iletişim bilgilerini kolay taşınır, kuru bir yerde hazır tut."
+          ]
+        },
+        {
+          "heading": "Elektrik kesildiğinde",
+          "callout": "Cihaz yaşamı sürdürmek için gerekiyorsa ve yedek güç/cihaz çalışmıyorsa belirtilerin başlamasını bekleme; 112'yi ara ve acil sağlık desteği iste.",
+          "bullets": [
+            "Cihazın üretici talimatındaki yedek pil veya yedek cihaza geçiş adımlarını uygula; emin değilsen cihaz sağlayıcısını veya sağlık ekibini ara.",
+            "Oksijen akış hızını veya ventilatör/CPAP/BiPAP ayarlarını pil tasarrufu için kendi kendine değiştirme.",
+            "Oksijen tüpü veya konsantratörü çevresinde sigara, mum, ocak, kıvılcım ve açık alev bulundurma; oksijen yanmayı hızlandırır.",
+            "Jeneratörü yalnızca açık havada, kapı/pencere ve hava girişlerinden uzakta çalıştır; karbonmonoksit riski nedeniyle kapalı alanda jeneratör kullanma.",
+            "Islanmış cihazı, kabloyu veya prizi kullanma. Elektrik güvenliğinden emin olmadan fişe takma."
+          ]
+        },
+        {
+          "heading": "Cihaz türüne göre plan",
+          "bullets": [
+            "Oksijen konsantratörü: Yedek tüpün bulunabilirliğini, doluluk kontrolünü ve güvenli kullanımını tedarikçiden öğren; oksijen akışını doktor onayı olmadan değiştirme.",
+            "Ventilatör: Yedek batarya, alarm, yedek devre ve varsa elle solutma balonunun nasıl kullanılacağını yalnızca eğitimli bakım veren/sağlık ekibiyle öğren.",
+            "CPAP/BiPAP ve nebülizatör: Cihazın batarya/araç adaptörü uyumluluğunu kontrol et; ilaç uygulama yöntemini sağlık ekibiyle önceden planla.",
+            "Elektrikli tekerlekli sandalye veya hasta kaldırma cihazı: Şarj durumunu, manuel yedek seçeneğini ve tahliye sırasında yardım edecek kişiyi önceden belirle."
+          ]
+        },
+        {
+          "heading": "Soğukta saklanan ilaçlar ve tıbbi malzemeler",
+          "bullets": [
+            "İlaçların saklama sıcaklığı ürüne göre değişir; kutu/prospektüs talimatını kontrol et ve eczacıya danış.",
+            "Elektrik kesintisinde buzdolabı kapağını gereksiz açma. Soğuk zincir gereken ürünler için yalıtımlı çanta ve soğutucu akü planını eczacı/üretici talimatına göre hazırla.",
+            "İlacı doğrudan buz veya donmuş jel paketiyle temas ettirme; bazı ürünler donunca bozulabilir.",
+            "İlaç sel suyu, kirli su veya yangın ısısına maruz kaldıysa kullanmadan önce eczacı/sağlık ekibine danış; görünüşü normal olsa bile güvenli olduğunu varsayma.",
+            "Yaşam kurtarıcı ilacı değiştirme veya kesme kararı verme; yeni tedarik sağlanana kadar ne yapılacağını sağlık profesyoneline sor."
+          ]
+        },
+        {
+          "heading": "Tahliye ve acil belirtiler",
+          "bullets": [
+            "Tahliye gerekiyorsa cihaz, güç kaynağı, sarf malzemesi, ilaç ve reçete listesini al; cihaz tedarikçisine ve sağlık ekibine haber ver.",
+            "Barınma alanına vardığında oksijen veya elektrikli tıbbi cihaz ihtiyacını sorumlu personele hemen bildir; uygun güç ve bakım desteği iste.",
+            "Oksijen/ventilatör cihazı durduğunda nefes darlığı, morarma, bilinç değişikliği veya cihaz alarmıyla birlikte klinik kötüleşme varsa 112'yi ara.",
+            "Yedek güç tükenmeden güvenli sağlık kuruluşuna ulaşım planını devreye sok; son ana kadar bekleme."
+          ]
+        },
+        {
+          "heading": "Kaynak ve sınırlar",
+          "paragraphs": [
+            "Bu rehber FDA'nın doğal afetlerde tıbbi cihaz güvenliği ve ilaç saklama rehberleri ile American Lung Association'ın elektrik kesintisinde akciğer sağlığı önerilerine dayanır.",
+            "Cihaz ayarları, oksijen akış hızı, ventilatör parametreleri ve ilaç saklama koşulları kişiye/ürüne özeldir. Bu metin cihaz kullanım eğitimi veya kişisel tedavi planı yerine geçmez. Türkiye'de acil durumda 112'yi ara."
+          ]
+        }
+      ]
     }
   ]
 }
