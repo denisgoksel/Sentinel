@@ -1550,6 +1550,84 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ishal-susuz-kalma-oral-sivi",
+      "title": "İshal, Kusma ve Susuz Kalma: Güvenli Sıvı Desteği",
+      "summary": "İshal ve kusmada sıvı kaybını fark etme, eczane oral rehidrasyon tuzunu (ORS) doğru hazırlama ve acil belirtileri tanıma.",
+      "category": "İlk Yardım",
+      "icon": "💧",
+      "readingMinutes": 6,
+      "sourceName": "WHO — Diarrhoeal Disease; MSF Medical Guidelines — Oral Rehydration Salts and WHO Rehydration Plan; IDSA Infectious Diarrhea Guideline",
+      "sourcePublishedAt": "2026-12-26",
+      "reviewStatus": "WHO/MSF/IDSA kaynaklarıyla hazırlanmış editoryal sağlık rehberi taslağı; çocuk sağlığı uzmanı incelemesi bekliyor.",
+      "sections": [
+        {
+          "heading": "ŞİMDİ OLUYORSA — Önce ciddi susuzluk belirtilerini kontrol et",
+          "callout": "Bilinç bulanıklığı, bayılma, içememe, çok az/hiç idrar, soğuk-soluk cilt veya belirgin halsizlik varsa 112'yi ara ya da acil sağlık yardımı al.",
+          "bullets": [
+            "Kişinin bilinci ve uyanıklığını, içip içemediğini ve idrar miktarını değerlendir.",
+            "Bebeklerde bezlerin belirgin daha az ıslanması, ağız kuruluğu, gözyaşının azalması, çökmüş gözler ve olağandışı uyku hâli uyarı işaretidir.",
+            "Dışkıda kan, şiddetli karın ağrısı, yüksek ateş, sürekli kusma veya hızla kötüleşme varsa gecikmeden sağlık değerlendirmesi al.",
+            "Bebek, küçük çocuk, yaşlı, hamile veya kronik hastalığı olan kişilerde sıvı kaybı daha hızlı ağırlaşabilir; yardım eşiğini düşük tut."
+          ]
+        },
+        {
+          "heading": "Oral rehidrasyon solüsyonu (ORS) nedir?",
+          "bullets": [
+            "ORS, ishal ve kusmayla kaybedilen su ve elektrolitlerin yerine konmasına yardımcı olan, doğru oranlarda hazırlanmış tuz-şeker karışımıdır.",
+            "Tercihen eczaneden alınan, ambalajı sağlam ve son kullanma tarihi geçmemiş ORS paketini kullan.",
+            "Paketin tamamını yalnızca üzerinde yazan kesin su miktarıyla karıştır. Bazı paketler 200 mL, 500 mL veya 1 litre içindir; hepsi aynı miktar suya hazırlanmaz.",
+            "Temiz, güvenli içme suyu kullan. Paket talimatında kaynatılıp soğutulmuş su gerekiyorsa aynen uygula.",
+            "Tozu göz kararı bölme; daha az veya fazla su ekleme. İlave tuz, şeker, meyve suyu, süt ya da başka madde karıştırma.",
+            "Hazırlanan solüsyonu paketin/sağlık görevlisinin saklama talimatına göre kullan; süre dolunca kalanını dök ve taze hazırla."
+          ]
+        },
+        {
+          "heading": "Nasıl ve ne sıklıkta verilir?",
+          "bullets": [
+            "Kişi uyanık ve güvenle yutabiliyorsa ORS'yi küçük ve sık yudumlarla ver; bir anda büyük miktar içmeye zorlamamaya çalış.",
+            "Kusarsa kısa bir ara verip daha küçük yudumlarla yeniden dene. Tekrarlayan kusma nedeniyle sıvı tutamıyorsa sağlık yardımı al.",
+            "Bebek emziriliyorsa emzirmeye devam et. Mama alan bebeğin olağan beslenmesi konusunda sağlık personelinin önerisini izle; mamayı kendiliğinden sulandırma.",
+            "Çocuklarda ORS miktarı yaşa, kiloya ve susuzluk derecesine göre değişir. Özellikle belirgin susuzlukta miktar ve izlem planını sağlık personeli belirlemelidir.",
+            "Yetişkinlerde de kayıpları karşılamak için sıvı alımını sürdür; kalp veya böbrek hastalığı nedeniyle sıvı kısıtlaması olanlar kişisel sağlık önerisine uymalıdır."
+          ]
+        },
+        {
+          "heading": "Beslenme ve hijyen",
+          "bullets": [
+            "Emzirmeyi sürdür. Kişi tolere edebiliyorsa olağan yaşına uygun beslenmeye devam et; uzun süre aç bırakma.",
+            "Bebek mamasını veya ORS'yi önerilenden daha yoğun ya da daha seyrek hazırlama.",
+            "Tuvalet/bez değişimi sonrası ve yiyecek hazırlamadan önce elleri sabun ve güvenli suyla yıka.",
+            "Güvenli su ve temiz kap kullan; dışkı ve kusmuğun içme suyu/yiyecekle temasını önle."
+          ]
+        },
+        {
+          "heading": "Kaçınılması gerekenler",
+          "bullets": [
+            "ORS yerine gazlı içecek, enerji içeceği, yoğun şekerli meyve suyu veya sporcu içeceği kullanma; bunların tuz-şeker dengesi uygun olmayabilir.",
+            "Evde kaşıkla tuz ve şeker ölçerek özellikle bebek/çocuk için ORS hazırlama. Ölçü hatası tehlikeli olabilir; ticari ORS yoksa sağlık kuruluşundan/eczacıdan yönlendirme al.",
+            "Antibiyotik, ishal kesici veya bulantı ilacını özellikle çocuklara sağlık profesyoneli önermeden verme.",
+            "Bilinç bulanık, baygın veya yutamayan kişiye ağızdan sıvı verme; aspirasyon riski vardır."
+          ]
+        },
+        {
+          "heading": "Ne zaman acil değerlendirme gerekir?",
+          "bullets": [
+            "Kişi içemiyor, çok uykulu/tepkisiz, baygın veya bilinç bulanıksa acil yardım çağır.",
+            "İdrar belirgin azaldıysa veya uzun süredir hiç idrar yoksa; gözler çökmüşse, ağız çok kuruysa ya da cilt soğuk/soluksa gecikmeden sağlık kuruluşuna başvur.",
+            "Dışkıda kan, siyah dışkı, şiddetli karın ağrısı, yüksek ateş, sürekli kusma veya belirtilerin kötüleşmesi tıbbi değerlendirme gerektirir.",
+            "Bebeklerde, özellikle çok küçük bebeklerde ishal/kusma veya beslenememe durumunda aynı gün sağlık danışmanlığı al; kötüleşme varsa acile başvur."
+          ]
+        },
+        {
+          "heading": "Kaynak ve sınırlar",
+          "paragraphs": [
+            "Bu rehber WHO'nun ishal ve susuz kalma bilgi notu, MSF'nin ORS ve WHO rehidrasyon planı, IDSA enfeksiyöz ishal kılavuzundaki oral rehidrasyon ilkeleri esas alınarak hazırlanmıştır. ORS paketinin hazırlanması ve saklanmasında ürünün kendi talimatı önceliklidir.",
+            "Bu içerik kişiye özel sıvı tedavisi veya çocuklarda klinik susuzluk değerlendirmesi yerine geçmez. Ağır susuzlukta damar yoluyla tedavi gerekebilir. Türkiye'de acil durumda 112'yi ara."
+          ]
+        }
+      ]
     }
   ]
 }
