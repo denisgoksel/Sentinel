@@ -41,6 +41,10 @@ Bu paket bir **çevrimdışı acil durum saha rehberi taslağıdır**; klinik ol
 
 İlk yardımın güncel bölümlerinde European Resuscitation Council 2025 First Aid ve Adult Basic Life Support kılavuzları; Türkiye'deki uygulama başlıklarında Millî Eğitim Bakanlığı İlk Yardım portalı ve Türk Kızılay ilk yardım materyalleri editoryal temel olarak kullanılır. Deprem/afet içeriklerinde AFAD ve ilgili kamu kurumlarının rehberleri esas alınır. Su güvenliği ve sanitasyon bölümlerinde WHO içme suyu kalitesi ve afet sonrası halk sağlığı ilkeleri; sıcak çarpmasında ERC 2025 First Aid; yılan ısırığı, hayvan ısırığı ve kuduz sonrası korunmada WHO rehberleri; ishal ve sıvı kaybında WHO, MSF ve IDSA oral rehidrasyon rehberleri; diyabet ve insülin saklamada CDC, ADA ve FDA; diyaliz sürekliliğinde CDC ve NIDDK; astım ilk yardımında ERC 2025/NHS; nöbet ilk yardımında CDC ve IFRC 2025; elektrik bağımlı tıbbi cihaz ve ilaç güvenliğinde FDA ve American Lung Association; anafilakside ERC 2025 ve Resuscitation Council UK kaynakları dikkate alınır. Kullanıcı tarafından sağlanan saha rehberi, yeni açık alan rehberinin konu kapsamını belirlemek için kullanılmış; riskli veya doğrulanmamış uygulamalar doğrudan kopyalanmamıştır. Kaynak URL'leri kullanıcı arayüzünde gösterilmez.
 
+## Uzman inceleme planı
+
+Yayın öncesi uzman inceleme öncelikleri ve 35 rehberin tamamı için kontrol listesi `docs/EMERGENCY-EXPERT-REVIEW.md` dosyasındadır. P0 rehberler sağlık/arama-kurtarma uzmanları tarafından satır satır incelenmeden klinik olarak doğrulanmış kabul edilmez.
+
 ## Mobil arayüz
 
 - Kategori kartları iki sütunlu dar ekran düzenine geçer.
