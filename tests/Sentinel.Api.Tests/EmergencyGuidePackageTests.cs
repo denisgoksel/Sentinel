@@ -69,6 +69,30 @@ public sealed class EmergencyGuidePackageTests
         Assert.Contains("bundleUpdatedAt=data.bundleUpdatedAt", html, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void EmergencyModule_IsLinkedFromDashboardAndShowsSafetyNotice()
+    {
+        var root = FindRepositoryFile("apps/api/wwwroot/index.html");
+        var html = File.ReadAllText(root);
+        Assert.Contains("href=\"/emergency.html\"", html, StringComparison.Ordinal);
+        Assert.Contains("Acil Durum", html, StringComparison.Ordinal);
+        var page = File.ReadAllText(FindRepositoryFile("apps/api/wwwroot/emergency.html"));
+        Assert.Contains("112'yi ara", page, StringComparison.Ordinal);
+        Assert.Contains("fetch('/data/emergency-guides.json'", page, StringComparison.Ordinal);
+        Assert.Contains("reviewStatus", page, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void EmergencyGuidePackage_HasExpectedCoverageAndCategories()
+    {
+        var path = FindRepositoryFile("apps/api/wwwroot/data/emergency-guides.json");
+        using var document = JsonDocument.Parse(File.ReadAllText(path));
+        var guides = document.RootElement.GetProperty("guides");
+        Assert.True(guides.GetArrayLength() >= 38);
+        var categories = guides.EnumerateArray().Select(guide => RequiredString(guide, "category")).Distinct(StringComparer.Ordinal).ToArray();
+        Assert.True(categories.Length >= 8, "Emergency package should cover multiple distinct emergency categories.");
+    }
+
     private static string RequiredString(JsonElement element, string property)
     {
         Assert.True(element.TryGetProperty(property, out var value), $"Missing property: {property}");
