@@ -3,7 +3,7 @@
 > Bu liste yayın öncesi uzman incelemesini planlamak içindir. Hiçbir rehber, yalnızca kaynak adı eklenmiş olması nedeniyle uzman onaylı sayılmaz.
 
 - Paket tarihi: 2026-12-26
-- Rehber sayısı: 35
+- Rehber sayısı: 36
 - Durum: İçerik editoryal taslaktır; klinik/teknik uzman imzası henüz alınmamıştır.
 
 ## İnceleme öncelikleri
@@ -30,6 +30,8 @@
 | Anafilaksi: Ciddi Alerjik Reaksiyonda Acil İlk Yardım (`anafilaksi-ciddi-alerjik-reaksiyon`) | Bekliyor — ilgili sağlık/arama-kurtarma uzmanı |
 
 ## P1 — Diğer rehberler
+
+| Afet Sonrası İlaç Güvenliği: Sel, Yangın ve Elektrik Kesintisi (`afet-sonrasi-ilac-guvenligi`) | Bekliyor — eczacı/klinik farmakoloji uzmanı |
 
 | Rehber | İçerik sahibi incelemesi |
 |---|---|
