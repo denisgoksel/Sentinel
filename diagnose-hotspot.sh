@@ -1,6 +1,14 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -u
 
+# Shared report: every run replaces diagnostics/latest.txt on GitHub.
+SENTINEL_REPORT_LIB="$HOME/.cache/sentinel/sentinel-report.sh"
+mkdir -p "$(dirname "$SENTINEL_REPORT_LIB")"
+curl -fsSL --retry 3 "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/sentinel-report.sh" -o "$SENTINEL_REPORT_LIB"
+source "$SENTINEL_REPORT_LIB"
+sentinel_report_start
+
+
 section() {
   printf '\n===== %s =====\n' "$1"
 }
