@@ -1,161 +1,3 @@
-1/5 - Yeni surum indiriliyor ve SENTINEL calisirken derleniyor...
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:10 --:--:--     0100 12980    0 12980    0     0   1127      0 --:--:--  0:00:11 --:--:--  2531100  155k    0  155k    0     0  13573      0 --:--:--  0:00:11 --:--:-- 36712
-Release derlemesi yapiliyor...
-  Determining projects to restore...
-  Restored /opt/sentinel/.staging-20261226123925-5524/src/Sentinel.Api.csproj (in 18.24 sec).
-  Sentinel.Api -> /opt/sentinel/.staging-20261226123925-5524/src/bin/Release/net10.0/Sentinel.Api.dll
-  Sentinel.Api -> /opt/sentinel/.staging-20261226123925-5524/bin/
-Derleme basarili. Mevcut servis henuz durdurulmadi.
+Baslatici guncellendi: log rotasyonu ve sentinel logs komutu etkin.
 
-2/5 - Mevcut SENTINEL durduruluyor...
-Kiwix durduruluyor...
-Kiwix durduruldu.
-Termux uzerinden SENTINEL surecleri durduruluyor...
-Bulunan PID'ler: 3534
-SENTINEL durduruldu; HTTP portu yanit vermiyor.
-
-3/5 - Yeni surum yedekli sekilde devreye aliniyor...
-Yeni dosyalar yerlestirildi. Yedek: /opt/sentinel/.backup-20261226123925-5524
-
-4/5 - SENTINEL yeniden baslatiliyor ve HTTP kontrol ediliyor...
-Kiwix kontrol ediliyor ve baslatiliyor...
-Kiwix hazir: port 8081.
-SENTINEL baslatiliyor...
-SENTINEL HTTP yaniti vermedi. Log:
-info: Sentinel.Api[0]
-      SENTINEL started. Node=SENTINEL; HttpPort=8080; Environment=Production; DataDirectory=/root/.local/share/SENTINEL
-info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
-      Executing endpoint 'HTTP: GET /health'
-info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
-      Setting HTTP status code 200.
-info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
-      Writing value of type '<>f__AnonymousType2`7' as Json.
-info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
-      Executed endpoint 'HTTP: GET /health'
-info: Sentinel.Api[0]
-      HTTP GET /health responded 200 in 227.4 ms
-info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
-      Executing endpoint 'HTTP: GET /health'
-info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
-      Setting HTTP status code 200.
-info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
-      Writing value of type '<>f__AnonymousType2`7' as Json.
-info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
-      Executed endpoint 'HTTP: GET /health'
-info: Sentinel.Api[0]
-      HTTP GET /health responded 200 in 17.4 ms
-info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
-      Executing endpoint 'HTTP: GET /health'
-info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
-      Setting HTTP status code 200.
-info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
-      Writing value of type '<>f__AnonymousType2`7' as Json.
-info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
-      Executed endpoint 'HTTP: GET /health'
-info: Sentinel.Api[0]
-      HTTP GET /health responded 200 in 9.9 ms
-info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
-      Executing endpoint 'HTTP: GET /health'
-info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
-      Setting HTTP status code 200.
-info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
-      Writing value of type '<>f__AnonymousType2`7' as Json.
-info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
-      Executed endpoint 'HTTP: GET /health'
-info: Sentinel.Api[0]
-      HTTP GET /health responded 200 in 4.3 ms
-[2026-12-26 12:41:34 +0300] SENTINEL stop requested.
-info: Microsoft.Hosting.Lifetime[0]
-      Application is shutting down...
-info: Sentinel.Api[0]
-      SENTINEL stopping. Node=SENTINEL; Port=8080
-info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
-      Executing endpoint 'HTTP: GET /health'
-info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
-      Setting HTTP status code 200.
-info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
-      Writing value of type '<>f__AnonymousType2`7' as Json.
-info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
-      Executed endpoint 'HTTP: GET /health'
-info: Sentinel.Api[0]
-      HTTP GET /health responded 200 in 2.9 ms
-[2026-12-26 12:41:37 +0300] SENTINEL stopped; health endpoint is not responding.
-[2026-12-26 12:41:46 +0300] SENTINEL start requested.
-[2026-12-26 12:42:02 +0300] ERROR: SENTINEL did not answer the startup health check.
-HATA: Yeni surum baslatilamadi. Onceki surume donuluyor...
-Kiwix durduruluyor...
-Kiwix durduruldu.
-Termux uzerinden SENTINEL surecleri durduruluyor...
-Bulunan PID'ler: 5828
-SENTINEL durduruldu; HTTP portu yanit vermiyor.
-Onceki dosyalar geri yuklendi.
-Eski surum yeniden baslatiliyor...
-Kiwix kontrol ediliyor ve baslatiliyor...
-Kiwix hazir: port 8081.
-SENTINEL baslatiliyor...
-SENTINEL HTTP yaniti vermedi. Log:
-info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
-      Executed endpoint 'HTTP: GET /health'
-info: Sentinel.Api[0]
-      HTTP GET /health responded 200 in 4.3 ms
-[2026-12-26 12:41:34 +0300] SENTINEL stop requested.
-info: Microsoft.Hosting.Lifetime[0]
-      Application is shutting down...
-info: Sentinel.Api[0]
-      SENTINEL stopping. Node=SENTINEL; Port=8080
-info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
-      Executing endpoint 'HTTP: GET /health'
-info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
-      Setting HTTP status code 200.
-info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
-      Writing value of type '<>f__AnonymousType2`7' as Json.
-info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
-      Executed endpoint 'HTTP: GET /health'
-info: Sentinel.Api[0]
-      HTTP GET /health responded 200 in 2.9 ms
-[2026-12-26 12:41:37 +0300] SENTINEL stopped; health endpoint is not responding.
-[2026-12-26 12:41:46 +0300] SENTINEL start requested.
-[2026-12-26 12:42:02 +0300] ERROR: SENTINEL did not answer the startup health check.
-[2026-12-26 12:42:02 +0300] SENTINEL stop requested.
-info: Microsoft.Hosting.Lifetime[14]
-      Now listening on: http://[::]:8080
-info: Microsoft.Hosting.Lifetime[0]
-      Application started. Press Ctrl+C to shut down.
-info: Microsoft.Hosting.Lifetime[0]
-      Hosting environment: Production
-info: Microsoft.Hosting.Lifetime[0]
-      Content root path: /opt/sentinel
-info: Sentinel.Api[0]
-      SENTINEL started. Node=SENTINEL; HttpPort=8080; Environment=Production; DataDirectory=/root/.local/share/SENTINEL
-info: Microsoft.Hosting.Lifetime[0]
-      Application is shutting down...
-info: Sentinel.Api[0]
-      SENTINEL stopping. Node=SENTINEL; Port=8080
-[2026-12-26 12:42:05 +0300] SENTINEL stopped; health endpoint is not responding.
-info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
-      Executing endpoint 'HTTP: GET /health'
-info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
-      Setting HTTP status code 200.
-info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
-      Writing value of type '<>f__AnonymousType2`7' as Json.
-info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
-      Executed endpoint 'HTTP: GET /health'
-info: Sentinel.Api[0]
-      HTTP GET /health responded 200 in 193.5 ms
-[2026-12-26 12:42:12 +0300] SENTINEL start requested.
-info: Microsoft.Hosting.Lifetime[14]
-      Now listening on: http://[::]:8080
-info: Microsoft.Hosting.Lifetime[0]
-      Application started. Press Ctrl+C to shut down.
-info: Microsoft.Hosting.Lifetime[0]
-      Hosting environment: Production
-info: Microsoft.Hosting.Lifetime[0]
-      Content root path: /opt/sentinel
-info: Sentinel.Api[0]
-      SENTINEL started. Node=SENTINEL; HttpPort=8080; Environment=Production; DataDirectory=/root/.local/share/SENTINEL
-[2026-12-26 12:42:30 +0300] ERROR: SENTINEL did not answer the startup health check.
-
-[SCRIPT EXIT CODE] 1
+[SCRIPT EXIT CODE] 0
