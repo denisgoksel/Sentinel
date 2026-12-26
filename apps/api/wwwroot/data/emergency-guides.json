@@ -1948,6 +1948,62 @@
           ]
         }
       ]
+    },
+    {
+      "id": "anafilaksi-ciddi-alerjik-reaksiyon",
+      "title": "Anafilaksi: Ciddi Alerjik Reaksiyonda Acil İlk Yardım",
+      "summary": "Hızla gelişen ciddi alerjik reaksiyonu tanıma, adrenalin oto-enjektörüne destek ve 112 çağrısı.",
+      "category": "İlk Yardım",
+      "icon": "⚠️",
+      "readingMinutes": 5,
+      "sourceName": "ERC 2025 First Aid Guidelines; Resuscitation Council UK — Emergency Treatment of Anaphylaxis",
+      "sourcePublishedAt": "2026-12-26",
+      "reviewStatus": "ERC 2025 ve Resuscitation Council UK kaynaklarıyla hazırlanmış editoryal ilk yardım rehberi taslağı; alerji/immünoloji uzmanı incelemesi bekliyor.",
+      "sections": [
+        {
+          "heading": "ŞİMDİ OLUYORSA — Anafilaksiyi düşün ve 112'yi ara",
+          "callout": "Boğaz/dil şişmesi, nefes darlığı, hırıltı, bayılma veya hızla kötüleşme varsa anafilaksi olabilir. Deride döküntü olmaması anafilaksiyi dışlamaz.",
+          "bullets": [
+            "Bilinen alerjen teması sonrası ani nefes alma güçlüğü, boğazda sıkışma, dil/dudak şişmesi, bayılma veya dolaşım bozukluğu gelişirse hemen 112'yi ara.",
+            "Yaygın kurdeşen/kızarıklıkla birlikte kusma, karın ağrısı, solunum veya dolaşım belirtileri varsa ciddi reaksiyon kabul et.",
+            "Kişinin kendisine reçete edilmiş adrenalin oto-enjektörü varsa, cihaz talimatına ve kişisel acil eylem planına göre hemen uyluğun dış-orta bölümüne uygulamasına yardım et.",
+            "Adrenalin uygulamasından sonra belirtiler düzelmiş görünse bile ambulans değerlendirmesi gerekir; kişiyi yalnız bırakma."
+          ]
+        },
+        {
+          "heading": "Güvenli pozisyon ve izlem",
+          "bullets": [
+            "Kişiyi ayağa kaldırma veya yürütme. Genellikle sırtüstü yatırıp bacaklarını yükseltmek uygundur; nefes almakta çok zorlanıyorsa bacakları uzatılmış oturur pozisyonu tercih edilebilir.",
+            "Kusma veya bilinç azalması varsa, normal solunum sürüyorsa hava yolunu korumak için yan pozisyon ver; hamile kişiyi sol yanına yatır.",
+            "Solunum ve bilinci sürekli izle. Normal solunum yoksa temel yaşam desteği/CPR rehberini ve 112 çağrı görevlisinin talimatını uygula.",
+            "Kişinin alerji kartını, bilinen tetikleyiciyi, oto-enjektörün uygulandığı saati ve belirtileri sağlık ekibine bildir."
+          ]
+        },
+        {
+          "heading": "İkinci adrenalin oto-enjektörü",
+          "bullets": [
+            "Belirtiler sürüyor veya kötüleşiyorsa ikinci oto-enjektör yalnızca kişinin reçeteli acil eylem planı ve cihaz talimatı doğrultusunda, uygun süre aralığıyla uygulanır.",
+            "Cihazın marka/model talimatları farklı olabilir; eğitim almadan farklı bir enjektörün kullanımını tahmin etme.",
+            "Antihistaminik veya astım inhaleri adrenalinin yerine geçmez ve 112 çağrısını geciktirmemelidir."
+          ]
+        },
+        {
+          "heading": "Yapma",
+          "bullets": [
+            "Kişiyi ayağa kaldırma, yürütme veya aniden oturtup kaldırma.",
+            "Ağızdan yiyecek, içecek veya hap verme; özellikle boğaz şişmesi/yutma güçlüğü varsa.",
+            "Sadece döküntü olup olmadığını kontrol ederek karar verme; ciddi anafilaksi deri bulgusu olmadan da gelişebilir.",
+            "Adrenalin yerine yalnızca antihistaminik, kortizon veya inhaler kullanma."
+          ]
+        },
+        {
+          "heading": "Kaynak ve sınırlar",
+          "paragraphs": [
+            "Bu rehber ERC 2025 First Aid Guidelines ve Resuscitation Council UK anafilaksi acil tedavi ilkelerine dayalı olarak hazırlanmıştır. Adrenalin oto-enjektörünün cihaz talimatı ve kişiye ait yazılı acil eylem planı önceliklidir.",
+            "Bu metin tanı veya reçete yerine geçmez. Anafilaksi şüphesinde gecikmeden 112'yi ara ve acil sağlık ekibi tarafından değerlendiril."
+          ]
+        }
+      ]
     }
   ]
 }
