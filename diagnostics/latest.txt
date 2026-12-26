@@ -1,3 +1,51 @@
+0/5 - LG V20 icin SENTINEL baslaticisi guncelleniyor...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100   7325 100   7325   0      0  28101      0                              0100   7325 100   7325   0      0  28083      0                              0100   7325 100   7325   0      0  28072      0                              0
 Baslatici guncellendi: log rotasyonu ve sentinel logs komutu etkin.
+[GitHub raporu] BASARILI: https://github.com/denisgoksel/Sentinel/blob/main/diagnostics/latest.txt
+1/5 - Yeni surum indiriliyor ve SENTINEL calisirken derleniyor...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0100 12980    0 12980    0     0   1190      0 --:--:--  0:00:10 --:--:--  2644100  159k    0  159k    0     0  14799      0 --:--:--  0:00:11 --:--:-- 40477
+Release derlemesi yapiliyor...
+  Determining projects to restore...
+  Restored /opt/sentinel/.staging-20261226131525-8349/src/Sentinel.Api.csproj (in 10.06 sec).
+  Sentinel.Api -> /opt/sentinel/.staging-20261226131525-8349/src/bin/Release/net10.0/Sentinel.Api.dll
+  Sentinel.Api -> /opt/sentinel/.staging-20261226131525-8349/bin/
+Derleme basarili. Mevcut servis henuz durdurulmadi.
+
+2/5 - Mevcut SENTINEL durduruluyor...
+Kiwix durduruluyor...
+Kiwix durduruldu.
+Termux uzerinden SENTINEL surecleri durduruluyor...
+Bulunan PID'ler: 6710
+SENTINEL durduruldu; HTTP portu yanit vermiyor.
+
+3/5 - Yeni surum yedekli sekilde devreye aliniyor...
+Yeni dosyalar yerlestirildi. Yedek: /opt/sentinel/.backup-20261226131525-8349
+
+4/5 - SENTINEL yeniden baslatiliyor ve HTTP kontrol ediliyor...
+Kiwix kontrol ediliyor ve baslatiliyor...
+Kiwix hazir: port 8081.
+SENTINEL baslatiliyor...
+SENTINEL HTTP olarak dogrulandi.
+Port: 8080
+Yerel: http://127.0.0.1:8080
+Log: /data/data/com.termux/files/home/.sentinel-proot.log
+Kiwix: calisiyor (port 8081)
+
+5/6 - Termux test betigi de guncelleniyor...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100   6999 100   6999   0      0  14271      0                              0100   6999 100   6999   0      0  14268      0                              0100   6999 100   6999   0      0  14263      0                              0
+test-com.sh guncellendi: /data/data/com.termux/files/home/test-com.sh
+
+Guncelleme basarili.
+Yedek Debian icinde korunuyor: /opt/sentinel/.backup-20261226131525-8349
+{"status":"ok","application":"SENTINEL","version":"0.1.0","node":"SENTINEL","scheme":"http","port":8080,"utc":"2026-12-26T10:24:36.3972654+00:00"}
+SENTINEL calisiyor (HTTP OK), port 8080.
+Kiwix calisiyor, port 8081.
 
 [SCRIPT EXIT CODE] 0
