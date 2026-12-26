@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "language": "tr-TR",
   "bundleTitle": "SENTINEL Acil Durum Rehberleri",
-  "bundleUpdatedAt": "2026-12-24",
+  "bundleUpdatedAt": "2026-12-26",
   "editorialNote": "Bu paket kriz anında adım adım başvuru için hazırlanmış çevrimdışı saha rehberi taslağıdır. İçerikler sağlık/afet uzmanı incelemesi bekler; sertifikalı eğitim, profesyonel müdahale ve olay yerindeki yetkili talimatlarının yerine geçmez. Önce olay yeri güvenliği, ardından acil yardım çağrısı ve yalnızca güvenli/öğrenilmiş müdahaleler.",
   "guides": [
     {
@@ -1316,6 +1316,96 @@
           "heading": "Önleme",
           "paragraphs": [
             "Çocukları su kenarında kol mesafesinde tut; tekne/kano kullanırken can yeleği giy; cankurtaran bulunan alanlarda yüz; alkol/uyuşturucu etkisinde yüzme veya tekne kullanma."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acik-alanda-barinma-isinma-yon-bulma",
+      "title": "Afet Sonrası Açık Alanda Hayatta Kalma: Barınma, Isınma ve Yön Bulma",
+      "summary": "Güvenli geçici barınak, soğuktan korunma, su ve yiyecek seçimi, kamp hijyeni ve yardım işaretleri.",
+      "category": "Afet Sonrası Yaşam",
+      "icon": "🏕️",
+      "readingMinutes": 7,
+      "sourceName": "AFAD — Güvenli Yaşam ve Afet Hazırlığı; WHO — Drinking-water Quality; SENTINEL editoryal derlemesi",
+      "sourcePublishedAt": "2026-12-26",
+      "reviewStatus": "Editoryal saha rehberi taslağı; afet uzmanı incelemesi bekliyor. Uygulamalı eğitim ve resmî talimatların yerine geçmez.",
+      "sections": [
+        {
+          "heading": "Önce kalmak mı, hareket etmek mi?",
+          "callout": "Bulunduğun yer güvenliyse ve yardımın seni bulması mümkünse gereksiz yere yola çıkma. Kaybolma veya yaralanma riskini artırma.",
+          "bullets": [
+            "Yangın, sel, heyelan, artçı deprem, kimyasal yayılım veya başka yakın tehlike varsa güvenli tahliye yönünü kullan ve resmî uyarıları izle.",
+            "Güvenli bir noktadaysan konumunu, kişi sayısını, ihtiyaçlarını ve sağlık durumunu 112'ye veya yetkililere bildir; telefon pilini koru.",
+            "Yürümek zorundaysan gideceğin yeri ve güzergâhı bir kâğıda yazıp geride bırak; mümkünse gündüz, bilinen ve güvenli güzergâhtan ilerle.",
+            "Tek başına bilinmeyen araziye, enkaza, tünele, dere yatağına veya dik yamaçlara girme."
+          ]
+        },
+        {
+          "heading": "Geçici barınak için güvenli yer seçimi",
+          "bullets": [
+            "Hasarlı binalardan, çatlak duvarlardan, devrilebilecek ağaç ve direklerden, kaya düşmesi/heyelan yamaçlarından, dere yataklarından ve taşkın izlerinden uzak dur.",
+            "Su birikme ihtimali olan çukur alan yerine zemini nispeten yüksek, drenajı iyi ve rüzgârdan korunabilen bir yer seç.",
+            "Çadırı veya brandayı enerji hatlarının, araç trafiğinin, yangın alanının ve kurtarma ekiplerinin çalışma güzergâhının yakınına kurma.",
+            "Barınağın çıkışını açık tut; üzerine kar, dal veya başka yük birikebilecek yapıların altında kalma."
+          ]
+        },
+        {
+          "heading": "Isı kaybını azalt",
+          "bullets": [
+            "Önce yerden yalıtım sağla: kuru mat, battaniye veya uygun yalıtım malzemesi kullan. Doğrudan soğuk ve ıslak zeminde yatma.",
+            "Kat kat, kuru giysi giy; başını, boynunu, ellerini ve ayaklarını koru. Islanan giysiyi güvenli koşulda kuru giysiyle değiştir.",
+            "Rüzgâr ve yağmurdan korun; terletecek kadar aşırı giyinmekten kaçın. Islak kalmak ısı kaybını artırır.",
+            "Titreme, beceriksizlik, peltek konuşma veya kafa karışıklığı hipotermi belirtisi olabilir. Kişiyi kuru ve korunaklı yere al, nazikçe ısıt ve acil yardım iste.",
+            "Bilinç bulanıklığı veya yutma güçlüğü olan kişiye yiyecek/içecek verme. Alkol verme; kol ve bacakları sertçe ovalama."
+          ]
+        },
+        {
+          "heading": "Ateş, ocak ve karbonmonoksit güvenliği",
+          "callout": "Çadır, araç, kapalı oda, karavan veya yarı kapalı alanda mangal, kömür, kamp ocağı ya da jeneratör çalıştırma. Karbonmonoksit kokusuzdur ve ölümcül olabilir.",
+          "bullets": [
+            "Ateş yakmak zorunlu değilse yakma; yerel yangın yasağı, rüzgâr, kuru ot ve orman yangını riski varsa kesinlikle ateş yakma.",
+            "Ateş gerekiyorsa yalnızca izin verilen, açık ve çevresi yanıcı maddelerden arındırılmış alanda; güvenli mesafe ve söndürme imkânı varken kullan.",
+            "Ateşi, közleri ve sıcak külleri tamamen söndürmeden alanı terk etme. Toprağa gömmek veya üzerini örtmek tek başına söndüğünü kanıtlamaz.",
+            "Jeneratörü yalnızca açık havada, kapı/pencere ve hava girişlerinden uzakta, üretici talimatına göre çalıştır; egzozu asla kapalı alana yöneltme."
+          ]
+        },
+        {
+          "heading": "Su ve yiyecek konusunda güvenli karar",
+          "bullets": [
+            "Öncelik kapalı, etiketi ve kapağı sağlam içme suyu ile güvenilir paketli gıdadır. Kaynağı bilinmeyen suyu berrak göründüğü için güvenli sayma.",
+            "Yetkililer kaynatmayı öneriyorsa suyu fokurdayan kaynama noktasına getir; kimyasal veya yakıtla kirlenmiş suyu kaynatmak güvenli hâle getirmez.",
+            "Dezenfeksiyon tableti veya ürünü kullanacaksan yalnızca ürün etiketindeki su miktarı ve bekleme süresini uygula. Ev tipi kimyasallar için tahminî damla hesabı yapma ve kimyasalları karıştırma.",
+            "Şişmiş, sızdıran, paslanmış veya kapağı gevşemiş konserveyi; sel suyu veya kimyasalla temas etmiş yiyeceği tüketme.",
+            "Yabani mantar, bitki, meyve, midye veya tanımadığın hayvanı yemeye çalışma. Görünüş, koku veya küçük bir tadım güvenli olduğunu göstermez.",
+            "Avlanma, tuzak kurma veya doğadan yiyecek toplama yerine güvenli stokları ve resmî yardım noktalarını kullan."
+          ]
+        },
+        {
+          "heading": "Kamp hijyeni ve atık yönetimi",
+          "bullets": [
+            "İçme suyu ve yemek hazırlama alanını tuvalet, çöp, hayvan dışkısı ve kirli su akışından ayrı tut.",
+            "Tuvalet ve atık alanını su kaynağından uzağa, mümkünse suyun akış yönünün aşağısına ve kamp yaşam alanından ayrı bir noktaya yerleştir; yerel sağlık/AFAD talimatına uy.",
+            "Tuvalet sonrası, yemek hazırlamadan önce ve yemekten sonra ellerini sabun ve güvenli suyla yıka; su yoksa uygun el antiseptiği kullan.",
+            "Atıkları kapalı poşet veya kapta biriktir; açıkta bırakma, suya veya dere yatağına dökme, yakma.",
+            "Sel suyu, kanalizasyon veya kemirgen dışkısıyla temas sonrası el ve cilt temizliğine dikkat et; yara ve enfeksiyon belirtilerinde sağlık desteği al."
+          ]
+        },
+        {
+          "heading": "Yön bulma ve yardım işareti",
+          "bullets": [
+            "Telefonun haritasını ve gerekli çevrimdışı haritaları önceden indir; pil tasarrufunu aç, ekran parlaklığını azalt ve gereksiz uygulamaları kapat.",
+            "Konumunu paylaşabiliyorsan tek kısa mesajda koordinat/adres, kişi sayısı, yaralanma ve ihtiyaç bilgisini gönder; şebeke zayıfsa SMS dene.",
+            "Düdükle üç kısa ses veya uluslararası SOS işareti gibi kolay fark edilen, tekrarlanabilir işaretler kullan; enerjini sürekli bağırarak tüketme.",
+            "Görünür ve güvenli bir yerde büyük SOS işareti oluştur; yardım ekiplerinin yaklaşma yolunu kapatma.",
+            "Güneş, yıldız, yosun veya kol saati yöntemleri kesin yön tayini sağlamaz. Emin değilsen tahminle bilinmeyen araziye yürüme."
+          ]
+        },
+        {
+          "heading": "Kaynak ve sınırlar",
+          "paragraphs": [
+            "Bu rehber, kullanıcının sağladığı Afet Sonrası Hayatta Kalma Rehberi'ndeki barınma, ısınma, su, hijyen, yön bulma ve aile güvenliği başlıkları esas alınarak; riskli veya doğrulanması güç doğaçlama uygulamalar çıkarılıp güvenli davranış ilkeleriyle yeniden düzenlenmiştir. AFAD'ın afet hazırlığı ve güvenli yaşam materyalleri ile WHO içme suyu güvenliği ilkeleri editoryal dayanak olarak kullanılmıştır.",
+            "Bu içerik profesyonel arama-kurtarma, sağlık hizmeti, ilk yardım eğitimi veya yetkili kurumların sahaya özel talimatlarının yerine geçmez. Acil durumda Türkiye'de 112'yi ara."
           ]
         }
       ]
