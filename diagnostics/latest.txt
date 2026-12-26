@@ -1,51 +1,37 @@
-0/5 - LG V20 icin SENTINEL baslaticisi guncelleniyor...
-  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-                                 Dload  Upload  Total   Spent   Left   Speed
-  0      0   0      0   0      0      0      0                              0100   7325 100   7325   0      0  26331      0                              0100   7325 100   7325   0      0  26258      0                              0100   7325 100   7325   0      0  26192      0                              0
-Baslatici guncellendi: log rotasyonu ve sentinel logs komutu etkin.
-[GitHub raporu] BASARILI: https://github.com/denisgoksel/Sentinel/blob/main/diagnostics/latest.txt
-1/5 - Yeni surum indiriliyor ve SENTINEL calisirken derleniyor...
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:10 --:--:--     0100 40957    0 40957    0     0   3610      0 --:--:--  0:00:11 --:--:--  8460100  155k    0  155k    0     0  13864      0 --:--:--  0:00:11 --:--:-- 40387
-Release derlemesi yapiliyor...
-  Determining projects to restore...
-  Restored /opt/sentinel/.staging-20261226124549-6228/src/Sentinel.Api.csproj (in 6.52 sec).
-  Sentinel.Api -> /opt/sentinel/.staging-20261226124549-6228/src/bin/Release/net10.0/Sentinel.Api.dll
-  Sentinel.Api -> /opt/sentinel/.staging-20261226124549-6228/bin/
-Derleme basarili. Mevcut servis henuz durdurulmadi.
+=== SENTINEL LG V20 KABUL / SMOKE TESTI ===
+Tarih: 2026-12-26 12:52:30 +03
 
-2/5 - Mevcut SENTINEL durduruluyor...
-Kiwix durduruluyor...
-Kiwix durduruldu.
-Termux uzerinden SENTINEL surecleri durduruluyor...
-Bulunan PID'ler: 5983
-SENTINEL durduruldu; HTTP portu yanit vermiyor.
-
-3/5 - Yeni surum yedekli sekilde devreye aliniyor...
-Yeni dosyalar yerlestirildi. Yedek: /opt/sentinel/.backup-20261226124549-6228
-
-4/5 - SENTINEL yeniden baslatiliyor ve HTTP kontrol ediliyor...
-Kiwix kontrol ediliyor ve baslatiliyor...
-Kiwix hazir: port 8081.
-SENTINEL baslatiliyor...
-SENTINEL HTTP olarak dogrulandi.
-Port: 8080
-Yerel: http://127.0.0.1:8080
-Log: /data/data/com.termux/files/home/.sentinel-proot.log
-Kiwix: calisiyor (port 8081)
-
-5/6 - Termux test betigi de guncelleniyor...
-  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-                                 Dload  Upload  Total   Spent   Left   Speed
-  0      0   0      0   0      0      0      0                              0100   6999 100   6999   0      0  18748      0                              0100   6999 100   6999   0      0  18671      0                              0100   6999 100   6999   0      0  18638      0                              0
-test-com.sh guncellendi: /data/data/com.termux/files/home/test-com.sh
-
-Guncelleme basarili.
-Yedek Debian icinde korunuyor: /opt/sentinel/.backup-20261226124549-6228
-{"status":"ok","application":"SENTINEL","version":"0.1.0","node":"SENTINEL","scheme":"http","port":8080,"utc":"2026-12-26T09:49:43.8982422+00:00"}
+[1] Termux servis durumu:
+{"status":"ok","application":"SENTINEL","version":"0.1.0","node":"SENTINEL","scheme":"http","port":8080,"utc":"2026-12-26T09:52:30.4096763+00:00"}
 SENTINEL calisiyor (HTTP OK), port 8080.
 Kiwix calisiyor, port 8081.
+
+[2] Debian HTTP kontrolleri:
+PASS | Health                             HTTP 200
+PASS | Dashboard                          HTTP 200
+PASS | Emergency page                     HTTP 200
+PASS | Emergency JSON                     HTTP 200
+       JSON OK: 38 rehber, benzersiz ID
+PASS | Wiki page                          HTTP 200
+PASS | Wiki search proxy                  HTTP 200
+       XML arama sonucu bulundu.
+PASS | Emergency API categories           HTTP 200
+
+[3] Kiwix dogrudan erisim:
+PASS | Kiwix HTTP 8081
+
+[4] Kritik dosyalar ve surecler:
+PASS | dashboard dosyasi
+PASS | emergency.html
+PASS | wiki.html
+u0_a247   6670     1  2 09:49 pts/0    00:00:05 /data/data/com.termux/files/usr/bin/proot --kill-on-exit --link2symlink --sysvipc --kernel-release=\Linux\localhost\6.17.0-PRoot-Distro\#1 SMP PREEMPT_DYNAMIC Fri, 10 Oct 2025 00:00:00 +0000\aarch64\localdomain\-1\ -L --change-id=0:0 --rootfs=. --cwd=/root --bind=/dev --bind=/proc --bind=/sys --bind=/dev/urandom:/dev/random --bind=/proc/self/fd/0:/dev/stdin --bind=/proc/self/fd/1:/dev/stdout --bind=/proc/self/fd/2:/dev/stderr --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sys_empty:/sys/fs/selinux --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/loadavg:/proc/loadavg --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sysctl_entry_cap_last_cap:/proc/sys/kernel/cap_last_cap --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sysctl_inotify_max_user_watches:/proc/sys/fs/inotify/max_user_watches --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sysctl_kernel_overflowuid:/proc/sys/kernel/overflowuid --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sysctl_kernel_overflowgid:/proc/sys/kernel/overflowgid --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/shm:/dev/shm --bind=/data/app --bind=/data/dalvik-cache --bind=/storage --bind=/data/data/com.termux/cache --bind=/data/data/com.termux/files/home --bind=/system --bind=/system/vendor --bind=/plat_property_contexts --bind=/data/data/com.termux/files/usr /bin/bash -c bash -lc 'BIN="$(find /opt/kiwix-tools -type f -name kiwix-serve -perm -111 -print -quit)"; ZIM="/opt/sentinel/data/kiwix/wikipedia_tr_all_maxi_2026-09.zim"; test -x "$BIN" && test -s "$ZIM" || exit 1; exec "$BIN" --port=8081 "$ZIM"'
+u0_a247   6682  6670  2 09:49 pts/0    00:00:04 /opt/kiwix-tools/kiwix-tools_linux-aarch64-4.0.0/kiwix-serve --port=8081 /opt/sentinel/data/kiwix/wikipedia_tr_all_maxi_2026-09.zim
+u0_a247   6702     1  7 09:49 pts/0    00:00:15 /data/data/com.termux/files/usr/bin/proot --kill-on-exit --link2symlink --sysvipc --kernel-release=\Linux\localhost\6.17.0-PRoot-Distro\#1 SMP PREEMPT_DYNAMIC Fri, 10 Oct 2025 00:00:00 +0000\aarch64\localdomain\-1\ -L --change-id=0:0 --rootfs=. --cwd=/root --bind=/dev --bind=/proc --bind=/sys --bind=/dev/urandom:/dev/random --bind=/proc/self/fd/0:/dev/stdin --bind=/proc/self/fd/1:/dev/stdout --bind=/proc/self/fd/2:/dev/stderr --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sys_empty:/sys/fs/selinux --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/loadavg:/proc/loadavg --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sysctl_entry_cap_last_cap:/proc/sys/kernel/cap_last_cap --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sysctl_inotify_max_user_watches:/proc/sys/fs/inotify/max_user_watches --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sysctl_kernel_overflowuid:/proc/sys/kernel/overflowuid --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sysctl_kernel_overflowgid:/proc/sys/kernel/overflowgid --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/shm:/dev/shm --bind=/data/app --bind=/data/dalvik-cache --bind=/storage --bind=/data/data/com.termux/cache --bind=/data/data/com.termux/files/home --bind=/system --bind=/system/vendor --bind=/plat_property_contexts --bind=/data/data/com.termux/files/usr /bin/bash -c bash -lc 'cd /opt/sentinel && exec /opt/dotnet/dotnet /opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll'
+u0_a247   6710  6702 11 09:49 pts/0    00:00:22 /opt/dotnet/dotnet /opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll
+
+OZET: PASS=8 FAIL=0
+
+=== CİHAZ TESTI TAMAMLANDI ===
+Bu betik salt-okunur kontroller yapti; servis, veritabani ve dosyalar degistirilmedi.
 
 [SCRIPT EXIT CODE] 0
