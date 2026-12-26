@@ -4,7 +4,7 @@
 
 - Veri: `apps/api/wwwroot/data/emergency-guides.json`
 - Arayüz: `apps/api/wwwroot/emergency.html`
-- Rehber sayısı: 25
+- Rehber sayısı: 26
 - Dil: Türkçe
 - Dağıtım: ASP.NET Core `wwwroot` içindeki statik JSON. İçerikler yerel SENTINEL sunucusundan okunur; rehberleri açmak ve aramak için internet gerekmez.
 - Kullanıcı arayüzünde kaynak URL'si gösterilmez. Kaynak adları editoryal izleme amacıyla pakette tutulur.
@@ -21,7 +21,7 @@ Kritik rehberler tek paragraf bilgi kartı olarak değil, olay anında başvurul
 6. Çocuk/bebek ve özel durum farkları.
 7. Yardım gelene kadar izlem, teslim ve olay sonrası güvenlik.
 
-İlk genişletme dalgasında 6 kritik rehber ayrıntılı saha akışına dönüştürüldü: genel ilk yardım/ABCDE, ciddi kanama-kırık-yanık, yetişkin CPR/AED, hava yolu tıkanması, zehirlenme ve suda boğulma. Suda boğulma, yiyecek/yabancı cisimle hava yolu tıkanmasından ayrı bir konu olarak eklendi.
+İlk genişletme dalgasında 6 kritik rehber ayrıntılı saha akışına dönüştürüldü: genel ilk yardım/ABCDE, ciddi kanama-kırık-yanık, yetişkin CPR/AED, hava yolu tıkanması, zehirlenme ve suda boğulma. Suda boğulma, yiyecek/yabancı cisimle hava yolu tıkanmasından ayrı bir konu olarak eklendi. Kullanıcının sağladığı 11 sayfalık *Afet Sonrası Hayatta Kalma Rehberi* incelenerek açık alanda barınma, ısınma, kamp hijyeni, yön bulma ve güvenli yiyecek kararlarını kapsayan 26. rehber eklendi.
 
 ## İçerik güvenliği ve sınırlar
 
@@ -30,12 +30,14 @@ Bu paket bir **çevrimdışı acil durum saha rehberi taslağıdır**; klinik ol
 - Önce olay yeri güvenliği: kurtarıcıyı ikinci yaralı hâline getirecek müdahale yapılmaz.
 - Yaşamı tehdit eden durumda acil yardım çağrısı geciktirilmez.
 - Bilinmeyen ilaç dozu, kimyasal karışım, kusturma veya tehlikeli kurtarma manevrası önerilmez.
+- Kaynağı belirsiz su için tahminî ev tipi dezenfektan dozu verilmez; ürün etiketi ve yetkili kurum talimatı izlenir.
+- Yabani bitki/mantar toplama, doğaçlama av tuzakları ve kapalı alanda ateş/ocak kullanımı teşvik edilmez.
 - Yerel yetkili kurumların güncel tahliye, yangın, su güvenliği ve afet talimatları bu genel rehberlerin üzerindedir.
 - Uzman incelemesi tamamlanmadan "uzman onaylı" olarak sunulmaz.
 
 ## Kaynak ve editoryal temel
 
-İlk yardımın güncel bölümlerinde European Resuscitation Council 2025 First Aid ve Adult Basic Life Support kılavuzları; Türkiye'deki uygulama başlıklarında Millî Eğitim Bakanlığı İlk Yardım portalı ve Türk Kızılay ilk yardım materyalleri editoryal temel olarak kullanılır. Deprem/afet içeriklerinde AFAD ve ilgili kamu kurumlarının rehberleri esas alınır. Kaynak URL'leri kullanıcı arayüzünde gösterilmez.
+İlk yardımın güncel bölümlerinde European Resuscitation Council 2025 First Aid ve Adult Basic Life Support kılavuzları; Türkiye'deki uygulama başlıklarında Millî Eğitim Bakanlığı İlk Yardım portalı ve Türk Kızılay ilk yardım materyalleri editoryal temel olarak kullanılır. Deprem/afet içeriklerinde AFAD ve ilgili kamu kurumlarının rehberleri esas alınır. Su güvenliği ve sanitasyon bölümlerinde WHO içme suyu kalitesi ve afet sonrası halk sağlığı ilkeleri dikkate alınır. Kullanıcı tarafından sağlanan saha rehberi, yeni açık alan rehberinin konu kapsamını belirlemek için kullanılmış; riskli veya doğrulanmamış uygulamalar doğrudan kopyalanmamıştır. Kaynak URL'leri kullanıcı arayüzünde gösterilmez.
 
 ## Mobil arayüz
 
