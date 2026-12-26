@@ -2068,6 +2068,85 @@
           ]
         }
       ]
+    },
+    {
+      "id": "gebelik-dogum-lohusalik-afet",
+      "title": "Afette Gebelik, Beklenmedik Doğum ve Lohusalık",
+      "summary": "Gebelikte acil uyarılar, doğumun beklenmedik başlaması, anne ve yenidoğan için profesyonel yardım gelene kadar güvenli destek.",
+      "category": "Afet Sonrası Yaşam",
+      "icon": "🤰",
+      "readingMinutes": 7,
+      "sourceName": "WHO — Safe Childbirth Checklist; WHO — Postnatal Care; UNFPA — Maternal Health and Emergency Obstetric Care",
+      "sourcePublishedAt": "2026-12-26",
+      "reviewStatus": "WHO ve UNFPA kaynaklarıyla hazırlanmış editoryal rehber taslağı; kadın doğum, ebe ve yenidoğan uzmanı incelemesi bekliyor.",
+      "sections": [
+        {
+          "heading": "Afet öncesi gebelik hazırlığı",
+          "bullets": [
+            "Gebelik haftasını, tahmini doğum tarihini, takip eden sağlık kuruluşunu, doktor/ebenin iletişimini ve varsa riskli gebelik durumlarını yazılı taşı.",
+            "Gebelik takip kartı, ultrason/laboratuvar özetleri, kan grubu bilgisi, ilaç ve alerji listesini su geçirmez dosyada sakla.",
+            "Doğum için hangi hastaneye gidileceğini, alternatif hastaneyi, ulaşım yolunu ve yanında kimin olacağını önceden planla.",
+            "Düzenli kullanılan ilaçları kendi kendine kesme veya değiştirme; afet çantasında kişisel tedavi planını ve gerekli ilaçları bulundur.",
+            "Tahliye veya hastane erişimi kesintisi varsa erken dönemde sağlık kuruluşu/112 ile bağlantı kur; doğum sancısı başlayana kadar bekleme."
+          ]
+        },
+        {
+          "heading": "Gebelikte acil uyarılar",
+          "callout": "Gebelikte kanama, şiddetli karın ağrısı, nöbet, şiddetli baş ağrısı/görme bozukluğu veya bebeğin hareketlerinde belirgin azalma acil değerlendirme gerektirir.",
+          "bullets": [
+            "Vajinal kanama, su gelmesi, şiddetli veya sürekli karın ağrısı, ateş ya da ciddi halsizlik varsa hemen sağlık kuruluşuna başvur.",
+            "Şiddetli baş ağrısı, bulanık görme/ışık çakmaları, yüzde veya ellerde ani şişme, nöbet ya da nefes darlığında 112'yi ara.",
+            "Bebeğin alışılmış hareketlerinde azalma veya durma fark edilirse bekleme; doğum birimini hemen ara veya acil değerlendirmeye git.",
+            "Düşme, trafik kazası veya karına darbe sonrası belirti olmasa bile gebelik ekibinden acil değerlendirme iste."
+          ]
+        },
+        {
+          "heading": "Doğum başladığını düşündüren belirtiler",
+          "bullets": [
+            "Düzenli aralıklarla gelen ve giderek sıklaşan/güçlenen kasılmalar, su gelmesi veya doğum hissi varsa doğum birimi/112 ile iletişime geç.",
+            "Vajinal kanama, şiddetli sürekli ağrı, nöbet, bayılma, nefes darlığı veya bebeğin hemen doğacak gibi olması durumunda 112'yi ara.",
+            "Mümkünse doğum yapan kişiyi yalnız bırakma; kapıyı açabilecek, ambulansı yönlendirebilecek ve telefonla yardım alabilecek bir kişi görevlendir.",
+            "Gebelik kayıtlarını, ilaçları ve çantayı hazırla; ancak ambulans çağrısını veya tıbbi yardımı eşya toplamak için geciktirme."
+          ]
+        },
+        {
+          "heading": "Bebek gelmek üzereyse ve profesyonel yardım henüz ulaşmadıysa",
+          "callout": "Bu bölüm doğum yaptırma eğitimi değildir. 112 çağrı görevlisinin yönlendirmesi önceliklidir. Bebeği çekme, plasentayı çıkarmaya çalışma ve vajina içine müdahale etme.",
+          "bullets": [
+            "112'yi hoparlöre al ve çağrı görevlisinin adımlarını izle. Mümkünse temiz, kuru ve sıcak bir alanda bekleyin.",
+            "Doğum kendiliğinden ilerliyorsa kişiyi rahat ve güvenli pozisyonda tut; bebeğin çıkışını zorlamayın veya çekmeyin.",
+            "Bebek doğarsa hemen temiz, kuru bir bezle nazikçe kurula; başı ve vücudu sıcak tut, mümkünse annenin çıplak göğsüne ten tene yerleştirip ikisini de ört.",
+            "Bebeğin nefes alıp almadığını ve tepki verip vermediğini gözle; solumuyorsa/normal nefes almıyorsa bunu 112 görevlisine hemen bildir ve onun yönlendirmesini uygula.",
+            "Göbek kordonunu çekme, kesme veya bağlama; plasentayı çekerek çıkarmaya çalışma. Bunları sağlık ekibine bırak.",
+            "Anne ve bebeği sıcak tut, gereksiz kalabalığı uzaklaştır ve ambulans ekibinin gelişine kadar yanlarında kal."
+          ]
+        },
+        {
+          "heading": "Doğum sonrası anne için tehlike işaretleri",
+          "bullets": [
+            "Yoğun veya giderek artan vajinal kanama, büyük pıhtılar, bayılma, soğuk terleme veya belirgin güçsüzlükte 112'yi ara.",
+            "Nöbet, şiddetli baş ağrısı/görme bozukluğu, nefes darlığı, göğüs ağrısı, yüksek ateş veya şiddetli karın ağrısı acil değerlendirme gerektirir.",
+            "Kötü kokulu akıntı, yara yerinde artan kızarıklık/akıntı, idrar yaparken şiddetli ağrı veya kendini ağır hasta hissetme durumunda sağlık kuruluşuna başvur.",
+            "Doğumdan sonraki ilk 24 saatte anne ve bebeğin sağlık çalışanı tarafından değerlendirilmesi gerekir; taburculuk/evde doğum sonrası takip randevularını aksatma."
+          ]
+        },
+        {
+          "heading": "Yenidoğan için ilk güvenlik adımları",
+          "bullets": [
+            "Bebeği kurula, başını ve vücudunu sıcak tut; güvenliyse anneyle ten tene teması sürdür.",
+            "Bebek nefes almakta zorlanıyorsa, morarıyorsa, gevşek/tepkisizse, nöbet geçiriyorsa veya beslenemiyorsa acil sağlık yardımı al.",
+            "Bebeği güvenli uyku için sırtüstü, düz ve sert bir yüzeye yatır; yüzünü kapatan örtü ve yastık kullanma.",
+            "Emzirme veya beslenme konusunda sağlık çalışanından destek al; bebek iyi emmiyor, hızlı/zor nefes alıyor veya ateş/soğukluk gösteriyorsa gecikmeden değerlendirme iste."
+          ]
+        },
+        {
+          "heading": "Kaynak ve sınırlar",
+          "paragraphs": [
+            "Bu rehber WHO Safe Childbirth Checklist, WHO doğum sonrası bakım önerileri ve UNFPA anne sağlığı/acil obstetrik bakım kaynaklarından derlenmiştir. Kaynaklar doğum komplikasyonlarının öngörülemez olabileceğini, eğitimli doğum desteği ve acil obstetrik merkeze hızlı erişimin önemini vurgular.",
+            "Evde doğum yaptırma, göbek kordonu kesme, plasenta çıkarma, kanama tedavisi, ilaç uygulama veya yenidoğan resüsitasyonu için eğitim/klinik protokol sağlamaz. Türkiye'de acil durumda 112'yi ara."
+          ]
+        }
+      ]
     }
   ]
 }
