@@ -4,7 +4,7 @@
 
 - Veri: `apps/api/wwwroot/data/emergency-guides.json`
 - Arayüz: `apps/api/wwwroot/emergency.html`
-- Rehber sayısı: 35
+- Rehber sayısı: 36
 - Dil: Türkçe
 - Dağıtım: ASP.NET Core `wwwroot` içindeki statik JSON. İçerikler yerel SENTINEL sunucusundan okunur; rehberleri açmak ve aramak için internet gerekmez.
 - Kullanıcı arayüzünde kaynak URL'si gösterilmez. Kaynak adları editoryal izleme amacıyla pakette tutulur.
