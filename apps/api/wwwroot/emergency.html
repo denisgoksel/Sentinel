@@ -50,7 +50,7 @@ function search(q){
  $('subtitle').textContent=rows.length+' rehber · Kaynak bilgileri her rehberin içinde';
  if(!rows.length){$('items').innerHTML='<div class="empty">Bu aramayla eşleşen rehber bulunamadı. Farklı bir kelime deneyebilirsin.</div>';return}
  $('items').innerHTML=rows.map(function(g){
-  return '<button class="item" type="button" data-id="'+esc(g.id)+'"><h3>'+esc(g.title)+'</h3><p>'+esc(g.summary)+'</p><div class="meta">'+esc(g.category)+' · Yaklaşık '+esc(g.readingMinutes)+' dk okuma · '+esc(g.sourceName)+'</div></button>';
+  return '<button class="item" type="button" data-id="'+esc(g.id)+'"><h3>'+esc(g.title)+'</h3><p>'+esc(g.summary)+'</p><div class="meta">'+esc(g.category)+' · Yaklaşık '+esc(g.readingMinutes)+' dk okuma</div></button>';
  }).join('');
  document.querySelectorAll('[data-id]').forEach(function(b){b.addEventListener('click',function(){detail(b.dataset.id)})});
 }
@@ -67,7 +67,7 @@ function detail(id){
  d.innerHTML='<button id="close" type="button">← Rehberlere dön</button>'+
   '<div class="detail-meta">'+esc(g.category)+' · '+esc(g.readingMinutes)+' dk okuma · Paket güncellemesi: '+esc(bundleUpdatedAt||'Tarih belirtilmemiş')+'</div>'+
   '<h2>'+esc(g.title)+'</h2><p class="lead">'+esc(g.summary)+'</p>'+sections+
-  '<div class="source-box"><strong>Güvenlik notu</strong><p>Bu rehber genel güvenlik ve ilk yardım bilgilendirmesidir; klinik uzman onayı veya uygulamalı eğitim yerine geçmez.</p><p>'+esc(g.reviewStatus||'Uzman inceleme durumu belirtilmemiş.')+'</p><p>Olay yerindeki tehlikeler ve yetkili ekiplerin güncel talimatları her zaman önceliklidir.</p></div>';
+  '<div class="source-box"><strong>Kaynak ve güvenlik notu</strong><p>Kaynak temeli: '+esc(g.sourceName||'Kaynak bilgisi belirtilmemiş.')+'</p><p>Bu rehber genel güvenlik ve ilk yardım bilgilendirmesidir; klinik uzman onayı veya uygulamalı eğitim yerine geçmez.</p><p>'+esc(g.reviewStatus||'Uzman inceleme durumu belirtilmemiş.')+'</p><p>Olay yerindeki tehlikeler ve yetkili ekiplerin güncel talimatları her zaman önceliklidir.</p></div>';
  d.hidden=false;$('close').onclick=function(){d.hidden=true;$('items').scrollIntoView({behavior:'smooth',block:'start'})};
  d.scrollIntoView({behavior:'smooth',block:'start'});
 }
