@@ -104,8 +104,9 @@ case "$ACTION" in
     echo "SENTINEL baslatiliyor..."
     nohup proot-distro login debian -- bash -lc 'cd /opt/sentinel && exec /opt/dotnet/dotnet /opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll' </dev/null >>"$LOG_FILE" 2>&1 &
     echo $! > "$PID_FILE"
-    for i in $(seq 1 15); do
-      if curl -fsS --max-time 2 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
+    # LG V20 / PRoot ilk acilista yavas olabilir; 15 saniye erken timeout uretiyordu.
+    for i in $(seq 1 75); do
+      if curl -fsS --max-time 3 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
         write_log "SENTINEL startup confirmed by HTTP health check."
         echo "SENTINEL HTTP olarak dogrulandi."
         echo "Port: $PORT"
@@ -120,7 +121,7 @@ case "$ACTION" in
       fi
       sleep 1
     done
-    write_log "ERROR: SENTINEL did not answer the startup health check."
+    write_log "ERROR: SENTINEL did not answer the startup health check within 75 seconds."
     echo "SENTINEL HTTP yaniti vermedi. Log:"
     tail -60 "$LOG_FILE" || true
     exit 1
