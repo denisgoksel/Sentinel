@@ -4,7 +4,7 @@
 
 - Veri: `apps/api/wwwroot/data/emergency-guides.json`
 - Arayüz: `apps/api/wwwroot/emergency.html`
-- Rehber sayısı: 26
+- Rehber sayısı: 27
 - Dil: Türkçe
 - Dağıtım: ASP.NET Core `wwwroot` içindeki statik JSON. İçerikler yerel SENTINEL sunucusundan okunur; rehberleri açmak ve aramak için internet gerekmez.
 - Kullanıcı arayüzünde kaynak URL'si gösterilmez. Kaynak adları editoryal izleme amacıyla pakette tutulur.
@@ -25,7 +25,7 @@ Kritik rehberler tek paragraf bilgi kartı olarak değil, olay anında başvurul
 
 ## İçerik güvenliği ve sınırlar
 
-Bu paket bir **çevrimdışı acil durum saha rehberi taslağıdır**; klinik olarak uzman onayından geçmiş tıbbi protokol veya sertifikalı ilk yardım eğitimi değildir. CPR, AED/OED, bebek ilk yardımı, turnike, boğulma, zehirlenme ve travma gibi uygulamalar için uygulamalı eğitim ve olay anında acil çağrı görevlisinin yönlendirmesi önemlidir.
+Bu paket bir **çevrimdışı acil durum saha rehberi taslağıdır**; klinik olarak uzman onayından geçmiş tıbbi protokol veya sertifikalı ilk yardım eğitimi değildir. CPR, AED/OED, bebek ilk yardımı, turnike, boğulma, zehirlenme, ezilme yaralanması ve enkaz kurtarma gibi uygulamalar için uygulamalı eğitim ve olay anında acil çağrı görevlisinin yönlendirmesi önemlidir.
 
 - Önce olay yeri güvenliği: kurtarıcıyı ikinci yaralı hâline getirecek müdahale yapılmaz.
 - Yaşamı tehdit eden durumda acil yardım çağrısı geciktirilmez.
