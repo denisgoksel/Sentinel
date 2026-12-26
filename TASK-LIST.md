@@ -1027,10 +1027,13 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 
 ## Emergency module — 2026-12-26 update
 
-- Emergency guide package currently contains 38 Turkish guides in `apps/api/wwwroot/data/emergency-guides.json`.
-- Added guides for open-air shelter/survival, rubble entrapment/crush injury, bites/stings, diarrhea/dehydration/ORS, diabetes/insulin, dialysis, asthma attack, seizure first aid, power-dependent medical equipment/oxygen, anaphylaxis, and general post-disaster medication safety, pregnancy/childbirth/postpartum emergencies, and infant/young-child feeding in emergencies.
-- Updated heatstroke advice to emphasize rapid active cooling and simultaneous emergency activation.
-- Emergency detail UI now reads the package update date from JSON metadata and displays each guide's editorial review status; removed the stale hard-coded 24.12.2026 date.
-- Added `EmergencyGuidePackageTests` to validate JSON structure, unique IDs, required metadata, and non-empty sections in CI. Latest green CI #126 includes this package test.
-- All content remains an editorial draft; specialist review and real iPhone/Android offline acceptance are still required. Do not describe medical content as expert-approved.
-- Recent CI runs through #124 passed. The newest content/doc commits after #130 are still running and must be checked for green CI before deployment.
+- Emergency guide package contains 38 Turkish guides in `apps/api/wwwroot/data/emergency-guides.json`; the Mac Release test run passed 36/36 tests after the user pulled commit `c8fe5bf`.
+- User confirmed the guide list renders and a search for “yanık” returns 9 relevant guides. The screenshot shows readable result cards and source metadata.
+- The dashboard `index.html` already links its Acil Durum tile directly to `/emergency.html`.
+- The emergency page reads the JSON package from the same SENTINEL origin, so internet access is not required while the client remains connected to the local SENTINEL network.
+- Detail UI displays source/review status and package update metadata; 112 emergency notice is present.
+- Added CI tests for dashboard-to-emergency navigation, 112 notice, guide package coverage/categories, JSON structure and legacy Android WebView search compatibility.
+- Updated `docs/EMERGENCY-GUIDES.md` to close the initial 38-guide content scope and state the remaining release gates.
+- All content remains an editorial draft. P0/P1 specialist review is outstanding; never describe the guides as expert-approved.
+- Remaining acceptance: user to verify one guide detail opens, category filtering/back navigation work, then repeat core checks on iPhone Safari and LG V20 Android WebView with internet disabled but local Wi-Fi connected.
+- Do not deploy to LG V20 as part of this content-only pass; preserve the live SQLite database.
