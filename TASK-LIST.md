@@ -2,7 +2,7 @@
 
 > **Purpose:** This file is the compact, authoritative working memory for future SENTINEL sessions. Read this before reopening source files or asking the user to repeat project history. It records verified work, current device facts, known defects, design constraints, and the next tasks in dependency order.
 >
-> **Last updated:** 2026-12-24  
+> **Last updated:** 2026-12-26  
 > **Repository:** https://github.com/denisgoksel/Sentinel  
 > **Default branch:** main  
 > **Project name:** SENTINEL (do not revert to the former working name OFFGRID).
@@ -1023,3 +1023,14 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - **Yeni uygulama (commit `30d51f2`):** Makale içeriği artık sandbox'lı `srcdoc` iframe içine değil, okuyucu sayfasının kendi DOM'una yerleştiriliyor. Böylece Android'in iframe/srcdoc navigasyon ve olay yakalama farklılıkları devreden çıkarılıyor. İçerik eklenmeden önce script/form/iframe/object/embed öğeleri ve tüm inline `on*` olay nitelikleri temizleniyor. Makale bağlantıları ana belge üzerinde yakalanıp `openArticle` ile SENTINEL okuyucusunda açılıyor; iç bağlantı yolları yine yerel API üzerinden yükleniyor.
 - Bu değişiklik kaynak kod seviyesinde uygulandı; **LG V20 cihaz kabul testi henüz yapılmadı.**
 - **Kullanıcı testi:** Mac'te `git pull`, Release build ve `update-web.sh` dağıtımı; ardından Ali Candaş → Türkiye bağlantısı ve en az iki ardışık iç bağlantı geçişi. Arama sonuçlarına dönme düğmesi ve görseller de regresyon testine dahil edilmeli.
+
+
+## Emergency module — 2026-12-26 update
+
+- Emergency guide package currently contains 35 Turkish guides in `apps/api/wwwroot/data/emergency-guides.json`.
+- Added guides for open-air shelter/survival, rubble entrapment/crush injury, bites/stings, diarrhea/dehydration/ORS, diabetes/insulin, dialysis, asthma attack, seizure first aid, power-dependent medical equipment/oxygen, and anaphylaxis.
+- Updated heatstroke advice to emphasize rapid active cooling and simultaneous emergency activation.
+- Emergency detail UI now reads the package update date from JSON metadata and displays each guide's editorial review status; removed the stale hard-coded 24.12.2026 date.
+- Added `EmergencyGuidePackageTests` to validate JSON structure, unique IDs, required metadata, and non-empty sections in CI.
+- All content remains an editorial draft; specialist review and real iPhone/Android offline acceptance are still required. Do not describe medical content as expert-approved.
+- Recent CI runs through #124 passed. The newest commits after #124 must still be checked for green CI before deployment.
