@@ -34,7 +34,7 @@ Bu paket bir **çevrimdışı acil durum saha rehberi taslağıdır**; klinik ol
 - Yabani bitki/mantar toplama, doğaçlama av tuzakları ve kapalı alanda ateş/ocak kullanımı teşvik edilmez.
 - Yerel yetkili kurumların güncel tahliye, yangın, su güvenliği ve afet talimatları bu genel rehberlerin üzerindedir.
 - Uzman incelemesi tamamlanmadan "uzman onaylı" olarak sunulmaz.
-- Her rehberin kaynak adı ve inceleme durumu kullanıcıya açık detay ekranında gösterilir; liste kartları sade tutulur ve paket güncelleme tarihi JSON metadata alanından alınır.
+- Her rehberin kaynak adı ve inceleme durumu kullanıcıya açık detay ekranında gösterilir; liste kartları sade tutulur ve paket güncelleme tarihi JSON metadata alanından alınır. Arama metni oluşturma kodu eski Android WebView uyumluluğu için `Array.flatMap` kullanmaz.
 - `EmergencyGuidePackageTests` JSON sözdizimi, benzersiz kimlik, zorunlu metadata ve bölüm yapısını CI içinde doğrular.
 
 ## Kaynak ve editoryal temel
