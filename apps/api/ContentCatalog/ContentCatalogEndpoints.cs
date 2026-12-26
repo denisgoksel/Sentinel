@@ -182,7 +182,7 @@ public static class ContentCatalogEndpoints
                     sourceUri = reader.IsDBNull(7) ? null : reader.GetString(7),
                     licenseCode = reader.IsDBNull(8) ? null : reader.GetString(8),
                     licenseUri = reader.IsDBNull(9) ? null : reader.GetString(9),
-                    fileSizeBytes = reader.IsDBNull(10) ? null : reader.GetInt64(10),
+                    fileSizeBytes = reader.IsDBNull(10) ? (long?)null : reader.GetInt64(10),
                     mimeType = reader.IsDBNull(11) ? null : reader.GetString(11),
                     contentVersion = reader.GetInt32(12), createdAtUtc = reader.GetString(13),
                     addedAtUtc = reader.GetString(14), hasFile = reader.GetBoolean(15),
