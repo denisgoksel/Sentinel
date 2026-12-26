@@ -2147,6 +2147,72 @@
           ]
         }
       ]
+    },
+    {
+      "id": "bebek-cocuk-beslenme-afet",
+      "title": "Afette Bebek ve Küçük Çocuk Beslenmesi",
+      "summary": "Emzirmenin sürdürülmesi, mama kullanan ailelerde güvenli beslenme, temiz su ve beslenme ekipmanlarının hijyeni.",
+      "category": "Afet Sonrası Yaşam",
+      "icon": "🍼",
+      "readingMinutes": 6,
+      "sourceName": "WHO — Infant and Young Child Feeding; CDC — Infant and Child Feeding in Emergencies; UNICEF — Infant Feeding in Emergencies",
+      "sourcePublishedAt": "2026-12-26",
+      "reviewStatus": "WHO, CDC ve UNICEF kaynaklarıyla hazırlanmış editoryal rehber taslağı; çocuk sağlığı ve beslenme uzmanı incelemesi bekliyor.",
+      "sections": [
+        {
+          "heading": "Emzirilen bebekler",
+          "callout": "Afet koşullarında emzirme çoğu bebek için en güvenli beslenme seçeneğidir. Anne ve bebeğin birlikte kalması ve emzirmenin desteklenmesi önemlidir.",
+          "bullets": [
+            "Emzirmeye devam et; bebek istedikçe, gece ve gündüz emzir. İlk 6 ay yalnız anne sütü alan bebeğe, sağlık profesyoneli özel olarak önermedikçe su dâhil ek sıvı verme.",
+            "Elektrik kesilirse elektrikli pompa çalışmayabilir; el ile süt sağma yöntemini önceden öğrenmek yararlı olabilir.",
+            "Anne ve bebeği mümkün olduğunca birlikte tut; barınma alanında emzirme için temiz, güvenli ve mahrem bir alan iste.",
+            "Anne yeterli beslenme, temiz içme suyu ve dinlenme desteğine ihtiyaç duyar; emzirme güçlüğü varsa sağlık çalışanı veya emzirme danışmanından yardım iste."
+          ]
+        },
+        {
+          "heading": "Mama ile beslenen bebekler",
+          "bullets": [
+            "Mama ile beslenmesi gereken bebek için, bulunabiliyorsa kullanıma hazır sıvı mama (ready-to-feed) acil durumda daha güvenli seçenektir; suyla karıştırma gerektirmez.",
+            "Toz mama steril değildir. Yalnızca güvenli su, temiz ölçü kaşığı ve ürün talimatı ile hazırlanmalıdır; kutudaki ölçü oranını değiştirme veya sulandırarak daha uzun süre yetirmeye çalışma.",
+            "Hazırlama ve saklama süresi ürün talimatına göre değişir; oda sıcaklığında bekletme ve artan mamayı saklama konusunda ambalaj talimatına uy.",
+            "Mama, biberon, emzik ve kapları temizlemek için güvenli su ve sabun gerekir. Güvenli temizleme mümkün değilse kirli/sel suyuna maruz kalmış biberon-emzik kullanma; sağlık çalışanından güvenli alternatif besleme yöntemi konusunda yardım iste.",
+            "Mama kullanan aileleri suçlama veya mamayı aniden kesmelerini söyleme. Beslenme değişikliği ve mama tedariki çocuk sağlığı/beslenme ekibiyle kişiye özel planlanmalıdır."
+          ]
+        },
+        {
+          "heading": "Temiz su ve beslenme hijyeni",
+          "bullets": [
+            "Mama hazırlamak, süt sağma ekipmanını temizlemek ve çocuğun yiyeceklerini hazırlamak için yalnızca güvenli içme suyu kullan.",
+            "Sel suyu veya kirli suyla temas etmiş biberon, emzik ve beslenme ekipmanlarını kullanma.",
+            "Besleme öncesi ellerini sabun ve güvenli suyla yıka; bunlar yoksa uygun el antiseptiği kullan.",
+            "Tek kullanımlık bardaklar, temizlenmesi zor biberon/emziklere göre bazı acil koşullarda daha güvenli olabilir; bardakla besleme yöntemini sağlık çalışanından öğren."
+          ]
+        },
+        {
+          "heading": "6 aydan büyük bebek ve küçük çocuklar",
+          "bullets": [
+            "Yaklaşık 6 aydan itibaren yaşa uygun, güvenli ve besleyici tamamlayıcı gıdalar verilir; emzirme sürdürülür.",
+            "Yiyecekleri temiz eller, temiz kaplar ve güvenli suyla hazırla; iyi pişmiş ve uygun saklanmış gıdaları tercih et.",
+            "Boğulma riski taşıyan sert, yuvarlak veya küçük parçaları çocuğa gelişim düzeyine uygun hâle getirmeden verme; çocuğu yemek sırasında gözetimsiz bırakma.",
+            "İshal veya hastalık sırasında emzirmeyi sürdür; çocuğun sıvı alımı ve genel durumu bozuluyorsa sağlık ekibine başvur."
+          ]
+        },
+        {
+          "heading": "Yardım dağıtımında dikkat",
+          "bullets": [
+            "Rastgele mama bağışı veya toplu toz mama dağıtımı her bebeğin ihtiyacına ve güvenli hazırlama koşullarına uygun olmayabilir.",
+            "Mama ihtiyacı olan aileler sağlık/beslenme ekibi tarafından bireysel değerlendirilip güvenli ürün, temiz su ve hazırlama desteğiyle birlikte desteklenmelidir.",
+            "Bebeğin beslenememesi, belirgin halsizliği, ağız kuruluğu, az idrarı, hızlı/zor solunumu veya ateşi varsa gecikmeden sağlık değerlendirmesi iste."
+          ]
+        },
+        {
+          "heading": "Kaynak ve sınırlar",
+          "paragraphs": [
+            "Bu rehber WHO'nun bebek ve küçük çocuk beslenmesi önerileri, CDC'nin 2026 afetlerde bebek beslenmesi kaynakları ve UNICEF'in acil durum beslenme ilkelerine dayanır. Kaynaklar emzirmenin desteklenmesini, mama kullanan ailelere bireysel ve güvenli hazırlama desteği verilmesini, kontrolsüz mama dağıtımından kaçınılmasını vurgular.",
+            "Bu içerik kişiye özel beslenme tedavisi veya mama hazırlama eğitimi değildir. Prematüre, düşük doğum ağırlıklı, bağışıklığı baskılanmış veya özel mama/sonda beslenmesi gereken bebekler için uzman sağlık ekibinin planı önceliklidir."
+          ]
+        }
+      ]
     }
   ]
 }
