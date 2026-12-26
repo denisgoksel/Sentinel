@@ -31,7 +31,7 @@ var topicMeta={
  'Yangın ve Kazalar':['⚡','Elektrik ve fiziksel tehlikeler']
 };
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function allText(g){return [g.title,g.summary,g.category].concat((g.sections||[]).flatMap(function(s){return [s.heading].concat(s.paragraphs||[],s.bullets||[],s.callout||[])})).join(' ').toLocaleLowerCase('tr-TR')}
+function allText(g){var parts=[g.title,g.summary,g.category];(g.sections||[]).forEach(function(section){parts.push(section.heading||'');(section.paragraphs||[]).forEach(function(value){parts.push(value)});(section.bullets||[]).forEach(function(value){parts.push(value)});if(section.callout)parts.push(section.callout)});return parts.join(' ').toLocaleLowerCase('tr-TR')}
 function categories(){
  var counts={};guides.forEach(function(g){counts[g.category]=(counts[g.category]||0)+1});
  var names=Object.keys(counts);
