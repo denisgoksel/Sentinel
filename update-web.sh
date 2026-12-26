@@ -103,7 +103,17 @@ DEBIAN_DEPLOY
 
 echo
 echo "4/5 - SENTINEL yeniden baslatiliyor ve HTTP kontrol ediliyor..."
-if sentinel start && curl -fsS --max-time 5 "$HEALTH_URL" >/dev/null; then
+# Launcher start check is allowed to warm up on slower LG V20 / PRoot devices.
+START_OK=0
+if sentinel start; then START_OK=1; fi
+for attempt in $(seq 1 20); do
+  if curl -fsS --max-time 5 "$HEALTH_URL" >/dev/null 2>&1; then
+    START_OK=1
+    break
+  fi
+  sleep 2
+done
+if [ "$START_OK" -eq 1 ] && curl -fsS --max-time 5 "$HEALTH_URL" >/dev/null 2>&1; then
   echo
   echo "5/6 - Termux test betigi de guncelleniyor..."
   TEST_TMP="$HOME/.test-com.sh.new"
@@ -142,6 +152,19 @@ echo "Onceki dosyalar geri yuklendi."
 DEBIAN_ROLLBACK
 
 echo "Eski surum yeniden baslatiliyor..."
-sentinel start
+sentinel start || true
+for attempt in $(seq 1 30); do
+  if curl -fsS --max-time 5 "$HEALTH_URL" >/dev/null 2>&1; then
+    echo "Geri donus dogrulandi: eski SENTINEL HTTP saglik kontrolu basarili."
+    break
+  fi
+  sleep 2
+done
+if ! curl -fsS --max-time 5 "$HEALTH_URL" >/dev/null 2>&1; then
+  echo "KRITIK: Geri donus sonrasi SENTINEL hala HTTP yaniti vermiyor."
+  sentinel logs || true
+else
+  sentinel status || true
+fi
 echo "Geri donus tamamlandi. Guncelleme basarisiz oldugu icin komut hata koduyla sonlandi."
 exit 1
