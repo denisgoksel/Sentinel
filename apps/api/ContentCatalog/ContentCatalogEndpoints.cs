@@ -77,7 +77,8 @@ public static class ContentCatalogEndpoints
                     SELECT i.Id, i.ContentType, i.Title, i.Description, i.CategoryId,
                            c.Name, i.SourceName, i.SourceUri, i.LicenseCode, i.LicenseUri,
                            i.FileSizeBytes, i.MimeType, i.ContentVersion, i.CreatedAtUtc, i.AddedAtUtc,
-                           i.StorageKey IS NOT NULL
+                           i.StorageKey IS NOT NULL,
+                           COALESCE((SELECT group_concat(t.Name, char(31)) FROM ContentItemTags it INNER JOIN ContentTags t ON t.Id = it.TagId WHERE it.ContentId = i.Id), '')
                     FROM ContentItems i
                     LEFT JOIN ContentCategories c ON c.Id = i.CategoryId
                     WHERE i.PublicationStatus = 'published'
@@ -121,10 +122,10 @@ public static class ContentCatalogEndpoints
                             reader.IsDBNull(7) ? null : reader.GetString(7),
                             reader.IsDBNull(8) ? null : reader.GetString(8),
                             reader.IsDBNull(9) ? null : reader.GetString(9),
-                            reader.IsDBNull(10) ? null : reader.GetInt64(10),
+                            reader.IsDBNull(10) ? (long?)null : reader.GetInt64(10),
                             reader.IsDBNull(11) ? null : reader.GetString(11),
                             reader.GetInt32(12), reader.GetString(13), reader.GetString(14),
-                            reader.GetBoolean(15)));
+                            reader.GetBoolean(15), reader.GetString(16)));
                     }
                 }
 
@@ -134,7 +135,7 @@ public static class ContentCatalogEndpoints
                 {
                     id = row.Id, contentType = row.ContentType, title = row.Title,
                     description = row.Description, categoryId = row.CategoryId, category = row.Category,
-                    tags = Array.Empty<string>(), sourceName = row.SourceName, sourceUri = row.SourceUri,
+                    tags = row.Tags.Length == 0 ? Array.Empty<string>() : row.Tags.Split((char)31), sourceName = row.SourceName, sourceUri = row.SourceUri,
                     licenseCode = row.LicenseCode, licenseUri = row.LicenseUri,
                     fileSizeBytes = row.FileSizeBytes, mimeType = row.MimeType,
                     contentVersion = row.ContentVersion, createdAtUtc = row.CreatedAtUtc,
@@ -162,7 +163,8 @@ public static class ContentCatalogEndpoints
                     SELECT i.Id, i.ContentType, i.Title, i.Description, i.CategoryId, c.Name,
                            i.SourceName, i.SourceUri, i.LicenseCode, i.LicenseUri, i.FileSizeBytes,
                            i.MimeType, i.ContentVersion, i.CreatedAtUtc, i.AddedAtUtc,
-                           i.StorageKey IS NOT NULL
+                           i.StorageKey IS NOT NULL,
+                           COALESCE((SELECT group_concat(t.Name, char(31)) FROM ContentItemTags it INNER JOIN ContentTags t ON t.Id = it.TagId WHERE it.ContentId = i.Id), '')
                     FROM ContentItems i LEFT JOIN ContentCategories c ON c.Id = i.CategoryId
                     WHERE i.Id = $id AND i.PublicationStatus = 'published' LIMIT 1;
                     """;
@@ -183,7 +185,8 @@ public static class ContentCatalogEndpoints
                     fileSizeBytes = reader.IsDBNull(10) ? null : reader.GetInt64(10),
                     mimeType = reader.IsDBNull(11) ? null : reader.GetString(11),
                     contentVersion = reader.GetInt32(12), createdAtUtc = reader.GetString(13),
-                    addedAtUtc = reader.GetString(14), hasFile = reader.GetBoolean(15)
+                    addedAtUtc = reader.GetString(14), hasFile = reader.GetBoolean(15),
+                    tags = reader.GetString(16).Length == 0 ? Array.Empty<string>() : reader.GetString(16).Split((char)31)
                 });
             }
             catch (SqliteException)
@@ -212,5 +215,5 @@ public static class ContentCatalogEndpoints
         string Id, string ContentType, string Title, string? Description, string? CategoryId,
         string? Category, string? SourceName, string? SourceUri, string? LicenseCode,
         string? LicenseUri, long? FileSizeBytes, string? MimeType, int ContentVersion,
-        string CreatedAtUtc, string AddedAtUtc, bool HasFile);
+        string CreatedAtUtc, string AddedAtUtc, bool HasFile, string Tags);
 }
