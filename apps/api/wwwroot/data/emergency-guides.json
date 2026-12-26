@@ -1698,6 +1698,72 @@
           ]
         }
       ]
+    },
+    {
+      "id": "diyaliz-bobrek-hastaligi-afet",
+      "title": "Afette Böbrek Yetmezliği ve Diyaliz Güvenliği",
+      "summary": "Diyaliz seansının aksaması, ulaşım ve elektrik kesintisi, ilaç ve tedavi bilgilerinin korunması için hazırlık.",
+      "category": "Afet Sonrası Yaşam",
+      "icon": "🩺",
+      "readingMinutes": 6,
+      "sourceName": "CDC — What to Do When You Need Dialysis During an Emergency; NIDDK — Disaster Planning for Patients with Kidney Disease",
+      "sourcePublishedAt": "2026-12-26",
+      "reviewStatus": "CDC ve NIDDK kaynaklarıyla hazırlanmış editoryal sağlık rehberi taslağı; nefroloji uzmanı incelemesi bekliyor.",
+      "sections": [
+        {
+          "heading": "Afet öncesi hazırlık",
+          "bullets": [
+            "Diyaliz merkezinin acil durum planını öğren: merkez kapanırsa hangi merkeze başvurulacağını, nasıl haber alınacağını ve ulaşım seçeneğini önceden sor.",
+            "Düzenli merkezin, nefroloğun ve alternatif diyaliz merkezlerinin telefonlarını hem kâğıt üzerinde hem telefonda sakla.",
+            "Diyaliz tedavi planı/son seans bilgisi, ilaç listesi, alerjiler, damar erişimi bilgisi ve önemli laboratuvar/sağlık özetinin kopyasını su geçirmez dosyada taşı.",
+            "İlaçları ve gerekli sarf malzemelerini tedavi ekibinin önerdiği miktarda hazır bulundur; son kullanma tarihlerini kontrol et.",
+            "Tahliye ihtimali veya yaklaşan afet uyarısı varsa diyaliz merkezini erkenden ara; seans zamanlamasını yalnızca sağlık ekibiyle planla."
+          ]
+        },
+        {
+          "heading": "Diyaliz merkezine ulaşamıyorsan",
+          "callout": "Diyaliz seansını kendi kararınla atlama, erteleme veya başka bir merkezde plansız tedavi ayarlama. Aynı gün diyaliz ekibinle veya sağlık kuruluşuyla iletişime geç.",
+          "bullets": [
+            "Yol kapanması, elektrik kesintisi veya merkezin kapanması durumunda düzenli merkezin acil telefonunu ara; alternatif merkez yönlendirmesi iste.",
+            "Barınma alanına gittiğinde diyaliz ihtiyacını görevliye hemen bildir; sağlık ekibiyle bağlantı kurulmasını iste.",
+            "Diyaliz tedavisi gecikirse nefes darlığı, göğüs ağrısı, belirgin şişlik, çarpıntı, ağır halsizlik veya bilinç değişikliği gelişirse acil yardım çağır.",
+            "Diyet ve sıvı kısıtlamaları kişiye özeldir. Diyaliz aksadığında ne yiyip içeceğini nefroloji ekibinin önceden verdiği acil planına göre belirle."
+          ]
+        },
+        {
+          "heading": "Evde diyaliz kullananlar",
+          "bullets": [
+            "Ev hemodiyalizi veya periton diyalizi için elektrik, temiz su, sarf malzemesi ve güvenli saklama planını tedavi ekibinle önceden yazılı hâle getir.",
+            "Elektrik kesintisinde cihazın nasıl güvenli durdurulacağı ve alternatif uygulama adımları yalnızca cihaz eğitimi ve diyaliz ekibinin kişisel talimatıyla yapılmalıdır.",
+            "Periton diyalizinde sterilite kritik önemdedir. Steril olmayan su, ev yapımı solüsyon veya kirli ekipman kullanma; kateter çıkış yerini kirli suyla temizleme.",
+            "Elle değişim gibi alternatif yöntemleri yalnızca bu konuda eğitim aldıysan ve kendi tedavi planında yer alıyorsa uygula; çevrimiçi genel bir talimatla yeni bir işlem başlatma."
+          ]
+        },
+        {
+          "heading": "Beslenme, sıvı ve ilaç güvenliği",
+          "bullets": [
+            "Diyaliz gecikmesinde potasyum, fosfor, sodyum ve sıvı birikimi tehlikeli olabilir; genel afet menüsünü kendi böbrek diyetinin yerine koyma.",
+            "Sıvı miktarını artırma veya kısıtlamayı değiştirme kararını kişisel nefroloji planına göre ver; susama hissine göre aşırı sıvı tüketme.",
+            "İlaçları kendi kendine kesme, çift doz alma veya başka kişinin ilacını kullanma. Reçete ve ilaç listesini sağlık ekibine göster.",
+            "İshal, kusma, ateş veya enfeksiyon belirtisi varsa diyaliz merkezine haber ver; özellikle kateter çevresinde kızarıklık, akıntı, ağrı veya ateş acil değerlendirme gerektirebilir."
+          ]
+        },
+        {
+          "heading": "Acil uyarı işaretleri",
+          "bullets": [
+            "Nefes darlığı, göğüs ağrısı, bayılma, yeni bilinç bulanıklığı, ciddi çarpıntı veya nöbet varsa 112'yi ara.",
+            "Diyaliz seansı kaçırıldıysa belirti olmasa bile aynı gün diyaliz merkezinden veya sağlık ekibinden yönlendirme al.",
+            "Periton diyalizi kullanan kişide karın ağrısı, ateş veya bulanık diyaliz sıvısı gelişirse derhal diyaliz ekibine/sağlık kuruluşuna başvur."
+          ]
+        },
+        {
+          "heading": "Kaynak ve sınırlar",
+          "paragraphs": [
+            "Bu rehber CDC'nin acil durumda diyaliz erişimi ve NIDDK'nın böbrek hastaları için afet planlaması kaynaklarından derlenmiştir. Bu kaynaklarda tedavi planı, alternatif merkez iletişimi, ilaç listesi, erken iletişim ve ev diyalizinde eğitimli alternatif planın önemi vurgulanır.",
+            "Diyaliz diyeti, sıvı miktarı, tedavi süresi ve cihaz kullanımı kişiye özeldir. Bu metin diyaliz seansını veya nefroloji ekibinin talimatını ikame etmez. Türkiye'de acil durumda 112'yi ara."
+          ]
+        }
+      ]
     }
   ]
 }
