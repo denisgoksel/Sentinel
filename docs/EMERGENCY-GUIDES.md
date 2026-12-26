@@ -4,7 +4,7 @@
 
 - Veri: `apps/api/wwwroot/data/emergency-guides.json`
 - Arayüz: `apps/api/wwwroot/emergency.html`
-- Rehber sayısı: 29
+- Rehber sayısı: 30
 - Dil: Türkçe
 - Dağıtım: ASP.NET Core `wwwroot` içindeki statik JSON. İçerikler yerel SENTINEL sunucusundan okunur; rehberleri açmak ve aramak için internet gerekmez.
 - Kullanıcı arayüzünde kaynak URL'si gösterilmez. Kaynak adları editoryal izleme amacıyla pakette tutulur.
@@ -25,7 +25,7 @@ Kritik rehberler tek paragraf bilgi kartı olarak değil, olay anında başvurul
 
 ## İçerik güvenliği ve sınırlar
 
-Bu paket bir **çevrimdışı acil durum saha rehberi taslağıdır**; klinik olarak uzman onayından geçmiş tıbbi protokol veya sertifikalı ilk yardım eğitimi değildir. CPR, AED/OED, bebek ilk yardımı, turnike, boğulma, zehirlenme, ezilme yaralanması, yılan ısırığı, kuduz riski, anafilaksi ve çocuklarda sıvı kaybı gibi uygulamalar için uygulamalı eğitim ve olay anında acil çağrı görevlisinin yönlendirmesi önemlidir.
+Bu paket bir **çevrimdışı acil durum saha rehberi taslağıdır**; klinik olarak uzman onayından geçmiş tıbbi protokol veya sertifikalı ilk yardım eğitimi değildir. CPR, AED/OED, bebek ilk yardımı, turnike, boğulma, zehirlenme, ezilme yaralanması, yılan ısırığı, kuduz riski, anafilaksi ve çocuklarda sıvı kaybı ve diyabet ilaç yönetimi gibi uygulamalar için uygulamalı eğitim ve olay anında acil çağrı görevlisinin yönlendirmesi önemlidir.
 
 - Önce olay yeri güvenliği: kurtarıcıyı ikinci yaralı hâline getirecek müdahale yapılmaz.
 - Yaşamı tehdit eden durumda acil yardım çağrısı geciktirilmez.
@@ -37,7 +37,7 @@ Bu paket bir **çevrimdışı acil durum saha rehberi taslağıdır**; klinik ol
 
 ## Kaynak ve editoryal temel
 
-İlk yardımın güncel bölümlerinde European Resuscitation Council 2025 First Aid ve Adult Basic Life Support kılavuzları; Türkiye'deki uygulama başlıklarında Millî Eğitim Bakanlığı İlk Yardım portalı ve Türk Kızılay ilk yardım materyalleri editoryal temel olarak kullanılır. Deprem/afet içeriklerinde AFAD ve ilgili kamu kurumlarının rehberleri esas alınır. Su güvenliği ve sanitasyon bölümlerinde WHO içme suyu kalitesi ve afet sonrası halk sağlığı ilkeleri; sıcak çarpmasında ERC 2025 First Aid; yılan ısırığı, hayvan ısırığı ve kuduz sonrası korunmada WHO rehberleri; ishal ve sıvı kaybında WHO, MSF ve IDSA oral rehidrasyon rehberleri dikkate alınır. Kullanıcı tarafından sağlanan saha rehberi, yeni açık alan rehberinin konu kapsamını belirlemek için kullanılmış; riskli veya doğrulanmamış uygulamalar doğrudan kopyalanmamıştır. Kaynak URL'leri kullanıcı arayüzünde gösterilmez.
+İlk yardımın güncel bölümlerinde European Resuscitation Council 2025 First Aid ve Adult Basic Life Support kılavuzları; Türkiye'deki uygulama başlıklarında Millî Eğitim Bakanlığı İlk Yardım portalı ve Türk Kızılay ilk yardım materyalleri editoryal temel olarak kullanılır. Deprem/afet içeriklerinde AFAD ve ilgili kamu kurumlarının rehberleri esas alınır. Su güvenliği ve sanitasyon bölümlerinde WHO içme suyu kalitesi ve afet sonrası halk sağlığı ilkeleri; sıcak çarpmasında ERC 2025 First Aid; yılan ısırığı, hayvan ısırığı ve kuduz sonrası korunmada WHO rehberleri; ishal ve sıvı kaybında WHO, MSF ve IDSA oral rehidrasyon rehberleri; diyabet ve insülin saklamada CDC, ADA ve FDA kaynakları dikkate alınır. Kullanıcı tarafından sağlanan saha rehberi, yeni açık alan rehberinin konu kapsamını belirlemek için kullanılmış; riskli veya doğrulanmamış uygulamalar doğrudan kopyalanmamıştır. Kaynak URL'leri kullanıcı arayüzünde gösterilmez.
 
 ## Mobil arayüz
 
