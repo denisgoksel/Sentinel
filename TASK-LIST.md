@@ -1027,10 +1027,10 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 
 ## Emergency module — 2026-12-26 update
 
-- Emergency guide package currently contains 35 Turkish guides in `apps/api/wwwroot/data/emergency-guides.json`.
-- Added guides for open-air shelter/survival, rubble entrapment/crush injury, bites/stings, diarrhea/dehydration/ORS, diabetes/insulin, dialysis, asthma attack, seizure first aid, power-dependent medical equipment/oxygen, and anaphylaxis.
+- Emergency guide package currently contains 36 Turkish guides in `apps/api/wwwroot/data/emergency-guides.json`.
+- Added guides for open-air shelter/survival, rubble entrapment/crush injury, bites/stings, diarrhea/dehydration/ORS, diabetes/insulin, dialysis, asthma attack, seizure first aid, power-dependent medical equipment/oxygen, anaphylaxis, and general post-disaster medication safety.
 - Updated heatstroke advice to emphasize rapid active cooling and simultaneous emergency activation.
 - Emergency detail UI now reads the package update date from JSON metadata and displays each guide's editorial review status; removed the stale hard-coded 24.12.2026 date.
-- Added `EmergencyGuidePackageTests` to validate JSON structure, unique IDs, required metadata, and non-empty sections in CI.
+- Added `EmergencyGuidePackageTests` to validate JSON structure, unique IDs, required metadata, and non-empty sections in CI. Latest green CI #126 includes this package test.
 - All content remains an editorial draft; specialist review and real iPhone/Android offline acceptance are still required. Do not describe medical content as expert-approved.
-- Recent CI runs through #124 passed. The newest commits after #124 must still be checked for green CI before deployment.
+- Recent CI runs through #124 passed. The newest content/doc commits after #130 are still running and must be checked for green CI before deployment.
