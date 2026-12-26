@@ -16,6 +16,14 @@ fi
 pkg update -y
 pkg install -y proot-distro curl tar
 
+# Shared report: every run replaces diagnostics/latest.txt on GitHub.
+SENTINEL_REPORT_LIB="$HOME/.cache/sentinel/sentinel-report.sh"
+mkdir -p "$(dirname "$SENTINEL_REPORT_LIB")"
+curl -fsSL --retry 3 "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/sentinel-report.sh" -o "$SENTINEL_REPORT_LIB"
+source "$SENTINEL_REPORT_LIB"
+sentinel_report_start
+
+
 if ! proot-distro login debian -- true >/dev/null 2>&1; then
   echo "Debian ortamı kuruluyor..."
   proot-distro install debian
