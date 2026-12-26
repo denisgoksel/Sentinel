@@ -1628,6 +1628,76 @@
           ]
         }
       ]
+    },
+    {
+      "id": "diyabet-insulin-afet",
+      "title": "Afette Diyabet, İnsülin ve İlaç Güvenliği",
+      "summary": "Elektrik kesintisi, tahliye ve hastalık sırasında diyabet malzemelerini koruma; hipoglisemi ve ketoasidoz belirtilerini tanıma.",
+      "category": "Afet Sonrası Yaşam",
+      "icon": "🩸",
+      "readingMinutes": 7,
+      "sourceName": "CDC — Managing Insulin in an Emergency; CDC — Diabetes Care During Emergencies; ADA — Sick Day Guide; FDA — Insulin Storage in an Emergency",
+      "sourcePublishedAt": "2026-12-26",
+      "reviewStatus": "CDC, ADA ve FDA kaynaklarıyla hazırlanmış editoryal sağlık rehberi taslağı; endokrinoloji uzmanı incelemesi bekliyor.",
+      "sections": [
+        {
+          "heading": "Afet çantasına eklenecek diyabet malzemeleri",
+          "bullets": [
+            "İlaçların ve insülinin güncel listesi; doz ve kullanım saatleri; reçete/rapor kopyası ve doktor/eczane iletişim bilgileri.",
+            "Glukoz ölçüm cihazı, strip, lanset, yedek pil/şarj ve kullanılıyorsa sensör, pompa, set ve sarf malzemeleri.",
+            "Kişinin tedavi planında varsa keton ölçüm şeridi, hızlı etkili glukoz kaynağı ve glukagon.",
+            "İlaçları ve cihazları su geçirmez, kolay taşınır bir çantada tut; son kullanma tarihlerini düzenli kontrol et.",
+            "İnsülin ve diğer ilaçları çocukların erişemeyeceği, aşırı sıcak/soğuk ve doğrudan güneşten korunan yerde sakla."
+          ]
+        },
+        {
+          "heading": "Elektrik kesintisi ve insülin saklama",
+          "callout": "İnsülini dondurma. Donmuş insülin çözülse bile kullanılabilirliğini varsayma; ürün ve sağlık profesyoneli talimatı al.",
+          "bullets": [
+            "Her insülin ürününün saklama koşulu ve oda sıcaklığında kullanılabileceği süre farklı olabilir; kendi ürününün kullanma talimatını kontrol et.",
+            "Buzdolabı yoksa insülini doğrudan güneşten, sıcak araç içinden ve ısı kaynaklarından uzak tut; soğutucu çanta kullanıyorsan buzla doğrudan temas ettirme.",
+            "İnsülinin donduğundan, aşırı ısındığından, görünümünün değiştiğinden veya saklama koşulunun uzun süre bilinmediğinden şüpheleniyorsan eczacı/sağlık ekibine danış.",
+            "İnsülini başka bir insülin türüyle veya markayla kendi kendine değiştirme; konsantrasyon ve cihaz farklılıkları ciddi doz hatasına yol açabilir.",
+            "Sığınma alanına ulaştığında insülinin uygun saklanması için sağlık görevlisine veya sorumlu personele haber ver."
+          ]
+        },
+        {
+          "heading": "Kan şekeri düşüklüğü (hipoglisemi)",
+          "bullets": [
+            "Titreme, terleme, çarpıntı, ani açlık, baş dönmesi, davranış değişikliği veya kafa karışıklığı düşük kan şekeri belirtisi olabilir.",
+            "Ölçüm cihazı varsa kan şekerini kontrol et; kişinin kendi hekimince hazırlanmış hipoglisemi planını uygula.",
+            "Kişi tamamen uyanık ve güvenle yutabiliyorsa kendi planında belirtilen hızlı etkili glukozu ver; 15 dakika sonra tekrar ölçüm ve gerekirse planı tekrarlama yaklaşımı yaygındır.",
+            "Bilinç kaybı, nöbet veya yutamama varsa ağızdan yiyecek/içecek verme. 112'yi ara; kişinin reçeteli glukagonu varsa ve kullanmayı bilen biri varsa cihaz talimatına göre uygulasın.",
+            "Kişi kendine geldikten sonra da tıbbi değerlendirme gerekebilir; özellikle tekrar eden düşüklükte sağlık ekibine başvur."
+          ]
+        },
+        {
+          "heading": "Yüksek kan şekeri ve diyabetik ketoasidoz uyarıları",
+          "bullets": [
+            "Aşırı susama, sık idrara çıkma, bulantı/kusma, karın ağrısı, belirgin halsizlik ve ağız kuruluğu yüksek kan şekeri veya sıvı kaybıyla ilişkili olabilir.",
+            "Derin/hızlı solunum, meyvemsi nefes kokusu, bilinç bulanıklığı veya keton yüksekliği diyabetik ketoasidoz belirtisi olabilir; acil tıbbi yardım al.",
+            "Kişinin hekimince verilmiş hastalık günü planı varsa onu izle; kan şekeri ve gerekiyorsa keton ölçümlerini plandaki sıklıkta yap.",
+            "Kusma, ishal veya ateş varsa sıvı kaybını izle. Sıvı tutamama, nefes darlığı veya keton saptanması acil değerlendirme gerektirir."
+          ]
+        },
+        {
+          "heading": "İlaç dozunu kendin değiştirme",
+          "callout": "Afet, açlık veya hastalık sırasında insülin ve diyabet ilaçlarının yönetimi kişiye ve ilaca göre değişir. Bu rehber doz azaltma, kesme veya artırma talimatı vermez.",
+          "bullets": [
+            "İnsülini, özellikle bazal insülini, kendi kendine kesme. Doz değişikliği için önceden hekimle yazılmış hastalık günü planını kullan veya sağlık ekibine ulaş.",
+            "Metformin, SGLT2 inhibitörü, sülfonilüre ve diğer ilaçların hastalık, susuz kalma veya beslenememe sırasında farklı riskleri olabilir; genel bir kesme/devam etme kuralı uygulama.",
+            "İlaç kutularını/etiketlerini koru; tabletleri isim ve doz bilgisi olmadan başka kutulara karıştırma.",
+            "İlaç biterse başka kişinin ilacını kullanma veya farklı doz/ürünle ikame yapma; eczacı ve sağlık kuruluşundan yardım iste."
+          ]
+        },
+        {
+          "heading": "Kaynak ve sınırlar",
+          "paragraphs": [
+            "Afet çantası ve insülin saklama önerileri CDC'nin Managing Insulin in an Emergency ve Diabetes Care During Emergencies sayfaları ile FDA'nın acil durumda insülin saklama rehberine; hastalık günü planı ve hipoglisemi/ketoasidoz uyarıları ADA Sick Day Guide ve CDC Managing Sick Days kaynaklarına dayanır.",
+            "İnsülinin oda sıcaklığında dayanma süresi ürün türüne ve ambalajına göre değişir; tek bir süre bütün ürünlere uygulanamaz. Kişisel doz ve ilaç değişikliği için hekim/eczacı yönlendirmesi gerekir. Türkiye'de acil durumda 112'yi ara."
+          ]
+        }
+      ]
     }
   ]
 }
