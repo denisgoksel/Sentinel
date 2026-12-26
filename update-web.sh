@@ -3,6 +3,14 @@
 set -Eeuo pipefail
 export PROOT_NO_SECCOMP=1
 
+# Shared report: every run replaces diagnostics/latest.txt on GitHub.
+SENTINEL_REPORT_LIB="$HOME/.cache/sentinel/sentinel-report.sh"
+mkdir -p "$(dirname "$SENTINEL_REPORT_LIB")"
+curl -fsSL --retry 3 "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/sentinel-report.sh" -o "$SENTINEL_REPORT_LIB"
+source "$SENTINEL_REPORT_LIB"
+sentinel_report_start
+
+
 APP_DIR="/opt/sentinel"
 BACKUP_ID="$(date +%Y%m%d%H%M%S)-$$"
 STAGE_DIR="$APP_DIR/.staging-$BACKUP_ID"
