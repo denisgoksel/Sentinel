@@ -3,7 +3,7 @@
 > Bu liste yayın öncesi uzman incelemesini planlamak içindir. Hiçbir rehber, yalnızca kaynak adı eklenmiş olması nedeniyle uzman onaylı sayılmaz.
 
 - Paket tarihi: 2026-12-26
-- Rehber sayısı: 36
+- Rehber sayısı: 37
 - Durum: İçerik editoryal taslaktır; klinik/teknik uzman imzası henüz alınmamıştır.
 
 ## İnceleme öncelikleri
@@ -28,6 +28,7 @@
 | Afette Böbrek Yetmezliği ve Diyaliz Güvenliği (`diyaliz-bobrek-hastaligi-afet`) | Bekliyor — ilgili sağlık/arama-kurtarma uzmanı |
 | Elektrik Kesintisinde Oksijen ve Yaşam Destek Cihazları (`elektrik-kesintisi-tibbi-cihaz-oksijen`) | Bekliyor — ilgili sağlık/arama-kurtarma uzmanı |
 | Anafilaksi: Ciddi Alerjik Reaksiyonda Acil İlk Yardım (`anafilaksi-ciddi-alerjik-reaksiyon`) | Bekliyor — ilgili sağlık/arama-kurtarma uzmanı |
+| Afette Gebelik, Beklenmedik Doğum ve Lohusalık (`gebelik-dogum-lohusalik-afet`) | Bekliyor — kadın doğum/ebe/yenidoğan uzmanı |
 
 ## P1 — Diğer rehberler
 
