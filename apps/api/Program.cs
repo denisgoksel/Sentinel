@@ -34,6 +34,7 @@ builder.Services.AddSingleton<IContentFileStorage>(_ => new FileSystemContentSto
 builder.Services.AddSingleton(new EmergencyGuideCatalog(options.DataDirectory));
 
 var app = builder.Build();
+ContentFileEndpoints.Map(app, options.DataDirectory);
 var messageStore = app.Services.GetRequiredService<SqliteMessageStore>();
 var contentCatalogStore = app.Services.GetRequiredService<SqliteContentCatalogStore>();
 await messageStore.InitializeAsync();
