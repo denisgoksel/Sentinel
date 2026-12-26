@@ -11,11 +11,12 @@ sentinel_report_start() {
   SENTINEL_REPORT_TMP="$libdir/report-$$.txt"
   : > "$SENTINEL_REPORT_TMP"
   exec > >(tee "$SENTINEL_REPORT_TMP") 2>&1
+  SENTINEL_REPORT_TEE_PID="$!"
   trap 'sentinel_report_finish $?' EXIT
 }
 
 sentinel_report_finish() {
-  local rc="$1" tee_pid="${!:-}" token api getfile putfile http sha b64 payload
+  local rc="$1" tee_pid="${SENTINEL_REPORT_TEE_PID:-}" token api getfile putfile http sha b64 payload
   trap - EXIT
   # Flush tee before reading the report.
   if [ -n "$tee_pid" ]; then wait "$tee_pid" 2>/dev/null || true; fi
