@@ -21,6 +21,17 @@ command -v proot-distro >/dev/null 2>&1 || { echo "HATA: proot-distro bulunamadi
 command -v sentinel >/dev/null 2>&1 || { echo "HATA: sentinel baslaticisi bulunamadi."; exit 1; }
 command -v curl >/dev/null 2>&1 || { echo "HATA: curl bulunamadi."; exit 1; }
 
+echo "0/5 - LG V20 icin SENTINEL baslaticisi guncelleniyor..."
+LAUNCHER_TMP="$HOME/.fix-launcher.sh.new"
+if curl -fL --retry 3 --retry-delay 2 "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/fix-launcher.sh" -o "$LAUNCHER_TMP"; then
+  chmod 700 "$LAUNCHER_TMP"
+  bash "$LAUNCHER_TMP"
+  rm -f "$LAUNCHER_TMP"
+else
+  rm -f "$LAUNCHER_TMP"
+  echo "UYARI: Baslatici guncellenemedi; mevcut baslaticiyla devam edilecek."
+fi
+
 echo "1/5 - Yeni surum indiriliyor ve SENTINEL calisirken derleniyor..."
 proot-distro login debian -- env SENTINEL_BACKUP_ID="$BACKUP_ID" bash -s <<'DEBIAN_PREP'
 set -Eeuo pipefail
