@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071522">
+<title>SENTINEL | Çevrimdışı Kütüphane</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#071522;color:#edf5fb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,#17405a 0,transparent 52%),#071522}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}.shell{width:min(100% - 24px,1050px);margin:auto;padding:16px 0 calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:42px;height:42px;border:1px solid #37627a;border-radius:14px;display:grid;place-items:center;background:#102b40;color:#9fe1ff;font-size:21px;font-weight:900}.brand-kicker{font-size:9px;letter-spacing:.18em;color:#91b8ce;font-weight:800}.brand-name{font-size:20px;letter-spacing:.13em;font-weight:900}.back{margin-left:auto;padding:9px 12px;border:1px solid #294a61;border-radius:10px;background:#102638;color:#cce5f3;font-size:12px;font-weight:750}
+.hero{padding:23px;border:1px solid #294a61;border-radius:20px;background:linear-gradient(120deg,#15364d,#102333);box-shadow:0 18px 55px #0003}.eyebrow{font-size:9px;letter-spacing:.2em;font-weight:850;color:#8bc9df}.hero h1{margin:9px 0;font-size:clamp(24px,5vw,34px)}.hero p{margin:0;color:#b7cbd8;font-size:13px;line-height:1.65}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,220px);gap:9px;margin:18px 0 12px}.controls input,.controls select{width:100%;min-height:46px;padding:11px 13px;border:1px solid #31546a;border-radius:12px;background:#091b29;color:#edf5fb;outline:none}.controls input:focus,.controls select:focus{border-color:#69bde2;box-shadow:0 0 0 3px #4ba9d522}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:12px 2px;color:#91aabd;font-size:11px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.item{display:flex;flex-direction:column;min-height:150px;padding:16px;border:1px solid #25445a;border-radius:15px;background:linear-gradient(145deg,#10283b,#0c1d2c)}.item h2{margin:0 0 7px;font-size:15px;line-height:1.35}.item p{margin:0;color:#9bb1c1;font-size:12px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tagrow{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}.tag{padding:4px 7px;border-radius:999px;background:#18364a;color:#9ec9df;font-size:9px}.itemfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:14px;color:#84bdd5;font-size:10px}.open{padding:7px 10px;border:1px solid #37677d;border-radius:9px;background:#14384c;color:#dff5ff;font-size:11px;font-weight:750}
+.empty,.error{padding:25px;border:1px dashed #34566b;border-radius:14px;text-align:center;color:#9bb1c1;font-size:13px;line-height:1.6;grid-column:1/-1}.error{border-color:#75513c;color:#edc59a}
+.pager{display:flex;justify-content:center;gap:10px;margin:18px 0}.pager button{min-height:42px;padding:9px 15px;border:1px solid #31546a;border-radius:10px;background:#102638;color:#d7edf8;font-weight:750}.pager button:disabled{opacity:.35}
+footer{text-align:center;padding:18px 0;color:#617d91;font-size:10px;line-height:1.7}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.item{min-height:170px}}
+@media(max-width:520px){.shell{width:calc(100% - 16px);padding-top:10px}.hero{padding:18px}.controls{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:8px}.item{min-height:168px;padding:12px}.item h2{font-size:13px}.item p{font-size:11px}.itemfoot{font-size:9px}.open{padding:7px 8px;font-size:10px}}
+@media(max-width:350px){.grid{grid-template-columns:1fr}.item{min-height:140px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="logo">S</div><div><div class="brand-kicker">YEREL AĞ · ÇEVRİMDIŞI ERİŞİM</div><div class="brand-name">SENTINEL</div></div><a class="back" href="/">← Ana sayfa</a></header>
+<section class="hero"><div class="eyebrow">BİLGİYE HER ZAMAN ERİŞİM</div><h1>Çevrimdışı Kütüphane</h1><p>Yerel sunucuda yayınlanan dokümanları ve kaynakları ara, kategorilere göre keşfet ve cihazında aç.</p></section>
+<div class="controls"><input id="q" type="search" maxlength="120" placeholder="Kitap, belge veya konu ara…" autocomplete="off"><select id="category"><option value="">Tüm kategoriler</option></select></div>
+<div class="meta"><span id="count">Katalog yükleniyor…</span><span id="connection">Yerel katalog</span></div>
+<section class="grid" id="items" aria-live="polite"><div class="empty">Katalog yükleniyor…</div></section>
+<div class="pager"><button id="prev" type="button" disabled>← Önceki</button><button id="next" type="button" disabled>Sonraki →</button></div>
+<footer>SENTINEL Kütüphane · Yalnızca yayınlanmış içerikler gösterilir.</footer>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var state={cursor:null,history:[],hasMore:false,loading:false};
+var timer=0;
+function esc(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function showError(message){$('items').innerHTML='<div class="error">'+esc(message)+'</div>';$('count').textContent='Katalog okunamadı';$('connection').textContent='Bağlantı hatası'}
+function loadCategories(){
+ fetch('/api/content/categories',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(function(rows){
+  rows.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.name+' ('+c.itemCount+')';$('category').appendChild(o)});
+ }).catch(function(){/* Categories are optional; the all-items list remains usable. */});
+}
+function load(reset){
+ if(state.loading)return;state.loading=true;
+ if(reset){state.cursor=null;state.history=[]}
+ $('items').innerHTML='<div class="empty">İçerikler aranıyor…</div>';
+ var params=new URLSearchParams();var q=$('q').value.trim();var cat=$('category').value;
+ if(q)params.set('q',q);if(cat)params.set('categoryId',cat);
+ params.set('limit','20');if(state.cursor)params.set('before',state.cursor);
+ fetch('/api/content?'+params.toString(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(function(data){
+  var rows=Array.isArray(data.items)?data.items:[];
+  state.hasMore=!!data.hasMore;state.nextCursor=data.nextCursor||null;
+  $('count').textContent=rows.length+' içerik gösteriliyor'+(state.hasMore?' · devamı var':'');
+  $('connection').textContent='Yerel katalog bağlı';
+  if(!rows.length){$('items').innerHTML='<div class="empty">Bu aramayla eşleşen yayınlanmış içerik bulunamadı.</div>'}
+  else{$('items').innerHTML=rows.map(function(x){
+   var tags=Array.isArray(x.tags)?x.tags.slice(0,4).map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join(''):'';
+   var source=x.sourceName?esc(x.sourceName):esc(x.category||x.contentType||'Kaynak');
+   var action=x.hasFile?'<a class="open" href="/api/content/'+encodeURIComponent(x.id)+'/file" target="_blank" rel="noopener">Aç / indir</a>':'<span>Bilgi kaydı</span>';
+   return '<article class="item"><div><h2>'+esc(x.title)+'</h2><p>'+esc(x.description||'Bu içerik için açıklama eklenmemiş.')+'</p><div class="tagrow">'+tags+'</div></div><div class="itemfoot"><span>'+source+'</span>'+action+'</div></article>';
+  }).join('')}
+  $('prev').disabled=state.history.length===0;$('next').disabled=!state.hasMore||!state.nextCursor;
+ }).catch(function(e){showError('Katalog servisine ulaşılamadı ('+e.message+'). Sunucu ve katalog veritabanını kontrol edin.')})
+ .finally(function(){state.loading=false});
+}
+$('q').addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(true)},250)});
+$('category').addEventListener('change',function(){load(true)});
+$('prev').addEventListener('click',function(){if(!state.history.length)return;state.cursor=state.history.pop()||null;load(false)});
+$('next').addEventListener('click',function(){if(!state.nextCursor)return;state.history.push(state.cursor);state.cursor=state.nextCursor;load(false)});
+loadCategories();load(true);
+})();
+</script>
+</body>
+</html>
