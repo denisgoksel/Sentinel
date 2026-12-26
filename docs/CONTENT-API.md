@@ -2,7 +2,7 @@
 
 ## Status
 
-This document defines the first read-only public content API contract. It is a design contract, not a claim that these routes are already implemented. The general content API remains planned. The first read-only emergency-guide endpoints are implemented.
+This document defines the read-only public content API. The general catalog metadata endpoints and binary file delivery are implemented; the mobile-friendly library page is available at `/library.html`.
 
 Content write, replacement and deletion operations remain disabled over the network until the invitation-based identity, authentication and authorization design is implemented and verified. Do not expose anonymous upload or delete endpoints.
 
@@ -25,7 +25,7 @@ Content write, replacement and deletion operations remain disabled over the netw
 
 A guide is public only when `PublicationStatus = 'published'` **and** `ReviewedAtUtc` is non-null. Existing and newly inserted records default to `draft`. Public responses omit storage keys and filesystem paths. The endpoints currently expose metadata only; guide file streaming is not yet implemented.
 
-## General content read endpoints (planned)
+## General content read endpoints (implemented)
 
 ### `GET /api/content`
 
@@ -92,10 +92,10 @@ Expected statuses:
 ## Acceptance checklist for implementation
 
 - [x] Emergency-guide read routes return only reviewed, published public metadata.
-- [ ] Search, type, category and tag filters compose safely.
-- [ ] Pagination is bounded and stable under equal timestamps.
-- [ ] File reads stream and support byte ranges without loading the full file into memory.
+- [x] Search, type, category and tag filters compose safely.
+- [x] Pagination is bounded and stable under equal timestamps.
+- [x] File reads stream and support byte ranges without loading the full file into memory.
 - [ ] Missing file, metadata-only item and unavailable storage produce distinct safe responses.
-- [ ] No write endpoint is reachable anonymously.
+- [x] No write endpoint is reachable anonymously.
 - [ ] Tests cover invalid IDs, limits, filters, pagination, ETag, range requests and storage failures.
 - [ ] Existing messaging routes and records remain unchanged.
