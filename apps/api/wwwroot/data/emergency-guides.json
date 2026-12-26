@@ -890,9 +890,9 @@
       "category": "İlk Yardım",
       "icon": "☀️",
       "readingMinutes": 5,
-      "sourceName": "Resmî afet ve sağlık rehberlerinden derlenen genel güvenlik bilgisi",
-      "sourcePublishedAt": "Editoryal derleme · 24.12.2026",
-      "reviewStatus": "Editoryal içerik özeti; klinik uzman onayı değildir.",
+      "sourceName": "European Resuscitation Council (ERC) — Guidelines 2025 First Aid",
+      "sourcePublishedAt": "2025",
+      "reviewStatus": "ERC 2025 önerileriyle editoryal olarak güncellendi; sağlık uzmanı incelemesi bekliyor.",
       "sections": [
         {
           "heading": "Tehlike işaretleri",
@@ -906,10 +906,11 @@
         {
           "heading": "Hemen soğut",
           "bullets": [
-            "Kişiyi güneşten çıkarıp gölge/serin yere al; fazla giysileri gevşet veya çıkar.",
-            "Vücudu hızla soğut: serin suyla ıslat, fanla hava akımı oluştur, boyun/koltuk altı/kasık çevresine bezle sarılmış soğuk paket koy.",
-            "Bilinci açık, tamamen uyanık ve rahat yutabiliyorsa küçük yudumlarla su içebilir. Bilinç bulanıksa veya kusuyorsa ağızdan sıvı verme.",
-            "Egzersizi durdur; kişi kendini iyi hissetse bile aynı gün yoğun aktiviteye dönmesin."
+            "Kişiyi hemen sıcaktan çıkarıp gölge/serin yere al; acil yardım çağrısını soğutmaya başlarken yaptır. Yardım çağrısını soğutma bitsin diye geciktirme.",
+            "Fazla giysileri çıkar veya gevşet. Sıcak çarpmasında hızlı aktif soğutma hayat kurtarır; mümkünse boyundan aşağı tüm vücudu soğuk suya daldırma yöntemini yalnızca güvenli biçimde ve sürekli gözetimle uygula.",
+            "Suya daldırma mümkün değilse vücudu serin suyla ıslatıp yelpazele/fanla hava akımı oluştur; soğuk ıslak bez veya soğuk paketleri boyun, koltuk altı ve kasık çevresine uygula.",
+            "Kişiyi soğutma sırasında yalnız bırakma; bilincini ve solunumunu izle. Bilinç bulanıksa, nöbet geçiriyorsa veya yutması güvenli değilse ağızdan sıvı verme.",
+            "Soğutmayı ambulans/sağlık ekibi gelene kadar sürdür; mümkünse sağlık görevlilerinin yönlendirmesini izle. Kişinin kendini daha iyi hissetmesi tıbbi değerlendirme ihtiyacını ortadan kaldırmaz."
           ]
         },
         {
@@ -917,7 +918,8 @@
           "bullets": [
             "Bilinç bulanıklığı olan kişiye su/ilaç verme veya zorla içirme.",
             "Alkol, enerji içeceği veya çok tuzlu karışım verme.",
-            "Kişiyi yalnız bırakma ya da kendi başına araç kullanmasına izin verme."
+            "Kişiyi yalnız bırakma ya da kendi başına araç kullanmasına izin verme.",
+            "Acil yardım çağrısını soğutma işlemi için geciktirme; yalnızca gölgeye alıp beklemekle yetinme."
           ]
         }
       ]
@@ -1471,6 +1473,80 @@
           "paragraphs": [
             "Enkaz altında enerji tasarrufu ve dışarıya işaret verme önerileri AFAD'ın deprem sonrası rehberinden derlenmiştir. Ezilme yaralanmasının acil değerlendirilmesi ve rutin turnike uygulanmaması ANZCOR Guideline 9.1.7 ilk yardım önerileriyle uyumludur.",
             "Bu metin profesyonel arama-kurtarma eğitimi veya tıbbi müdahale protokolü değildir. Türkiye'de acil yardım için 112'yi ara."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yilan-hayvan-isirigi-ve-sokmalar",
+      "title": "Yılan Isırığı, Hayvan Isırıkları ve Böcek Sokmaları",
+      "summary": "Yılan ısırığında güvenli ilk yaklaşım, kuduz riski taşıyan hayvan temasları ve ciddi alerjik reaksiyon belirtileri.",
+      "category": "İlk Yardım",
+      "icon": "🐍",
+      "readingMinutes": 6,
+      "sourceName": "WHO — Snakebite Envenoming; WHO — Rabies; WHO — Animal Bites; ERC 2025 First Aid",
+      "sourcePublishedAt": "2026-12-26",
+      "reviewStatus": "Editoryal ilk yardım rehberi taslağı; sağlık uzmanı incelemesi bekliyor.",
+      "sections": [
+        {
+          "heading": "ŞİMDİ OLUYORSA — Önce güvenlik ve acil yardım",
+          "callout": "Nefes darlığı, dil/boğaz şişmesi, bayılma, hızla kötüleşme veya ciddi zehirlenme şüphesinde 112'yi ara.",
+          "bullets": [
+            "Hayvanı yakalamaya veya öldürmeye çalışma. Güvenli mesafeye geç; mümkünse türü uzaktan tanımla, fotoğraf için yaklaşma.",
+            "Isırılan/sokulan kişiyi sakin ve mümkün olduğunca hareketsiz tut. Yüzük, saat ve sıkı giysileri şişlik başlamadan çıkar.",
+            "Yılan ısırığı, yarasa teması veya deriyi bozan memeli ısırığında belirti beklemeden acil sağlık değerlendirmesi al."
+          ]
+        },
+        {
+          "heading": "Yılan ısırığı",
+          "bullets": [
+            "Kişiyi yürütme; güvenli şekilde sağlık kuruluşuna ulaştırılmasını sağla. Isırılan uzvu rahat ve hareketsiz pozisyonda destekle.",
+            "Şişlik gelişebileceği için yüzük, bileklik, saat ve sıkı giysileri çıkar.",
+            "Isırığın saatini not et; şişlik veya belirtilerin ilerleyişini sağlık ekibine anlat.",
+            "Yılanı yakalama, taşıma veya öldürme. Güvenli mesafeden çekilmiş fotoğraf zaten varsa sağlık ekibine göster."
+          ]
+        },
+        {
+          "heading": "Yılan ısırığında kesinlikle yapma",
+          "bullets": [
+            "Turnike uygulama; yarayı kesme, delme veya kanatmaya çalışma.",
+            "Zehri ağızla emme, vakum cihazı kullanma veya yara üzerine kimyasal/bitkisel madde sürme.",
+            "Buz, elektrik, yakma veya sıkı basınç bandajı uygulama. Basınçla hareketsizleştirme yalnızca belirli türler ve özel eğitimli uygulayıcılar için bölgesel protokole bağlıdır.",
+            "Kişiyi koşturma veya kendi başına araç kullandırma."
+          ]
+        },
+        {
+          "heading": "Köpek, kedi, yarasa ve diğer memeli ısırıkları",
+          "bullets": [
+            "Yara ve çizikleri hemen bol akan su ve sabunla en az 15 dakika yıka. Bu işlem kuduz bulaşma riskini azaltmada önemlidir.",
+            "Kanama varsa temiz bezle doğrudan bası uygula; ağır kanama veya derin yarada 112'yi ara.",
+            "Yara küçük görünse bile aynı gün sağlık kuruluşuna başvur. Kuduz aşısı/immünoglobulin ve tetanos gereksinimini sağlık personeli değerlendirir.",
+            "Yarasa ile doğrudan temas, ısırık fark edilmese bile acil sağlık değerlendirmesi gerektirebilir.",
+            "Hayvanın aşı durumu ve sahibine/konumuna ilişkin bilgileri sağlık ekibine ver; hayvanı kendin yakalamaya çalışma."
+          ]
+        },
+        {
+          "heading": "Arı, eşek arısı ve akrep sokması",
+          "bullets": [
+            "Sokulan bölgeyi sabunlu suyla temizle; ağrı ve şişlik için cilde doğrudan buz koymadan soğuk kompres kullan.",
+            "Nefes darlığı, hırıltı, dil/boğaz şişmesi, yaygın kurdeşenle birlikte baş dönmesi, bayılma veya hızla kötüleşme anafilaksi belirtisi olabilir: hemen 112'yi ara.",
+            "Kişinin kendisine reçete edilmiş adrenalin oto-enjektörü varsa kendi acil eylem planına ve cihaz talimatına göre kullanmasına yardımcı ol; sağlık yardımını geciktirme.",
+            "Ağız veya boğaz içinden sokulma, çoklu sokma, çocukta/yaşlıda belirgin kötüleşme ya da akrep sokmasında sistemik belirti varsa acil değerlendirme al."
+          ]
+        },
+        {
+          "heading": "Yardım gelene kadar",
+          "bullets": [
+            "Bilinç ve solunumu izle; kötüleşme olursa 112 çağrı görevlisinin talimatlarını uygula.",
+            "Isırık/sokma zamanı, etkilenen bölge, belirtiler ve yapılan ilk yardımı not et.",
+            "Yaraya baskı, kesme, emme, yakma veya geleneksel karışımlar uygulama."
+          ]
+        },
+        {
+          "heading": "Kaynak ve sınırlar",
+          "paragraphs": [
+            "Yılan ısırığı ilk yardımı WHO Snakebite Envenoming; hayvan ısırığında 15 dakika yıkama ve kuduz sonrası korunma WHO Rabies; böcek/akrep sokmalarında genel ilkeler WHO Animal Bites; ciddi alerjik reaksiyon yaklaşımı ERC 2025 First Aid kaynaklarına dayalı olarak özetlenmiştir.",
+            "Zehirli türler ve uygun tedavi bölgeye göre değişir. Basınçlı bandaj gibi özel yöntemler genel halka yönelik talimat değildir. Bu rehber tanı veya tedavi yerine geçmez; sağlık kuruluşuna başvur ve Türkiye'de acil durumda 112'yi ara."
           ]
         }
       ]
