@@ -1,25 +1,161 @@
+1/5 - Yeni surum indiriliyor ve SENTINEL calisirken derleniyor...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:10 --:--:--     0100 12980    0 12980    0     0   1127      0 --:--:--  0:00:11 --:--:--  2531100  155k    0  155k    0     0  13573      0 --:--:--  0:00:11 --:--:-- 36712
+Release derlemesi yapiliyor...
+  Determining projects to restore...
+  Restored /opt/sentinel/.staging-20261226123925-5524/src/Sentinel.Api.csproj (in 18.24 sec).
+  Sentinel.Api -> /opt/sentinel/.staging-20261226123925-5524/src/bin/Release/net10.0/Sentinel.Api.dll
+  Sentinel.Api -> /opt/sentinel/.staging-20261226123925-5524/bin/
+Derleme basarili. Mevcut servis henuz durdurulmadi.
 
-=== TERMUX / SENTINEL DURUM TESPITI ===
-Tarih: 2026-12-26 12:30:33 +03
+2/5 - Mevcut SENTINEL durduruluyor...
+Kiwix durduruluyor...
+Kiwix durduruldu.
+Termux uzerinden SENTINEL surecleri durduruluyor...
+Bulunan PID'ler: 3534
+SENTINEL durduruldu; HTTP portu yanit vermiyor.
 
-[1] Termux servis durumu:
-{"status":"ok","application":"SENTINEL","version":"0.1.0","node":"SENTINEL","scheme":"http","port":8080,"utc":"2026-12-26T09:30:33.5788703+00:00"}
-SENTINEL calisiyor (HTTP OK), port 8080.
-Kiwix calisiyor, port 8081.
+3/5 - Yeni surum yedekli sekilde devreye aliniyor...
+Yeni dosyalar yerlestirildi. Yedek: /opt/sentinel/.backup-20261226123925-5524
 
-[2] Debian icinde HTTP, port ve surec kontrolu:
---- SENTINEL /health ---
-{"status":"ok","application":"SENTINEL","version":"0.1.0","node":"SENTINEL","scheme":"http","port":8080,"utc":"2026-12-26T09:30:35.5774335+00:00"}
---- TCP portlari ---
-ss komutu yok
+4/5 - SENTINEL yeniden baslatiliyor ve HTTP kontrol ediliyor...
+Kiwix kontrol ediliyor ve baslatiliyor...
+Kiwix hazir: port 8081.
+SENTINEL baslatiliyor...
+SENTINEL HTTP yaniti vermedi. Log:
+info: Sentinel.Api[0]
+      SENTINEL started. Node=SENTINEL; HttpPort=8080; Environment=Production; DataDirectory=/root/.local/share/SENTINEL
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType2`7' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /health'
+info: Sentinel.Api[0]
+      HTTP GET /health responded 200 in 227.4 ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType2`7' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /health'
+info: Sentinel.Api[0]
+      HTTP GET /health responded 200 in 17.4 ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType2`7' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /health'
+info: Sentinel.Api[0]
+      HTTP GET /health responded 200 in 9.9 ms
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType2`7' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /health'
+info: Sentinel.Api[0]
+      HTTP GET /health responded 200 in 4.3 ms
+[2026-12-26 12:41:34 +0300] SENTINEL stop requested.
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Sentinel.Api[0]
+      SENTINEL stopping. Node=SENTINEL; Port=8080
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType2`7' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /health'
+info: Sentinel.Api[0]
+      HTTP GET /health responded 200 in 2.9 ms
+[2026-12-26 12:41:37 +0300] SENTINEL stopped; health endpoint is not responding.
+[2026-12-26 12:41:46 +0300] SENTINEL start requested.
+[2026-12-26 12:42:02 +0300] ERROR: SENTINEL did not answer the startup health check.
+HATA: Yeni surum baslatilamadi. Onceki surume donuluyor...
+Kiwix durduruluyor...
+Kiwix durduruldu.
+Termux uzerinden SENTINEL surecleri durduruluyor...
+Bulunan PID'ler: 5828
+SENTINEL durduruldu; HTTP portu yanit vermiyor.
+Onceki dosyalar geri yuklendi.
+Eski surum yeniden baslatiliyor...
+Kiwix kontrol ediliyor ve baslatiliyor...
+Kiwix hazir: port 8081.
+SENTINEL baslatiliyor...
+SENTINEL HTTP yaniti vermedi. Log:
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /health'
+info: Sentinel.Api[0]
+      HTTP GET /health responded 200 in 4.3 ms
+[2026-12-26 12:41:34 +0300] SENTINEL stop requested.
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Sentinel.Api[0]
+      SENTINEL stopping. Node=SENTINEL; Port=8080
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType2`7' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /health'
+info: Sentinel.Api[0]
+      HTTP GET /health responded 200 in 2.9 ms
+[2026-12-26 12:41:37 +0300] SENTINEL stopped; health endpoint is not responding.
+[2026-12-26 12:41:46 +0300] SENTINEL start requested.
+[2026-12-26 12:42:02 +0300] ERROR: SENTINEL did not answer the startup health check.
+[2026-12-26 12:42:02 +0300] SENTINEL stop requested.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://[::]:8080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /opt/sentinel
+info: Sentinel.Api[0]
+      SENTINEL started. Node=SENTINEL; HttpPort=8080; Environment=Production; DataDirectory=/root/.local/share/SENTINEL
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Sentinel.Api[0]
+      SENTINEL stopping. Node=SENTINEL; Port=8080
+[2026-12-26 12:42:05 +0300] SENTINEL stopped; health endpoint is not responding.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType2`7' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /health'
+info: Sentinel.Api[0]
+      HTTP GET /health responded 200 in 193.5 ms
+[2026-12-26 12:42:12 +0300] SENTINEL start requested.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://[::]:8080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /opt/sentinel
+info: Sentinel.Api[0]
+      SENTINEL started. Node=SENTINEL; HttpPort=8080; Environment=Production; DataDirectory=/root/.local/share/SENTINEL
+[2026-12-26 12:42:30 +0300] ERROR: SENTINEL did not answer the startup health check.
 
---- SENTINEL / Kiwix surecleri ---
-u0_a247   3489     1  0 09:05 pts/0    00:00:02 /data/data/com.termux/files/usr/bin/proot --kill-on-exit --link2symlink --sysvipc --kernel-release=\Linux\localhost\6.17.0-PRoot-Distro\#1 SMP PREEMPT_DYNAMIC Fri, 10 Oct 2025 00:00:00 +0000\aarch64\localdomain\-1\ -L --change-id=0:0 --rootfs=. --cwd=/root --bind=/dev --bind=/proc --bind=/sys --bind=/dev/urandom:/dev/random --bind=/proc/self/fd/0:/dev/stdin --bind=/proc/self/fd/1:/dev/stdout --bind=/proc/self/fd/2:/dev/stderr --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sys_empty:/sys/fs/selinux --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/loadavg:/proc/loadavg --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sysctl_entry_cap_last_cap:/proc/sys/kernel/cap_last_cap --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sysctl_inotify_max_user_watches:/proc/sys/fs/inotify/max_user_watches --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sysctl_kernel_overflowuid:/proc/sys/kernel/overflowuid --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sysctl_kernel_overflowgid:/proc/sys/kernel/overflowgid --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/shm:/dev/shm --bind=/data/app --bind=/data/dalvik-cache --bind=/storage --bind=/data/data/com.termux/cache --bind=/data/data/com.termux/files/home --bind=/system --bind=/system/vendor --bind=/plat_property_contexts --bind=/data/data/com.termux/files/usr /bin/bash -c bash -lc 'BIN="$(find /opt/kiwix-tools -type f -name kiwix-serve -perm -111 -print -quit)"; ZIM="/opt/sentinel/data/kiwix/wikipedia_tr_all_maxi_2026-09.zim"; test -x "$BIN" && test -s "$ZIM" || exit 1; exec "$BIN" --port=8081 "$ZIM"'
-u0_a247   3504  3489  0 09:05 pts/0    00:00:01 /opt/kiwix-tools/kiwix-tools_linux-aarch64-4.0.0/kiwix-serve --port=8081 /opt/sentinel/data/kiwix/wikipedia_tr_all_maxi_2026-09.zim
-u0_a247   3526     1  1 09:05 pts/0    00:00:19 /data/data/com.termux/files/usr/bin/proot --kill-on-exit --link2symlink --sysvipc --kernel-release=\Linux\localhost\6.17.0-PRoot-Distro\#1 SMP PREEMPT_DYNAMIC Fri, 10 Oct 2025 00:00:00 +0000\aarch64\localdomain\-1\ -L --change-id=0:0 --rootfs=. --cwd=/root --bind=/dev --bind=/proc --bind=/sys --bind=/dev/urandom:/dev/random --bind=/proc/self/fd/0:/dev/stdin --bind=/proc/self/fd/1:/dev/stdout --bind=/proc/self/fd/2:/dev/stderr --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sys_empty:/sys/fs/selinux --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/loadavg:/proc/loadavg --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sysctl_entry_cap_last_cap:/proc/sys/kernel/cap_last_cap --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sysctl_inotify_max_user_watches:/proc/sys/fs/inotify/max_user_watches --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sysctl_kernel_overflowuid:/proc/sys/kernel/overflowuid --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/sysdata/sysctl_kernel_overflowgid:/proc/sys/kernel/overflowgid --bind=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/shm:/dev/shm --bind=/data/app --bind=/data/dalvik-cache --bind=/storage --bind=/data/data/com.termux/cache --bind=/data/data/com.termux/files/home --bind=/system --bind=/system/vendor --bind=/plat_property_contexts --bind=/data/data/com.termux/files/usr /bin/bash -c bash -lc 'cd /opt/sentinel && exec /opt/dotnet/dotnet /opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll'
-u0_a247   3534  3526  1 09:05 pts/0    00:00:25 /opt/dotnet/dotnet /opt/sentinel/bin/Release/net10.0/Sentinel.Api.dll
-
-=== TESPIT TAMAMLANDI ===
-Not: Veritabani, mesaj icerikleri ve uygulama loglari bu rapora dahil edilmedi.
-
-[GitHub] Sonuc gonderiliyor: denisgoksel/Sentinel/diagnostics/latest.txt
+[SCRIPT EXIT CODE] 1
