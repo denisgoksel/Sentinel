@@ -1,3 +1,51 @@
+0/5 - LG V20 icin SENTINEL baslaticisi guncelleniyor...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100   7325 100   7325   0      0  26331      0                              0100   7325 100   7325   0      0  26258      0                              0100   7325 100   7325   0      0  26192      0                              0
 Baslatici guncellendi: log rotasyonu ve sentinel logs komutu etkin.
+[GitHub raporu] BASARILI: https://github.com/denisgoksel/Sentinel/blob/main/diagnostics/latest.txt
+1/5 - Yeni surum indiriliyor ve SENTINEL calisirken derleniyor...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:10 --:--:--     0100 40957    0 40957    0     0   3610      0 --:--:--  0:00:11 --:--:--  8460100  155k    0  155k    0     0  13864      0 --:--:--  0:00:11 --:--:-- 40387
+Release derlemesi yapiliyor...
+  Determining projects to restore...
+  Restored /opt/sentinel/.staging-20261226124549-6228/src/Sentinel.Api.csproj (in 6.52 sec).
+  Sentinel.Api -> /opt/sentinel/.staging-20261226124549-6228/src/bin/Release/net10.0/Sentinel.Api.dll
+  Sentinel.Api -> /opt/sentinel/.staging-20261226124549-6228/bin/
+Derleme basarili. Mevcut servis henuz durdurulmadi.
+
+2/5 - Mevcut SENTINEL durduruluyor...
+Kiwix durduruluyor...
+Kiwix durduruldu.
+Termux uzerinden SENTINEL surecleri durduruluyor...
+Bulunan PID'ler: 5983
+SENTINEL durduruldu; HTTP portu yanit vermiyor.
+
+3/5 - Yeni surum yedekli sekilde devreye aliniyor...
+Yeni dosyalar yerlestirildi. Yedek: /opt/sentinel/.backup-20261226124549-6228
+
+4/5 - SENTINEL yeniden baslatiliyor ve HTTP kontrol ediliyor...
+Kiwix kontrol ediliyor ve baslatiliyor...
+Kiwix hazir: port 8081.
+SENTINEL baslatiliyor...
+SENTINEL HTTP olarak dogrulandi.
+Port: 8080
+Yerel: http://127.0.0.1:8080
+Log: /data/data/com.termux/files/home/.sentinel-proot.log
+Kiwix: calisiyor (port 8081)
+
+5/6 - Termux test betigi de guncelleniyor...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100   6999 100   6999   0      0  18748      0                              0100   6999 100   6999   0      0  18671      0                              0100   6999 100   6999   0      0  18638      0                              0
+test-com.sh guncellendi: /data/data/com.termux/files/home/test-com.sh
+
+Guncelleme basarili.
+Yedek Debian icinde korunuyor: /opt/sentinel/.backup-20261226124549-6228
+{"status":"ok","application":"SENTINEL","version":"0.1.0","node":"SENTINEL","scheme":"http","port":8080,"utc":"2026-12-26T09:49:43.8982422+00:00"}
+SENTINEL calisiyor (HTTP OK), port 8080.
+Kiwix calisiyor, port 8081.
 
 [SCRIPT EXIT CODE] 0
