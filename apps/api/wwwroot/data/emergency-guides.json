@@ -1409,6 +1409,71 @@
           ]
         }
       ]
+    },
+    {
+      "id": "enkazda-mahsur-kalma-ve-ezilme",
+      "title": "Enkazda Mahsur Kalma ve Ezilme Yaralanması",
+      "summary": "Enkaz altındayken enerjiyi koruma ve yardım sinyali verme; dışarıdaysan güvenli davranma ve ezilme yaralanmasını tanıma.",
+      "category": "Deprem",
+      "icon": "🆘",
+      "readingMinutes": 6,
+      "sourceName": "AFAD — Deprem Öncesi, Anı ve Sonrası; ANZCOR Guideline 9.1.7 — Crush Injury; WHO — Public Health Advice After an Earthquake",
+      "sourcePublishedAt": "2026-12-26",
+      "reviewStatus": "Editoryal saha rehberi taslağı; arama-kurtarma ve sağlık uzmanı incelemesi bekliyor.",
+      "sections": [
+        {
+          "heading": "ŞİMDİ ENKAZ ALTINDAYSAN — Önce kendini ve çevreni değerlendir",
+          "callout": "Ağır molozu kaldırmaya, sıkıştığın yerden zorla çıkmaya veya yapıyı hareket ettirmeye çalışma. İkincil çökme ölümcül olabilir.",
+          "bullets": [
+            "Panikle ani hareket etme. Solunumunu, kanamayı ve ağrıyı kontrol et; ciddi yaralanma veya kırık şüphesinde gereksiz hareket etme.",
+            "Ağız ve burnunu tozdan korumak için elindeki temiz kumaşı kullan. Toz bulutunu artıracak hareketlerden kaçın.",
+            "Güvenli biçimde erişebiliyorsan telefonla 112'ye kısa mesaj/arama yap; konumunu, kaç kişi olduğunuzu, yaralanmaları ve sıkışma durumunu bildir. Telefon pilini koru.",
+            "Kurtarma ekiplerinin sesini dinle. Makine ve çalışma sesleri varken bağırarak enerjini tüketme; sessizlik/dinleme anında seslen veya sert bir yüzeye aralıklı vur.",
+            "Düdük varsa kullan. Elinle veya ayağınla boru ya da duvara vurabiliyorsan aralıklı ve tekrarlanabilir işaret ver.",
+            "Ateş, çakmak veya kibrit kullanma. Gaz kaçağı ve oksijen azalması riski olabilir.",
+            "Su veya yiyecek bulmak için tehlikeli boşluklara uzanma; mevcut enerjini koru ve kurtarma ekibinin talimatlarını izle."
+          ]
+        },
+        {
+          "heading": "ENKAZIN DIŞINDAYSAN — Kurtarma ekibinin güvenliğini tehlikeye atma",
+          "bullets": [
+            "Hasarlı binaya, enkaz boşluklarına veya çatlamış duvarların altına girme. Artçı sarsıntı ve ikincil çökme riski vardır.",
+            "Ağır beton, kolon, kiriş veya büyük molozu kaldırmaya çalışma; yapısal parçaları çekme ya da kesme.",
+            "112'ye adresi, binanın durumunu, ses duyulan noktayı ve tahmini mahsur kişi sayısını bildir. Mümkünse güvenli mesafeden ekipleri yönlendir.",
+            "Ses duyarsan çevredekileri susturup dinle; kişinin yerini ve duyduğun saati not et. Kurtarma ekibine aktar.",
+            "Mahsur kişiyle iletişim kurabiliyorsan sakin ve kısa konuş; bulunduğu yeri, yaralı olup olmadığını ve yanında başka kişi bulunup bulunmadığını sor.",
+            "Yalnızca yüzeydeki hafif ve güvenli biçimde alınabilen engelleri, kendini ve kişiyi tehlikeye atmadan kaldır. Şüphedeysen dokunma ve ekibi bekle.",
+            "Kurtarma ekipleri geldiğinde çalışma alanından çekil; yalnızca görev verildiğinde yardım et."
+          ]
+        },
+        {
+          "heading": "Ezilme yaralanması: görünenden daha ciddi olabilir",
+          "callout": "Ağır bir cismin altında sıkışan veya uzun süre hareketsiz kalan kişi, dışarıdan iyi görünse bile acil hastane değerlendirmesine ihtiyaç duyabilir.",
+          "bullets": [
+            "Ezilme; kanama, kırık, kas ve sinir hasarı, dolaşım bozukluğu ve sonradan gelişebilen ciddi böbrek/kalp sorunlarına yol açabilir.",
+            "Sıkışma süresini, hangi vücut bölgesinin baskı altında kaldığını ve kişinin ne zaman çıkarıldığını 112 ve sağlık ekibine bildir.",
+            "Kişiyi yalnızca güvenliyse ve ağır ekipman/enkaz hareketi gerektirmiyorsa destekle; profesyonel kurtarma ve sağlık ekiplerinin yönlendirmesini izle.",
+            "Dış kanama varsa temiz bezle doğrudan bası uygula; saplanmış cismi çıkarma. Kişiyi sıcak tut ve solunum/bilinç değişimini izle.",
+            "Ezilme kuvveti ortadan kalktıktan sonra kişi iyi hissetse bile acil tıbbi değerlendirme gerekir. Belirti çıkmasını bekleme."
+          ]
+        },
+        {
+          "heading": "Yapma",
+          "bullets": [
+            "Enkazı rastgele kazma, kolon/kirişe müdahale etme veya ağır parçaları tek başına kaldırma.",
+            "Sıkışmış uzva rutin olarak ip/tel turnike bağlama; turnike yalnızca yaşamı tehdit eden uzuv kanamasında uygun ekipman ve eğitimle değerlendirilir.",
+            "Kişiye ilaç, yiyecek veya içecek verme; özellikle bilinci bulanık veya yaralı kişiye ağızdan bir şey verme.",
+            "Kurtarma ekiplerinin çalışmasını engelleyecek şekilde enkazın üzerine çıkma veya çevresinde kalabalık oluşturma."
+          ]
+        },
+        {
+          "heading": "Kaynak ve sınırlar",
+          "paragraphs": [
+            "Enkaz altında enerji tasarrufu ve dışarıya işaret verme önerileri AFAD'ın deprem sonrası rehberinden derlenmiştir. Ezilme yaralanmasının acil değerlendirilmesi ve rutin turnike uygulanmaması ANZCOR Guideline 9.1.7 ilk yardım önerileriyle uyumludur.",
+            "Bu metin profesyonel arama-kurtarma eğitimi veya tıbbi müdahale protokolü değildir. Türkiye'de acil yardım için 112'yi ara."
+          ]
+        }
+      ]
     }
   ]
 }
