@@ -56,6 +56,19 @@ public sealed class EmergencyGuidePackageTests
         }
     }
 
+
+    [Fact]
+    public void EmergencyGuidePage_UsesLegacyAndroidCompatibleSearchCode()
+    {
+        var path = FindRepositoryFile("apps/api/wwwroot/emergency.html");
+        var html = File.ReadAllText(path);
+
+        Assert.DoesNotContain(".flatMap(", html, StringComparison.Ordinal);
+        Assert.Contains("function allText(g){var parts=", html, StringComparison.Ordinal);
+        Assert.Contains("fetch('/data/emergency-guides.json'", html, StringComparison.Ordinal);
+        Assert.Contains("bundleUpdatedAt=data.bundleUpdatedAt", html, StringComparison.Ordinal);
+    }
+
     private static string RequiredString(JsonElement element, string property)
     {
         Assert.True(element.TryGetProperty(property, out var value), $"Missing property: {property}");
