@@ -2004,6 +2004,70 @@
           ]
         }
       ]
+    },
+    {
+      "id": "afet-sonrasi-ilac-guvenligi",
+      "title": "Afet Sonrası İlaç Güvenliği: Sel, Yangın ve Elektrik Kesintisi",
+      "summary": "Islanmış, aşırı ısınmış veya soğuk zinciri bozulmuş ilaçları değerlendirme; reçete ve ilaç listesini koruma.",
+      "category": "Afet Sonrası Yaşam",
+      "icon": "💊",
+      "readingMinutes": 5,
+      "sourceName": "FDA — Safe Drug Use After a Natural Disaster; FDA — Natural Disaster Preparedness and Response",
+      "sourcePublishedAt": "2026-12-26",
+      "reviewStatus": "FDA kaynaklarıyla hazırlanmış editoryal ilaç güvenliği rehberi taslağı; eczacı/klinik farmakoloji uzmanı incelemesi bekliyor.",
+      "sections": [
+        {
+          "heading": "Afet öncesi ilaç hazırlığı",
+          "bullets": [
+            "Kullandığın ilaçların adını, etken maddesini, gücünü, kullanım saatini, neden kullanıldığını ve alerjilerini güncel listede tut.",
+            "Reçete/rapor kopyalarını, doktor ve eczane iletişim bilgilerini su geçirmez dosyada sakla.",
+            "İlaçları sel suyu ulaşamayacak, aşırı sıcak/soğuk ve doğrudan güneşten uzak bir yerde tut.",
+            "Düzenli kullandığın ilaçların yedeğini ve erken reçete yenileme imkânını eczacı/hekiminle önceden planla."
+          ]
+        },
+        {
+          "heading": "Sel suyu veya kirli suya maruz kalan ilaç",
+          "callout": "Ambalajı sağlam görünse bile sel suyu/kirli suyla temas eden ilaç kontamine olabilir. Kullanmadan önce eczacı veya sağlık profesyoneline danış.",
+          "bullets": [
+            "Islanmış kutu, blister, şişe, damlalık veya kapakları kontrol et; kirli suyun temas ettiği ilaçları güvenli kabul etme.",
+            "Islanmış, şekli/rengi/kokusu değişmiş, yapışmış veya ambalajı bozulmuş ilacı kullanma.",
+            "İlaçları çocuklardan ve diğer kişilerden ayrı tut; eczacıya göstermek için ürün adını ve ambalaj bilgisini sakla."
+          ]
+        },
+        {
+          "heading": "Yangın, aşırı sıcak ve duman maruziyeti",
+          "bullets": [
+            "Yangın ısısı, duman veya aşırı sıcak ilaçların etkinliğini bozabilir; görünüşü normal olsa bile güvenilirliğini varsayma.",
+            "Aşırı ısıya maruz kalan ilaç için eczacı, üretici veya sağlık kuruluşundan ürün bazında değerlendirme al.",
+            "İlaçları araç içinde, güneş altında veya soba/ocak yanında bırakma."
+          ]
+        },
+        {
+          "heading": "Buzdolabında saklanan ilaçlar",
+          "bullets": [
+            "Soğuk zincir gereksinimi ilaca göre değişir; prospektüs/etiket sıcaklık aralığına ve izin verilen süreye bak.",
+            "Elektrik kesintisinde buzdolabı kapağını kapalı tut; ilacı doğrudan buz veya donmuş jel paketiyle temas ettirme.",
+            "Sıcaklık kaydı bilinmiyorsa ilacı kendiliğinden atma veya kullanmaya devam etme kararı verme; eczacı/üreticiye ürün adı ve maruz kaldığı süre/sıcaklık hakkında danış.",
+            "Yaşam kurtarıcı ilacın yerine yenisi bulunamıyorsa acil sağlık profesyonelinden gecikmeden yönlendirme al."
+          ]
+        },
+        {
+          "heading": "İlaçları hazırlama ve kullanma",
+          "bullets": [
+            "Tozdan sıvı hazırlanan ilaçları yalnızca ürün talimatında belirtilen suyla hazırla; güvenli içme suyu yoksa eczacı/sağlık ekibine danış.",
+            "Tabletleri veya sıvıları farklı ilaç kutularına karıştırma; etiketi ve son kullanma tarihini okunur tut.",
+            "Doz atlandıysa çift doz alma; kişisel doz planı için eczacı/hekime danış.",
+            "İlaçları paylaşma, başka kişinin reçetesini kullanma veya afet nedeniyle kendi kendine ilaç değişikliği yapma."
+          ]
+        },
+        {
+          "heading": "Kaynak ve sınırlar",
+          "paragraphs": [
+            "Bu rehber FDA'nın doğal afet sonrası ilaç güvenliği ve afet hazırlığında ilaçların saklanması rehberlerinden derlenmiştir. Sıcaklık dayanımı ve kullanım süresi her ilaç için farklıdır; ürün etiketi, üretici ve eczacı değerlendirmesi önceliklidir.",
+            "Bu içerik ilaç tedavisi veya doz değişikliği önermez. Acil sağlık sorunu veya yaşam kurtarıcı ilaca erişim kesintisi varsa sağlık kuruluşuna başvur; Türkiye'de acil durumda 112'yi ara."
+          ]
+        }
+      ]
     }
   ]
 }
