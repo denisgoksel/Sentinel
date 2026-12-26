@@ -17,7 +17,7 @@
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id)};
-var guides=[],active='',sequence=0;
+var guides=[],active='',sequence=0,bundleUpdatedAt='';
 var topicMeta={
  'Deprem':['⌁','Sarsıntı öncesi, sırası ve sonrası'],
  'Hazırlık':['🎒','Afet çantası ve aile planı'],
@@ -65,16 +65,16 @@ function detail(id){
   return out+'</section>';
  }).join('');
  d.innerHTML='<button id="close" type="button">← Rehberlere dön</button>'+
-  '<div class="detail-meta">'+esc(g.category)+' · '+esc(g.readingMinutes)+' dk okuma · Son içerik kontrolü: '+esc(g.reviewedAt||'24.12.2026')+'</div>'+
+  '<div class="detail-meta">'+esc(g.category)+' · '+esc(g.readingMinutes)+' dk okuma · Paket güncellemesi: '+esc(bundleUpdatedAt||'Tarih belirtilmemiş')+'</div>'+
   '<h2>'+esc(g.title)+'</h2><p class="lead">'+esc(g.summary)+'</p>'+sections+
-  '<div class="source-box"><strong>Güvenlik notu</strong><p>Bu rehber genel güvenlik ve ilk yardım bilgilendirmesidir; klinik uzman onayı veya uygulamalı eğitim yerine geçmez.</p><p>Olay yerindeki tehlikeler ve yetkili ekiplerin güncel talimatları her zaman önceliklidir.</p></div>';
+  '<div class="source-box"><strong>Güvenlik notu</strong><p>Bu rehber genel güvenlik ve ilk yardım bilgilendirmesidir; klinik uzman onayı veya uygulamalı eğitim yerine geçmez.</p><p>'+esc(g.reviewStatus||'Uzman inceleme durumu belirtilmemiş.')+'</p><p>Olay yerindeki tehlikeler ve yetkili ekiplerin güncel talimatları her zaman önceliklidir.</p></div>';
  d.hidden=false;$('close').onclick=function(){d.hidden=true;$('items').scrollIntoView({behavior:'smooth',block:'start'})};
  d.scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('searchForm').addEventListener('submit',function(e){e.preventDefault();active='';categories();search($('q').value.trim())});
 $('q').addEventListener('input',function(){if(this.value.trim()===''){active='';categories();search('')}});
 fetch('/data/emergency-guides.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(function(data){
- guides=data.guides||[];$('status').textContent='Yerel rehberler hazır';$('subtitle').textContent=guides.length+' çevrimdışı rehber yüklendi';categories();search('');
+ guides=data.guides||[];bundleUpdatedAt=data.bundleUpdatedAt||'';$('status').textContent='Yerel rehberler hazır';$('subtitle').textContent=guides.length+' çevrimdışı rehber yüklendi';categories();search('');
 }).catch(function(){
  $('status').textContent='İçerik yüklenemedi';
  $('items').innerHTML='<div class="empty">Çevrimdışı rehber paketi bulunamadı. Sunucudaki /data/emergency-guides.json dosyasını kontrol et.</div>';
