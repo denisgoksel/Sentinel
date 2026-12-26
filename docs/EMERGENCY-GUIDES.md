@@ -52,11 +52,12 @@ Yayın öncesi uzman inceleme öncelikleri ve 35 rehberin tamamı için kontrol 
 - Rehber metinleri okunabilir satır aralığı ve dokunma alanlarıyla gösterilir.
 - Uzun başlıklar ve paragraflar yatay taşma oluşturmamalıdır.
 
-## Sonraki işler
+## Kapanış ve kalan yayın kapıları
 
-- Kalan rehberleri aynı senaryo derinliğine yükselt: deprem, bina yangını, sel, fırtına/heyelan/çığ, karbonmonoksit, sıcak/soğuk, kalp krizi/inme, alerjik reaksiyon, astım, kan şekeri düşmesi, nöbet ve tahliye.
-- Tıbbi ve teknik açıdan kritik rehberler için uzman inceleme/versiyon kaydı.
-- Rehberler için resimli/şemalı, düşük bant genişlikli ve çevrimdışı görsel kartlar.
-- İçerik sürümü/hash doğrulaması ve güvenli paket güncelleme mekanizması.
-- Gerçek iPhone Safari ve Android cihazlarda görsel ve dokunma kabul testi.
-- Mesajlaşma veritabanı ve çalışan mesajlaşma akışından bağımsız kal.
+- 38 rehberlik ilk içerik paketi tamamlandı; yeni rehber eklemek yerine mevcut içeriklerin uzman incelemesine ve sürüm kontrollü düzeltmelere odaklan.
+- Ana sayfa Acil Durum kartı `/emergency.html` sayfasına bağlıdır. Sayfa rehber JSON paketini aynı SENTINEL sunucusundan yükler; internet bağlantısı gerektirmez, ancak cihazın SENTINEL yerel ağına erişmesi gerekir.
+- CI, JSON yapısını/benzersiz kimlikleri/içerik bölümlerini, eski Android WebView arama uyumluluğunu ve ana sayfa bağlantısını doğrular.
+- Gerçek iPhone Safari ve LG V20 Android WebView üzerinde kategori, arama, detay, uzun metin, geri dönüş ve internet kapalıyken yerel ağ erişimi kabul testleri tamamlanmalıdır.
+- P0 ve P1 rehberlerin uzman incelemesi, inceleyen kişi/kurum ve sürüm kaydı olmadan klinik/teknik onay iddiası yapılmamalıdır.
+- İleride düşük bant genişlikli resimli kartlar ve içerik paketi imza/hash doğrulaması ayrı sürüm kapsamı olarak ele alınabilir.
+- Acil Durum modülü, mesajlaşma veritabanından bağımsız statik içerik olarak kalır.
