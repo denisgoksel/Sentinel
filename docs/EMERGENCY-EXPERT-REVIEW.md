@@ -31,10 +31,9 @@
 
 ## P1 — Diğer rehberler
 
-| Afet Sonrası İlaç Güvenliği: Sel, Yangın ve Elektrik Kesintisi (`afet-sonrasi-ilac-guvenligi`) | Bekliyor — eczacı/klinik farmakoloji uzmanı |
-
 | Rehber | İçerik sahibi incelemesi |
 |---|---|
+| Afet Sonrası İlaç Güvenliği: Sel, Yangın ve Elektrik Kesintisi (`afet-sonrasi-ilac-guvenligi`) | Bekliyor — eczacı/klinik farmakoloji uzmanı |
 | Deprem: Önce, Sırasında ve Sonrasında (`deprem-guvenli-davranis`) | Bekliyor — ilgili AFAD/yangın/halk sağlığı/teknik uzman |
 | Afet Çantası: İlk 72 Saat (`afet-cantasi-72-saat`) | Bekliyor — ilgili AFAD/yangın/halk sağlığı/teknik uzman |
 | Yangın: Fark Et, Uyar, Güvenle Tahliye Ol (`yangin-ev-ve-bina`) | Bekliyor — ilgili AFAD/yangın/halk sağlığı/teknik uzman |
