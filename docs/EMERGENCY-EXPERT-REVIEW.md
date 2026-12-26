@@ -3,7 +3,7 @@
 > Bu liste yayın öncesi uzman incelemesini planlamak içindir. Hiçbir rehber, yalnızca kaynak adı eklenmiş olması nedeniyle uzman onaylı sayılmaz.
 
 - Paket tarihi: 2026-12-26
-- Rehber sayısı: 37
+- Rehber sayısı: 38
 - Durum: İçerik editoryal taslaktır; klinik/teknik uzman imzası henüz alınmamıştır.
 
 ## İnceleme öncelikleri
@@ -35,6 +35,7 @@
 | Rehber | İçerik sahibi incelemesi |
 |---|---|
 | Afet Sonrası İlaç Güvenliği: Sel, Yangın ve Elektrik Kesintisi (`afet-sonrasi-ilac-guvenligi`) | Bekliyor — eczacı/klinik farmakoloji uzmanı |
+| Afette Bebek ve Küçük Çocuk Beslenmesi (`bebek-cocuk-beslenme-afet`) | Bekliyor — çocuk sağlığı/beslenme uzmanı |
 | Deprem: Önce, Sırasında ve Sonrasında (`deprem-guvenli-davranis`) | Bekliyor — ilgili AFAD/yangın/halk sağlığı/teknik uzman |
 | Afet Çantası: İlk 72 Saat (`afet-cantasi-72-saat`) | Bekliyor — ilgili AFAD/yangın/halk sağlığı/teknik uzman |
 | Yangın: Fark Et, Uyar, Güvenle Tahliye Ol (`yangin-ev-ve-bina`) | Bekliyor — ilgili AFAD/yangın/halk sağlığı/teknik uzman |
