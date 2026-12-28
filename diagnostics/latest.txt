@@ -1,5 +1,80 @@
-Updater surumu kontrol ediliyor...
+[UPDATER VERSION] 2026-12-28-maplibre-verify-v2
+0/5 - LG V20 icin SENTINEL baslaticisi guncelleniyor...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100   8114 100   8114   0      0 115.3k      0                              0100   8114 100   8114   0      0 114.9k      0                              0100   8114 100   8114  100   8114 100   8114   0      0 115.3k      0        Updater surumu kontrol ediliyor...
 [UPDATER INSTALLED] 2026-12-28-maplibre-verify-v2 -> /data/data/com.termux/files/home/update-web.sh
 Baslatici guncellendi: log rotasyonu ve sentinel logs komutu etkin.
+[GitHub raporu] BASARILI: https://github.com/denisgoksel/Sentinel/blob/main/diagnostics/latest.txt
+1/5 - Yeni surum indiriliyor ve SENTINEL calisirken derleniyor...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:10 --:--:--     0100 40973    0 40973    0     0   3541      0 --:--:--  0:00:11 --:--:--  8179100  181k    0  181k    0     0  15805      0 --:--:--  0:00:11 --:--:-- 44549
+MapLibre ve Shortbread yerel varliklari hazirlaniyor...
+MapLibre GL JS 5.6.2 indiriliyor...
+Shortbread Open Sans glyph dosyalari indiriliyor...
+Glyph indiriliyor: 0-255
+Glyph indiriliyor: 256-511
+Glyph indiriliyor: 512-767
+Glyph indiriliyor: 768-1023
+Glyph indiriliyor: 1024-1279
+Glyph indiriliyor: 1280-1535
+Glyph indiriliyor: 7680-7935
+Glyph indiriliyor: 7936-8191
+Glyph indiriliyor: 8192-8447
+Glyph indiriliyor: 8448-8703
+Glyph indiriliyor: 8704-8959
+Glyph indiriliyor: 9472-9727
+MapLibre JS/CSS ve 14 glyph araligi (12 dolu + 2 bos yedek) hazir.
+MapLibre kaynak paketi dogrulandi: JS, CSS ve 14 glyph dosyasi.
+Release derlemesi yapiliyor...
+  Determining projects to restore...
+  Restored /opt/sentinel/.staging-20261228162123-21518/src/Sentinel.Api.csproj (in 11.57 sec).
+  Sentinel.Api -> /opt/sentinel/.staging-20261228162123-21518/src/bin/Release/net10.0/Sentinel.Api.dll
+  Sentinel.Api -> /opt/sentinel/.staging-20261228162123-21518/bin/
+Iki web koku ve 14'er glyph dosyasi dogrulandi; MapLibre JS/CSS kopyalari ayni.
+Derleme basarili. Mevcut servis henuz durdurulmadi.
+
+2/5 - Mevcut SENTINEL durduruluyor...
+Kiwix durduruluyor...
+Kiwix durduruldu.
+Termux uzerinden SENTINEL surecleri durduruluyor...
+Bulunan PID'ler: 21242
+SENTINEL durduruldu; HTTP portu yanit vermiyor.
+
+3/5 - Yeni surum yedekli sekilde devreye aliniyor...
+Kurulu iki web koku, JS/CSS eslesmesi ve 14'er glyph dosyasi dogrulandi.
+Yeni dosyalar yerlestirildi. Yedek: /opt/sentinel/.backup-20261228162123-21518
+
+4/5 - SENTINEL yeniden baslatiliyor ve HTTP kontrol ediliyor...
+Kiwix kontrol ediliyor ve baslatiliyor...
+Kiwix hazir: port 8081.
+SENTINEL baslatiliyor...
+SENTINEL HTTP olarak dogrulandi.
+Port: 8080
+Yerel: http://127.0.0.1:8080
+Log: /data/data/com.termux/files/home/.sentinel-proot.log
+Kiwix: calisiyor (port 8081)
+MapLibre HTTP varliklari kontrol ediliyor...
+OK: http://127.0.0.1:8080/vendor/maps/maplibre-gl.js
+OK: http://127.0.0.1:8080/vendor/maps/maplibre-gl.css
+OK: http://127.0.0.1:8080/maps.html
+OK: Offline MBTiles arsivi hazir.
+OK: Offline vector tile endpoint (z0/0/0).
+
+5/5 - Termux test betigi de guncelleniyor...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0    % Total    % Received % Xferd  Average Speed  Time  100   6999 100   6999   0      0  18003      0                              0100   6999 100   6999   0      0  17981      0                              0100   6999 100   6999  100   6999 100   6999   0      0  18003      0        test-com.sh guncellendi: /data/data/com.termux/files/home/test-com.sh
+
+Guncelleme basarili.
+Yedek Debian icinde korunuyor: /opt/sentinel/.backup-20261228162123-21518
+{"status":"ok","application":"SENTINEL","version":"0.1.0","node":"SENTINEL","scheme":"http","port":8080,"utc":"2026-12-28T13:26:12.9506485+00:00"}
+SENTINEL calisiyor (HTTP OK), port 8080.
+Kiwix calisiyor, port 8081.
+EL","version":"0.1.0","node":"SENTINEL","scheme":"http","port":8080,"utc":"2026-12-28T13:26:12.9506485+00:00"}
+SENTINEL calisiyor (HTTP OK), port 8080.
+Kiwix calisiyor, port 8081.
 
 [SCRIPT EXIT CODE] 0
