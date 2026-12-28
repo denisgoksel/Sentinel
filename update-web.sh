@@ -58,12 +58,26 @@ mkdir -p "$STAGE/src"
 cp -a "$TMP_DIR/Sentinel-main/apps/api/." "$STAGE/src/"
 echo "MapLibre ve Shortbread yerel varliklari hazirlaniyor..."
 bash "$TMP_DIR/Sentinel-main/scripts/install-map-assets.sh" "$STAGE/src/wwwroot/vendor/maps"
+MAP_ASSET_DIR="$STAGE/src/wwwroot/vendor/maps"
+test -s "$MAP_ASSET_DIR/maplibre-gl.js" || { echo "HATA: Kaynak pakette MapLibre JS yok: $MAP_ASSET_DIR"; exit 1; }
+test -s "$MAP_ASSET_DIR/maplibre-gl.css" || { echo "HATA: Kaynak pakette MapLibre CSS yok: $MAP_ASSET_DIR"; exit 1; }
+test -s "$MAP_ASSET_DIR/fonts/Open Sans Semibold/0-255.pbf" || { echo "HATA: Shortbread glyph dosyasi eksik."; exit 1; }
+GLYPH_COUNT="$(find "$MAP_ASSET_DIR/fonts/Open Sans Semibold" -maxdepth 1 -type f -name '*.pbf' | wc -l | tr -d ' ')"
+test "$GLYPH_COUNT" -ge 14 || { echo "HATA: Glyph paketi eksik ($GLYPH_COUNT/14)."; exit 1; }
+echo "MapLibre kaynak paketi dogrulandi: JS, CSS ve $GLYPH_COUNT glyph dosyasi."
 echo "Release derlemesi yapiliyor..."
 /opt/dotnet/dotnet publish "$STAGE/src/Sentinel.Api.csproj" -c Release -o "$STAGE/bin"
 test -s "$STAGE/bin/Sentinel.Api.dll" || { echo "HATA: Yayim DLL dosyasi olusmadi."; exit 1; }
 test -s "$STAGE/src/wwwroot/index.html" || { echo "HATA: Kaynak arayuz dosyasi bulunamadi."; exit 1; }
 mkdir -p "$STAGE/wwwroot"
 cp -a "$STAGE/src/wwwroot/." "$STAGE/wwwroot/"
+# Keep both the source web root and the actual ASP.NET web root complete.
+for WEB_ROOT in "$STAGE/src/wwwroot" "$STAGE/wwwroot"; do
+  test -s "$WEB_ROOT/vendor/maps/maplibre-gl.js" || { echo "HATA: MapLibre JS web kokunde eksik: $WEB_ROOT"; exit 1; }
+  test -s "$WEB_ROOT/vendor/maps/maplibre-gl.css" || { echo "HATA: MapLibre CSS web kokunde eksik: $WEB_ROOT"; exit 1; }
+  test -s "$WEB_ROOT/maps.html" || { echo "HATA: Harita sayfasi web kokunde eksik: $WEB_ROOT"; exit 1; }
+done
+echo "Iki web koku de dogrulandi: src/wwwroot ve wwwroot."
 echo "Derleme basarili. Mevcut servis henuz durdurulmadi."
 DEBIAN_PREP
 
@@ -94,6 +108,9 @@ trap rollback_deploy ERR
 
 test -s "$STAGE/bin/Sentinel.Api.dll"
 test -s "$STAGE/wwwroot/index.html"
+test -s "$STAGE/wwwroot/vendor/maps/maplibre-gl.js"
+test -s "$STAGE/wwwroot/vendor/maps/maplibre-gl.css"
+test -s "$STAGE/wwwroot/maps.html"
 mkdir -p "$APP_DIR/bin/Release"
 
 # Yalnizca uygulama kaynak, web ve Release cikti dizinleri degistirilir.
@@ -110,7 +127,14 @@ mv "$STAGE/src" "$APP_DIR/src"
 mv "$STAGE/wwwroot" "$APP_DIR/wwwroot"
 mv "$STAGE/bin" "$APP_DIR/bin/Release/net10.0"
 rm -rf "$STAGE"
+# Verify the installed source and live static-file roots before accepting deployment.
+for WEB_ROOT in "$APP_DIR/src/wwwroot" "$APP_DIR/wwwroot"; do
+  test -s "$WEB_ROOT/vendor/maps/maplibre-gl.js"
+  test -s "$WEB_ROOT/vendor/maps/maplibre-gl.css"
+  test -s "$WEB_ROOT/maps.html"
+done
 trap - ERR
+echo "MapLibre dosyalari hem src/wwwroot hem wwwroot altinda dogrulandi."
 echo "Yeni dosyalar yerlestirildi. Yedek: $BACKUP"
 DEBIAN_DEPLOY
 
@@ -126,6 +150,20 @@ for attempt in $(seq 1 20); do
   fi
   sleep 2
 done
+if [ "$START_OK" -eq 1 ] && curl -fsS --max-time 5 "$HEALTH_URL" >/dev/null 2>&1; then
+  echo "MapLibre HTTP varliklari kontrol ediliyor..."
+  for ASSET_URL in \
+    "http://127.0.0.1:8080/vendor/maps/maplibre-gl.js" \
+    "http://127.0.0.1:8080/vendor/maps/maplibre-gl.css" \
+    "http://127.0.0.1:8080/maps.html"; do
+    if ! curl -fsS --max-time 10 "$ASSET_URL" -o /dev/null; then
+      echo "HATA: Web sunucusu yerel harita varligini sunamiyor: $ASSET_URL"
+      START_OK=0
+      break
+    fi
+    echo "OK: $ASSET_URL"
+  done
+fi
 if [ "$START_OK" -eq 1 ] && curl -fsS --max-time 5 "$HEALTH_URL" >/dev/null 2>&1; then
   echo
   echo "5/6 - Termux test betigi de guncelleniyor..."
