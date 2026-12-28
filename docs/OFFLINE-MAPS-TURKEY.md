@@ -15,7 +15,7 @@
 
 - ASP.NET Core salt-okunur MBTiles uçları: `GET /api/maps/status` ve `GET /api/maps/tiles/{z}/{x}/{y}.pbf`.
 - Tarayıcı XYZ Y koordinatı SQLite MBTiles TMS satırına dönüştürülür.
-- Görüntüleyici: MapLibre GL JS 5.6.2; JS/CSS ve Open Sans Semibold glyph PBF dosyaları cihazda yerel sunulur.
+- Görüntüleyici: MapLibre GL JS 5.6.2; JS/CSS ve Open Sans Semibold glyph PBF dosyaları cihazda yerel sunulur. Stil yüklenince tile/glyph URL'leri `new URL(path, window.location.href)` ile mutlak aynı-origin URL'lere dönüştürülür; MapLibre Request oluştururken göreli URL parse hatası oluşmaz.
 - Stil: `apps/api/wwwroot/styles/turkey-shortbread.json`; vektör karo kaynağı yalnızca SENTINEL aynı-origin API'sidir.
 - Runtime CDN, harici font, sprite veya üçüncü taraf tile isteği yapılmaz.
 - `scripts/install-map-assets.sh` yayınlama sırasında yerel MapLibre dosyalarını ve gerekli glyph aralıklarını indirir. İndirme yalnızca kurulum/güncelleme anında gerekir; haritanın normal kullanımı internetsizdir.
