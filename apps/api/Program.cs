@@ -36,7 +36,9 @@ builder.Services.AddSingleton(new EmergencyGuideCatalog(options.DataDirectory));
 
 var app = builder.Build();
 ContentFileEndpoints.Map(app, options.DataDirectory);
-OfflineMapEndpoints.Map(app, options.DataDirectory);
+var mapsDirectory = OfflineMapPathResolver.Resolve(
+    builder.Configuration["SENTINEL_MAPS_DIR"], app.Environment.ContentRootPath, options.DataDirectory);
+OfflineMapEndpoints.Map(app, mapsDirectory);
 ContentCatalogEndpoints.Map(app, options.DataDirectory);
 var messageStore = app.Services.GetRequiredService<SqliteMessageStore>();
 var contentCatalogStore = app.Services.GetRequiredService<SqliteContentCatalogStore>();
