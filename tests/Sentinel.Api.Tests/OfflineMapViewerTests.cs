@@ -47,6 +47,7 @@ public sealed class OfflineMapViewerTests
         Assert.Contains("style:mapStyle", html, StringComparison.Ordinal);
         Assert.Contains("const turkeyBounds=[[25.52398,35.717],[44.85992,43.07481]]", html, StringComparison.Ordinal);
         Assert.Contains("map.fitBounds(turkeyBounds", html, StringComparison.Ordinal);
+        Assert.Equal(1, CountOccurrences(html, "map.fitBounds("));
         Assert.Contains("maxZoom:6", html, StringComparison.Ordinal);
         Assert.Contains("console.error('[SENTINEL MAP]'", html, StringComparison.Ordinal);
         Assert.Contains("Harita yükleme hatası", html, StringComparison.Ordinal);
@@ -76,6 +77,8 @@ public sealed class OfflineMapViewerTests
         Assert.Contains("Open%20Sans%20Semibold", script, StringComparison.Ordinal);
         Assert.Contains("maplibre-gl.js", script, StringComparison.Ordinal);
         Assert.Contains("maplibre-gl.css", script, StringComparison.Ordinal);
+        Assert.Contains(": > \"$FONT_DIR/1536-1791.pbf\"", script, StringComparison.Ordinal);
+        Assert.Contains(": > \"$FONT_DIR/4096-4351.pbf\"", script, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -120,6 +123,9 @@ public sealed class OfflineMapViewerTests
             Directory.Delete(temporaryRoot, recursive: true);
         }
     }
+
+    private static int CountOccurrences(string value, string token) =>
+        value.Split(token, StringSplitOptions.None).Length - 1;
 
     private static string FindRepositoryFile(string relativePath)
     {
