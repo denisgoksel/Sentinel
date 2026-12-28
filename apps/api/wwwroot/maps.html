@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081827">
+<title>Çevrimdışı Haritalar | SENTINEL</title>
+<style>
+:root{color-scheme:dark;--bg:#071522;--panel:#102638;--line:#29485d;--muted:#9ab0c0;--accent:#a7def5;--green:#68d8b5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf6fc;font:16px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:920px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-weight:800;letter-spacing:.12em;font-size:22px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:700}
+a{color:inherit;text-decoration:none}.back{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:#102638;font-weight:650}
+.hero{padding:26px;border:1px solid #31556b;border-radius:24px;background:linear-gradient(135deg,#153b57,#102638 72%);margin-bottom:16px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.12;margin:8px 0 12px}.hero p{color:#bdd0dc;margin:0;max-width:650px}
+.status{display:flex;align-items:center;gap:9px;color:var(--green);font-weight:700;font-size:13px;margin-top:20px}.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #68d8b577}
+.panel{border:1px solid var(--line);border-radius:18px;background:#0d2131;padding:20px;margin-top:14px}
+.panel h2{font-size:19px;margin:0 0 10px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}
+.item{padding:14px;border:1px solid var(--line);border-radius:14px;background:#102638}.item strong{display:block;margin-bottom:4px}.item span{font-size:13px;color:var(--muted)}
+.notice{border-left:3px solid #e5b76e;background:#302718;color:#f4d9a8;padding:13px 15px;border-radius:8px;margin-top:16px;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.action{display:inline-block;padding:11px 15px;border:1px solid #3b6881;border-radius:12px;background:#173b53;font-weight:700}
+small{color:var(--muted)}footer{text-align:center;color:#7792a5;font-size:12px;margin-top:24px}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="eyebrow">YEREL AĞ · ÇEVRİMDIŞI ERİŞİM</div><div class="brand">SENTINEL</div></div><a class="back" href="/">← Ana sayfa</a></header>
+<section class="hero"><div class="eyebrow">BÖLGESEL HARİTA SİSTEMİ</div><h1>Çevrimdışı Haritalar</h1><p>İnternet bağlantısı olmadan yol, mahalle ve önemli noktaları görüntülemek için yerel harita altyapısı hazırlanıyor.</p><div class="status"><i class="dot"></i><span id="statusText">Harita altyapısı kontrol ediliyor</span></div></section>
+<section class="panel"><h2>İlk bölge: İstanbul</h2><p class="muted">İlk paket İstanbul için hazırlanacak. Harita verileri SENTINEL sunucusunda saklanacak; iPhone ve diğer cihazlar aynı yerel ağdan erişecek.</p>
+<div class="grid">
+<div class="item"><strong>Yol ve sokak ağı</strong><span>Cadde, sokak ve bağlantılar</span></div>
+<div class="item"><strong>Yerleşim alanları</strong><span>Mahalle ve ilçe sınırları</span></div>
+<div class="item"><strong>Önemli noktalar</strong><span>Hastane, eczane, itfaiye ve polis</span></div>
+<div class="item"><strong>Doğal alanlar</strong><span>Parklar, kıyılar ve su öğeleri</span></div>
+</div>
+<div class="notice">Bu ekran henüz harita verisi içermez. Harita paketi yüklenmeden harita varmış gibi gösterilmez. Toplanma alanları gibi kritik noktalar yalnızca resmî ve doğrulanabilir kaynaklardan eklenecektir.</div>
+</section>
+<section class="panel"><h2>Çevrimdışı çalışma hedefi</h2><p class="muted">Harita görüntüleyicisi, stil dosyaları, yazı tipleri, semboller ve İstanbul harita paketi aynı cihazda bulunacak. Harita internetten kutucuk veya yazı tipi istemeyecek.</p><div class="actions"><a class="action" href="/health">Sunucu durumunu kontrol et</a><a class="action" href="/">SENTINEL ana sayfa</a></div></section>
+<footer>Harita verisi: © OpenStreetMap katkıda bulunanları · ODbL</footer>
+</main>
+<script>
+(function(){var s=document.getElementById('statusText');if(!navigator.onLine)s.textContent='İnternet yok · Yerel SENTINEL sayfası açık';else s.textContent='Yerel sunucuya bağlı · Harita paketi henüz yüklenmedi';})();
+</script>
+</body></html>
