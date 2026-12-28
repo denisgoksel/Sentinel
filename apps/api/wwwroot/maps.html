@@ -82,8 +82,17 @@ h1{font-size:clamp(20px,3vw,27px);line-height:1.15;margin:3px 0 5px}.hero p{colo
   });
   map.addControl(new maplibregl.NavigationControl({showCompass:true,showZoom:true,visualizePitch:false}),'top-right');
   map.addControl(new maplibregl.ScaleControl({maxWidth:120,unit:'metric'}),'bottom-left');
-  // Start with the complete archive coverage in view, rather than a fixed zoom
-  // that leaves the eastern part of the viewport outside the MBTiles bounds.
+
+  // Fit the full MBTiles geographic coverage to the actual map container.
+  // A fixed center/zoom leaves a wide empty area on panoramic desktop screens.
+  const turkeyBounds=[[25.52398,35.717],[44.85992,43.07481]];
+  map.once('load',()=>{
+   map.fitBounds(turkeyBounds,{
+    padding:{top:28,bottom:28,left:28,right:28},
+    duration:0,
+    maxZoom:6
+   });
+  });
   map.once('load',()=>{
    map.fitBounds([[25.52398,35.717],[44.85992,43.07481]],{
     padding:{top:36,bottom:36,left:36,right:36},
