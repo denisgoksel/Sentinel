@@ -53,10 +53,23 @@ h1{font-size:clamp(20px,3vw,27px);line-height:1.15;margin:3px 0 5px}.hero p{colo
   if(data.status!=='ready'||!data.valid)throw new Error(data.archiveAvailable?'Türkiye harita arşivi doğrulanamadı.':'Türkiye harita arşivi sunucuda bulunamadı.');
   status.classList.add('ready');label.textContent='Harita arşivi doğrulandı · çevrimdışı kullanıma hazır';
   stats.innerHTML='<span class="stat">'+(data.sizeBytes/1048576).toFixed(0)+' MB</span><span class="stat">'+Number(data.tileCount).toLocaleString('tr-TR')+' karo</span><span class="stat">Zoom '+data.minZoom+'–'+data.maxZoom+'</span>';
+  note.textContent='Harita stili yükleniyor…';
+  // MapLibre may pass tile/glyph URLs directly to the Request constructor.
+  // Resolve every same-origin relative URL before handing the style to MapLibre.
+  const styleResponse=await fetch('/styles/turkey-shortbread.json',{cache:'no-store'});
+  if(!styleResponse.ok)throw new Error('Yerel harita stili yüklenemedi (HTTP '+styleResponse.status+').');
+  const mapStyle=await styleResponse.json();
+  const sameOriginUrl=(path)=>new URL(path,window.location.href).href;
+  for(const source of Object.values(mapStyle.sources||{})){
+   if(Array.isArray(source.tiles))source.tiles=source.tiles.map(sameOriginUrl);
+   if(source.url)source.url=sameOriginUrl(source.url);
+  }
+  if(mapStyle.glyphs)mapStyle.glyphs=sameOriginUrl(mapStyle.glyphs);
+  if(mapStyle.sprite)mapStyle.sprite=sameOriginUrl(mapStyle.sprite);
   note.textContent='Harita yükleniyor…';
   const map=new maplibregl.Map({
    container:'map',
-   style:'/styles/turkey-shortbread.json',
+   style:mapStyle,
    center:[35.25,39.0],
    zoom:5.1,
    minZoom:3,
