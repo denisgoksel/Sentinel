@@ -19,6 +19,7 @@
 - Stil: `apps/api/wwwroot/styles/turkey-shortbread.json`; vektör karo kaynağı yalnızca SENTINEL aynı-origin API'sidir.
 - Runtime CDN, harici font, sprite veya üçüncü taraf tile isteği yapılmaz.
 - `scripts/install-map-assets.sh` yayınlama sırasında yerel MapLibre dosyalarını ve gerekli glyph aralıklarını indirir. İndirme yalnızca kurulum/güncelleme anında gerekir; haritanın normal kullanımı internetsizdir.
+- Mac geliştirme ortamında ilk kez: depo kökünde `bash scripts/install-map-assets.sh apps/api/wwwroot/vendor/maps` komutunu çalıştır; ardından normal .NET build/run akışını kullan. LG V20 dağıtım betiği bu adımı otomatik yapar.
 
 ## Veri koruma
 
