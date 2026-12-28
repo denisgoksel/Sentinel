@@ -40,6 +40,7 @@ public sealed class OfflineMapViewerTests
         Assert.Contains("/styles/turkey-shortbread.json", html, StringComparison.Ordinal);
         Assert.Contains("/api/maps/status", html, StringComparison.Ordinal);
         Assert.Contains("new URL(path,window.location.href).href", html, StringComparison.Ordinal);
+        Assert.Contains(".replace(/%7B/gi,'{').replace(/%7D/gi,'}')", html, StringComparison.Ordinal);
         Assert.Contains("source.tiles=source.tiles.map(sameOriginUrl)", html, StringComparison.Ordinal);
         Assert.Contains("mapStyle.glyphs=sameOriginUrl(mapStyle.glyphs)", html, StringComparison.Ordinal);
         Assert.Contains("style:mapStyle", html, StringComparison.Ordinal);
