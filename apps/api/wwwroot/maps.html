@@ -59,7 +59,7 @@ h1{font-size:clamp(20px,3vw,27px);line-height:1.15;margin:3px 0 5px}.hero p{colo
   const styleResponse=await fetch('/styles/turkey-shortbread.json',{cache:'no-store'});
   if(!styleResponse.ok)throw new Error('Yerel harita stili yüklenemedi (HTTP '+styleResponse.status+').');
   const mapStyle=await styleResponse.json();
-  const sameOriginUrl=(path)=>new URL(path,window.location.href).href;
+  const sameOriginUrl=(path)=>new URL(path,window.location.href).href.replace(/%7B/gi,'{').replace(/%7D/gi,'}');
   for(const source of Object.values(mapStyle.sources||{})){
    if(Array.isArray(source.tiles))source.tiles=source.tiles.map(sameOriginUrl);
    if(source.url)source.url=sameOriginUrl(source.url);
