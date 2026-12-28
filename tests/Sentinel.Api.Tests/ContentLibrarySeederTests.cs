@@ -21,7 +21,9 @@ public sealed class ContentLibrarySeederTests
             foreach (var file in new[]
             {
                 "family-preparedness.html", "emergency-kit.html",
-                "water-food-safety.html", "power-communications.html"
+                "water-food-safety.html", "power-communications.html",
+                "earthquake-safety.html", "flood-safety.html",
+                "fire-escape.html", "offline-communications.html"
             })
                 await File.WriteAllTextAsync(Path.Combine(seed, file), "<!doctype html><html lang=\"tr\"><p>Offline test document</p></html>");
 
@@ -48,13 +50,13 @@ public sealed class ContentLibrarySeederTests
                 """;
             await using var reader = await command.ExecuteReaderAsync();
             Assert.True(await reader.ReadAsync());
-            Assert.Equal(4, reader.GetInt32(0));
-            Assert.Equal(4, reader.GetInt32(1));
-            Assert.Equal(4, reader.GetInt32(2));
+            Assert.Equal(8, reader.GetInt32(0));
+            Assert.Equal(8, reader.GetInt32(1));
+            Assert.Equal(8, reader.GetInt32(2));
             Assert.Equal("published", reader.GetString(3));
             Assert.Equal("CC-BY-4.0", reader.GetString(4));
             Assert.Equal("text/html", reader.GetString(5));
-            Assert.Equal(4, Directory.GetFiles(contentRoot, "*.blob").Length);
+            Assert.Equal(8, Directory.GetFiles(contentRoot, "*.blob").Length);
         }
         finally
         {
