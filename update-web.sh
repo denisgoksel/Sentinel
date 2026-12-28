@@ -56,6 +56,8 @@ test -f "$TMP_DIR/Sentinel-main/apps/api/Sentinel.Api.csproj" || { echo "HATA: A
 
 mkdir -p "$STAGE/src"
 cp -a "$TMP_DIR/Sentinel-main/apps/api/." "$STAGE/src/"
+echo "MapLibre ve Shortbread yerel varliklari hazirlaniyor..."
+bash "$TMP_DIR/Sentinel-main/scripts/install-map-assets.sh" "$STAGE/src/wwwroot/vendor/maps"
 echo "Release derlemesi yapiliyor..."
 /opt/dotnet/dotnet publish "$STAGE/src/Sentinel.Api.csproj" -c Release -o "$STAGE/bin"
 test -s "$STAGE/bin/Sentinel.Api.dll" || { echo "HATA: Yayim DLL dosyasi olusmadi."; exit 1; }
