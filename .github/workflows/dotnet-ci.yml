@@ -26,6 +26,7 @@ jobs:
         run: |
           bash -n update-web.sh fix-launcher.sh scripts/install-map-assets.sh
           grep -q '2026-12-28-maplibre-verify-v2' update-web.sh
+          grep -q 'UPDATER INSTALLED' fix-launcher.sh
           grep -q 'MapLibre HTTP varliklari kontrol ediliyor' update-web.sh
           grep -q 'api/maps/tiles/0/0/0.pbf' update-web.sh
 
