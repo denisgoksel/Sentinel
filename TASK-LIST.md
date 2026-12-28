@@ -1037,3 +1037,12 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - All content remains an editorial draft. P0/P1 specialist review is outstanding; never describe the guides as expert-approved.
 - Remaining acceptance: user to verify one guide detail opens, category filtering/back navigation work, then repeat core checks on iPhone Safari and LG V20 Android WebView with internet disabled but local Wi-Fi connected.
 - Do not deploy to LG V20 as part of this content-only pass; preserve the live SQLite database.
+
+### 2026-12-28 — Türkiye çevrimdışı harita görüntüleyicisi
+
+- Türkiye Shortbread MBTiles arşivi Mac ve LG V20'ye indirildi; Git deposuna eklenmez.
+- API: `GET /api/maps/status` arşiv metadata/zoom/karo sayısını doğrular; `GET /api/maps/tiles/{z}/{x}/{y}.pbf` aynı-origin vektör karo sunar ve XYZ→TMS dönüşümü yapar.
+- MapLibre GL JS 5.6.2, Open Sans Semibold glyph dosyaları ve Shortbread MapLibre stili yerel varlıklardan yüklenir; normal çalışma sırasında CDN/harici tile/font isteği yoktur.
+- `/maps.html` Türkiye görünümü, durum/istatistik, yakınlaştırma, pusula ve ölçek kontrollerini sağlar.
+- `scripts/install-map-assets.sh` yayınlama sırasında MapLibre JS/CSS ve gerekli glyph aralıklarını yerel web köküne kurar. Bu indirme sadece kurulum/güncelleme aşamasındadır.
+- **Cihaz kabul testi bekliyor:** Mac Release build + harita görsel testi; ardından LG V20 dağıtımı ve iPhone hotspot üzerinde internet kapalıyken pan/zoom/etiket testi. Mevcut DB, mesajlar, içerik ve ZIM verileri korunmalı.
