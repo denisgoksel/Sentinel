@@ -39,6 +39,10 @@ public sealed class OfflineMapViewerTests
         Assert.Contains("/vendor/maps/maplibre-gl.css", html, StringComparison.Ordinal);
         Assert.Contains("/styles/turkey-shortbread.json", html, StringComparison.Ordinal);
         Assert.Contains("/api/maps/status", html, StringComparison.Ordinal);
+        Assert.Contains("new URL(path,window.location.href).href", html, StringComparison.Ordinal);
+        Assert.Contains("source.tiles=source.tiles.map(sameOriginUrl)", html, StringComparison.Ordinal);
+        Assert.Contains("mapStyle.glyphs=sameOriginUrl(mapStyle.glyphs)", html, StringComparison.Ordinal);
+        Assert.Contains("style:mapStyle", html, StringComparison.Ordinal);
         Assert.DoesNotContain("unpkg.com", html, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("tiles.openstreetmap.org", html, StringComparison.OrdinalIgnoreCase);
     }
