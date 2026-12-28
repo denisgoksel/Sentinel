@@ -76,8 +76,12 @@ for WEB_ROOT in "$STAGE/src/wwwroot" "$STAGE/wwwroot"; do
   test -s "$WEB_ROOT/vendor/maps/maplibre-gl.js" || { echo "HATA: MapLibre JS web kokunde eksik: $WEB_ROOT"; exit 1; }
   test -s "$WEB_ROOT/vendor/maps/maplibre-gl.css" || { echo "HATA: MapLibre CSS web kokunde eksik: $WEB_ROOT"; exit 1; }
   test -s "$WEB_ROOT/maps.html" || { echo "HATA: Harita sayfasi web kokunde eksik: $WEB_ROOT"; exit 1; }
+  GLYPH_COUNT="$(find "$WEB_ROOT/vendor/maps/fonts/Open Sans Semibold" -maxdepth 1 -type f -name '*.pbf' | wc -l | tr -d ' ')"
+  test "$GLYPH_COUNT" -ge 14 || { echo "HATA: Web kokunde glyph dosyalari eksik ($WEB_ROOT: $GLYPH_COUNT/14)."; exit 1; }
 done
-echo "Iki web koku de dogrulandi: src/wwwroot ve wwwroot."
+cmp -s "$STAGE/src/wwwroot/vendor/maps/maplibre-gl.js" "$STAGE/wwwroot/vendor/maps/maplibre-gl.js" || { echo "HATA: Kaynak ve yayin JS dosyalari farkli."; exit 1; }
+cmp -s "$STAGE/src/wwwroot/vendor/maps/maplibre-gl.css" "$STAGE/wwwroot/vendor/maps/maplibre-gl.css" || { echo "HATA: Kaynak ve yayin CSS dosyalari farkli."; exit 1; }
+echo "Iki web koku ve 14'er glyph dosyasi dogrulandi; MapLibre JS/CSS kopyalari ayni."
 echo "Derleme basarili. Mevcut servis henuz durdurulmadi."
 DEBIAN_PREP
 
@@ -132,9 +136,13 @@ for WEB_ROOT in "$APP_DIR/src/wwwroot" "$APP_DIR/wwwroot"; do
   test -s "$WEB_ROOT/vendor/maps/maplibre-gl.js"
   test -s "$WEB_ROOT/vendor/maps/maplibre-gl.css"
   test -s "$WEB_ROOT/maps.html"
+  GLYPH_COUNT="$(find "$WEB_ROOT/vendor/maps/fonts/Open Sans Semibold" -maxdepth 1 -type f -name '*.pbf' | wc -l | tr -d ' ')"
+  test "$GLYPH_COUNT" -ge 14
 done
+cmp -s "$APP_DIR/src/wwwroot/vendor/maps/maplibre-gl.js" "$APP_DIR/wwwroot/vendor/maps/maplibre-gl.js"
+cmp -s "$APP_DIR/src/wwwroot/vendor/maps/maplibre-gl.css" "$APP_DIR/wwwroot/vendor/maps/maplibre-gl.css"
 trap - ERR
-echo "MapLibre dosyalari hem src/wwwroot hem wwwroot altinda dogrulandi."
+echo "Kurulu iki web koku, JS/CSS eslesmesi ve 14'er glyph dosyasi dogrulandi."
 echo "Yeni dosyalar yerlestirildi. Yedek: $BACKUP"
 DEBIAN_DEPLOY
 
@@ -156,17 +164,36 @@ if [ "$START_OK" -eq 1 ] && curl -fsS --max-time 5 "$HEALTH_URL" >/dev/null 2>&1
     "http://127.0.0.1:8080/vendor/maps/maplibre-gl.js" \
     "http://127.0.0.1:8080/vendor/maps/maplibre-gl.css" \
     "http://127.0.0.1:8080/maps.html"; do
-    if ! curl -fsS --max-time 10 "$ASSET_URL" -o /dev/null; then
+    if ! curl -fsS --max-time 15 "$ASSET_URL" -o /dev/null; then
       echo "HATA: Web sunucusu yerel harita varligini sunamiyor: $ASSET_URL"
       START_OK=0
       break
     fi
     echo "OK: $ASSET_URL"
   done
+  if [ "$START_OK" -eq 1 ]; then
+    MAP_STATUS="$(curl -fsS --max-time 20 "http://127.0.0.1:8080/api/maps/status" 2>/dev/null || true)"
+    if ! printf '%s' "$MAP_STATUS" | grep -q '"status":"ready"' || ! printf '%s' "$MAP_STATUS" | grep -q '"valid":true'; then
+      echo "HATA: Offline harita arsivi hazir degil. API cevabi: $MAP_STATUS"
+      START_OK=0
+    else
+      echo "OK: Offline MBTiles arsivi hazir."
+    fi
+  fi
+  if [ "$START_OK" -eq 1 ]; then
+    if curl -fsS --max-time 20 "http://127.0.0.1:8080/api/maps/tiles/0/0/0.pbf" -o "$HOME/.sentinel-map-tile-smoke.pbf" \
+        && [ -s "$HOME/.sentinel-map-tile-smoke.pbf" ]; then
+      echo "OK: Offline vector tile endpoint (z0/0/0)."
+    else
+      echo "HATA: Offline vector tile endpoint veri dondurmedi."
+      START_OK=0
+    fi
+    rm -f "$HOME/.sentinel-map-tile-smoke.pbf"
+  fi
 fi
 if [ "$START_OK" -eq 1 ] && curl -fsS --max-time 5 "$HEALTH_URL" >/dev/null 2>&1; then
   echo
-  echo "5/6 - Termux test betigi de guncelleniyor..."
+  echo "5/5 - Termux test betigi de guncelleniyor..."
   TEST_TMP="$HOME/.test-com.sh.new"
   if curl -fL --retry 3 --retry-delay 2 "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/test-com.sh" -o "$TEST_TMP" \
       && grep -q '^new_uuid()' "$TEST_TMP"; then
