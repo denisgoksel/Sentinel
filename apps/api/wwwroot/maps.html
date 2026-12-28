@@ -93,13 +93,6 @@ h1{font-size:clamp(20px,3vw,27px);line-height:1.15;margin:3px 0 5px}.hero p{colo
     maxZoom:6
    });
   });
-  map.once('load',()=>{
-   map.fitBounds([[25.52398,35.717],[44.85992,43.07481]],{
-    padding:{top:36,bottom:36,left:36,right:36},
-    duration:0,
-    maxZoom:5.2
-   });
-  });
   let lastMapError='';
   const showMapDiagnostic=(message)=>{note.textContent=message;note.style.display='block';};
   map.once('load',()=>{note.textContent='';label.textContent='Harita yüklendi · çevrimdışı kullanım';});
