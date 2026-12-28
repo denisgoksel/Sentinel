@@ -10,6 +10,29 @@ curl -fsSL --retry 3 "https://raw.githubusercontent.com/denisgoksel/Sentinel/mai
 source "$SENTINEL_REPORT_LIB"
 sentinel_report_start
 
+# Version marker: visible in diagnostics/latest.txt for every updater execution.
+SENTINEL_UPDATER_VERSION="2026-12-28-maplibre-verify-v2"
+echo "[UPDATER VERSION] $SENTINEL_UPDATER_VERSION"
+
+# Always refresh the user's persistent updater from GitHub before doing any deployment.
+# This prevents an older ~/update-web.sh from silently deploying without map checks.
+if [ "${SENTINEL_UPDATER_BOOTSTRAPPED:-0}" != "1" ]; then
+  SELF_TMP="$HOME/.update-web.sh.latest"
+  SELF_TARGET="$HOME/update-web.sh"
+  echo "[UPDATER] GitHub'daki guncel betik kontrol ediliyor..."
+  if curl -fLsS --retry 3 --retry-delay 2 \
+      "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/update-web.sh" -o "$SELF_TMP" \
+      && bash -n "$SELF_TMP" \
+      && grep -q '2026-12-28-maplibre-verify-v2' "$SELF_TMP"; then
+    chmod 700 "$SELF_TMP"
+    mv -f "$SELF_TMP" "$SELF_TARGET"
+    echo "[UPDATER] Guncel betik alindi; ayni komutla yeni surum yeniden baslatiliyor."
+    SENTINEL_UPDATER_BOOTSTRAPPED=1 exec bash "$SELF_TARGET" "$@"
+  else
+    rm -f "$SELF_TMP"
+    echo "[UPDATER] UYARI: Guncel betik indirilemedi/dogrulanamadi; mevcut surumle devam ediliyor."
+  fi
+fi
 
 APP_DIR="/opt/sentinel"
 BACKUP_ID="$(date +%Y%m%d%H%M%S)-$$"
