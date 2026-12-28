@@ -2,12 +2,16 @@
 
 ## Included documents
 
-The first seed pack contains four original Turkish reference sheets authored for the SENTINEL project:
+The initial seed pack contains eight original Turkish reference sheets authored for the SENTINEL project:
 
 1. Family disaster preparedness plan.
 2. Emergency bag checklist.
 3. Household water and food safety.
 4. Electricity and communications outage preparation.
+5. Earthquake safety before, during and after shaking.
+6. Flood and water-inundation safety.
+7. Fire evacuation and household safety.
+8. Communication during internet and mobile-network outages.
 
 They are original HTML documents, optimized for small mobile screens and offline reading. They are not medical manuals or substitutes for official emergency instructions.
 
@@ -35,4 +39,4 @@ Availability for download does not by itself establish permission to redistribut
 
 ## Verification
 
-`ContentLibrarySeederTests` verifies four published items, four stored payloads and idempotent startup seeding in a temporary database.
+`ContentLibrarySeederTests` verifies eight published items, eight stored payloads and idempotent startup seeding in a temporary database.
