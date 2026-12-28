@@ -7,45 +7,33 @@
 <style>
 :root{color-scheme:dark;--bg:#071522;--panel:#102638;--line:#29485d;--muted:#9ab0c0;--accent:#a7def5;--green:#68d8b5}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf6fc;font:16px/1.55 system-ui,-apple-system,sans-serif}
-main{max-width:920px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-weight:800;letter-spacing:.12em;font-size:22px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:700}
-a{color:inherit;text-decoration:none}.back{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:#102638;font-weight:650}
-.hero{padding:26px;border:1px solid #31556b;border-radius:24px;background:linear-gradient(135deg,#153b57,#102638 72%);margin-bottom:16px}
-h1{font-size:clamp(28px,6vw,42px);line-height:1.12;margin:8px 0 12px}.hero p{color:#bdd0dc;margin:0;max-width:650px}
-.status{display:flex;align-items:center;gap:9px;color:var(--green);font-weight:700;font-size:13px;margin-top:20px}.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #68d8b577}
-.panel{border:1px solid var(--line);border-radius:18px;background:#0d2131;padding:20px;margin-top:14px}
-.panel h2{font-size:19px;margin:0 0 10px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}
-.item{padding:14px;border:1px solid var(--line);border-radius:14px;background:#102638}.item strong{display:block;margin-bottom:4px}.item span{font-size:13px;color:var(--muted)}
-.notice{border-left:3px solid #e5b76e;background:#302718;color:#f4d9a8;padding:13px 15px;border-radius:8px;margin-top:16px;font-size:13px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.action{display:inline-block;padding:11px 15px;border:1px solid #3b6881;border-radius:12px;background:#173b53;font-weight:700}
-small{color:var(--muted)}footer{text-align:center;color:#7792a5;font-size:12px;margin-top:24px}
+main{max-width:1100px;margin:auto;padding:18px 14px 42px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{font-weight:800;letter-spacing:.12em;font-size:21px}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+a{color:inherit;text-decoration:none}.back,.action{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#102638;font-weight:650}
+.hero{padding:22px;border:1px solid #31556b;border-radius:20px;background:linear-gradient(135deg,#153b57,#102638 72%);margin-bottom:14px}
+h1{font-size:clamp(27px,5vw,38px);line-height:1.12;margin:7px 0 10px}.hero p{color:#bdd0dc;margin:0}
+.panel{border:1px solid var(--line);border-radius:17px;background:#0d2131;padding:16px;margin-top:14px}.status{display:flex;align-items:center;gap:9px;font-weight:700;font-size:13px;margin-top:15px}.dot{width:9px;height:9px;border-radius:50%;background:#e5b76e}.status.ready{color:var(--green)}.status.ready .dot{background:var(--green);box-shadow:0 0 12px #68d8b577}.status.error{color:#ffb2a7}.status.error .dot{background:#ff7869}
+#map{height:min(68vh,680px);min-height:390px;border-radius:13px;background:#102638;overflow:hidden}.map-note{font-size:13px;color:var(--muted);margin:10px 2px 0}.stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.stat{border:1px solid var(--line);border-radius:10px;padding:8px 11px;color:var(--muted);font-size:12px}.notice{border-left:3px solid #e5b76e;background:#302718;color:#f4d9a8;padding:12px 14px;border-radius:8px;margin-top:14px;font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}footer{text-align:center;color:#7792a5;font-size:12px;margin-top:20px}
 </style>
 </head>
 <body><main>
 <header class="top"><div><div class="eyebrow">YEREL AĞ · ÇEVRİMDIŞI ERİŞİM</div><div class="brand">SENTINEL</div></div><a class="back" href="/">← Ana sayfa</a></header>
-<section class="hero"><div class="eyebrow">BÖLGESEL HARİTA SİSTEMİ</div><h1>Çevrimdışı Haritalar</h1><p>İnternet bağlantısı olmadan yol, mahalle ve önemli noktaları görüntülemek için yerel harita altyapısı hazırlanıyor.</p><div class="status"><i class="dot"></i><span id="statusText">Harita altyapısı kontrol ediliyor</span></div></section>
-<section class="panel"><h2>Kapsam: Türkiye geneli</h2><p class="muted">İlk paket Türkiye'nin 81 ilini kapsayacak. Harita verileri SENTINEL sunucusunda saklanacak; iPhone ve diğer cihazlar aynı yerel ağdan erişecek. Harita verileri SENTINEL sunucusunda saklanacak; iPhone ve diğer cihazlar aynı yerel ağdan erişecek.</p>
-<div class="grid">
-<div class="item"><strong>Yol ve sokak ağı</strong><span>Cadde, sokak ve bağlantılar</span></div>
-<div class="item"><strong>Yerleşim alanları</strong><span>Mahalle ve ilçe sınırları</span></div>
-<div class="item"><strong>Önemli noktalar</strong><span>Hastane, eczane, itfaiye ve polis</span></div>
-<div class="item"><strong>Doğal alanlar</strong><span>Parklar, kıyılar ve su öğeleri</span></div>
-</div>
-<div class="notice">Bu ekran henüz harita verisi içermez. Harita paketi yüklenmeden harita varmış gibi gösterilmez. Toplanma alanları gibi kritik noktalar yalnızca resmî ve doğrulanabilir kaynaklardan eklenecektir.</div>
-</section>
-<section class="panel"><h2>Çevrimdışı çalışma hedefi</h2><p class="muted">Harita görüntüleyicisi, stil dosyaları, yazı tipleri, semboller ve İstanbul harita paketi aynı cihazda bulunacak. Harita internetten kutucuk veya yazı tipi istemeyecek.</p><div class="actions"><a class="action" href="/health">Sunucu durumunu kontrol et</a><a class="action" href="/">SENTINEL ana sayfa</a></div></section>
-<footer>Harita verisi: © OpenStreetMap katkıda bulunanları · ODbL</footer>
+<section class="hero"><div class="eyebrow">BÖLGESEL HARİTA SİSTEMİ</div><h1>Türkiye çevrimdışı haritası</h1><p>Harita arşivi SENTINEL cihazında saklanır. İstemciler aynı yerel ağ üzerinden, internet bağlantısı olmadan erişir.</p><div id="status" class="status"><i class="dot"></i><span id="statusText">Harita arşivi kontrol ediliyor…</span></div><div id="stats" class="stats"></div></section>
+<section class="panel"><div id="map" role="application" aria-label="Türkiye çevrimdışı haritası"></div><p id="mapNote" class="map-note">Harita görüntüleyicisi yerel bileşenler hazır olduğunda etkinleşir.</p><div class="notice" id="notice">Harita arşivi sunucuda doğrulanmadan görüntüleyici başlatılmaz. Harita verisi © OpenStreetMap katkıda bulunanları · ODbL.</div></section>
+<div class="actions"><a class="action" href="/health">Sunucu durumu</a><a class="action" href="/">SENTINEL ana sayfa</a></div>
+<footer>© OpenStreetMap contributors · ODbL 1.0 · Geofabrik Shortbread</footer>
 </main>
 <script>
-(function(){
- var label=document.getElementById('statusText');
- fetch('/api/maps/status',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
- .then(function(data){
-  if(data.archiveAvailable){
-   label.textContent='Harita arşivi bulundu · '+(data.sizeBytes/1048576).toFixed(0)+' MB';
-  }else{
-   label.textContent='Yerel sunucu bağlı · Türkiye harita paketi henüz yüklenmedi';
-  }
- }).catch(function(){label.textContent='Harita durumu alınamadı · Sunucu bağlantısını kontrol edin'});
+(async function(){
+ const status=document.getElementById('status'),label=document.getElementById('statusText'),stats=document.getElementById('stats'),note=document.getElementById('mapNote'),notice=document.getElementById('notice');
+ try{
+  const response=await fetch('/api/maps/status',{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(data.status!=='ready'||!data.valid){status.classList.add('error');label.textContent=data.archiveAvailable?'Harita arşivi doğrulanamadı':'Türkiye harita arşivi bulunamadı';note.textContent='Harita görüntüleyicisi başlatılmadı.';return;}
+  status.classList.add('ready');label.textContent='Türkiye harita arşivi doğrulandı';
+  stats.innerHTML='<span class="stat">'+(data.sizeBytes/1048576).toFixed(0)+' MB</span><span class="stat">'+Number(data.tileCount).toLocaleString('tr-TR')+' karo</span><span class="stat">Zoom '+data.minZoom+'–'+data.maxZoom+'</span>';
+  note.textContent='Arşiv hazır. Yerel MapLibre görüntüleyicisi ve Shortbread stil dosyaları eklendiğinde harita açılacak.';
+ }catch(e){status.classList.add('error');label.textContent='Harita durumu alınamadı';note.textContent='SENTINEL sunucu bağlantısını kontrol edin.';}
 })();
 </script>
 </body></html>
