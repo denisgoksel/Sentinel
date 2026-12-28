@@ -82,11 +82,25 @@ h1{font-size:clamp(20px,3vw,27px);line-height:1.15;margin:3px 0 5px}.hero p{colo
   });
   map.addControl(new maplibregl.NavigationControl({showCompass:true,showZoom:true,visualizePitch:false}),'top-right');
   map.addControl(new maplibregl.ScaleControl({maxWidth:120,unit:'metric'}),'bottom-left');
-  map.once('load',()=>{note.textContent='';});
+  let lastMapError='';
+  const showMapDiagnostic=(message)=>{note.textContent=message;note.style.display='block';};
+  map.once('load',()=>{note.textContent='';label.textContent='Harita yüklendi · çevrimdışı kullanım';});
+  map.on('idle',()=>{if(map.isStyleLoaded()){note.textContent='';label.textContent='Harita hazır · çevrimdışı kullanım';}});
   map.on('error',event=>{
-   const message=event&&event.error&&event.error.message?event.error.message:'Harita katmanlarından biri yüklenemedi.';
-   if(note.textContent==='')note.textContent='Harita uyarısı: '+message;
+   const error=event&&event.error;
+   const message=error&&error.message?error.message:'Bilinmeyen MapLibre hatası';
+   lastMapError=message;
+   console.error('[SENTINEL MAP]',{message,sourceId:event&&event.sourceId,source:event&&event.source,tile:event&&event.tile,dataType:event&&event.dataType});
+   status.classList.remove('ready');status.classList.add('error');
+   label.textContent='Harita yükleme hatası';
+   showMapDiagnostic('Harita hatası: '+message);
   });
+  window.setTimeout(()=>{
+   if(!map.loaded()&&lastMapError===''){
+    showMapDiagnostic('Harita 20 saniyede yüklenemedi. Geliştirici konsolunda [SENTINEL MAP] kayıtlarını kontrol edin.');
+    label.textContent='Harita yüklemesi zaman aşımına uğradı';
+   }
+  },20000);
   window.addEventListener('resize',()=>map.resize(),{passive:true});
  }catch(error){setError(error.message||'Harita başlatılamadı.');}
 })();
