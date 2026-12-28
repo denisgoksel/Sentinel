@@ -56,6 +56,49 @@ public sealed class OfflineMapViewerTests
         Assert.Contains("maplibre-gl.css", script, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void MapPathResolver_FindsRepositoryDataFolderWithoutMovingApplicationDatabase()
+    {
+        var temporaryRoot = Path.Combine(Path.GetTempPath(), "sentinel-map-path-" + Guid.NewGuid().ToString("N"));
+        var repositoryRoot = Path.Combine(temporaryRoot, "repo");
+        var contentRoot = Path.Combine(repositoryRoot, "apps", "api");
+        var applicationData = Path.Combine(temporaryRoot, "local-app-data", "SENTINEL");
+        var mapsDirectory = Path.Combine(repositoryRoot, "data", "maps");
+        Directory.CreateDirectory(contentRoot);
+        Directory.CreateDirectory(mapsDirectory);
+        File.WriteAllText(Path.Combine(mapsDirectory, "turkey.mbtiles"), "test");
+
+        try
+        {
+            var resolved = Sentinel.Api.Maps.OfflineMapPathResolver.Resolve(null, contentRoot, applicationData);
+            Assert.Equal(mapsDirectory, resolved);
+            Assert.False(Directory.Exists(Path.Combine(applicationData, "maps")));
+        }
+        finally
+        {
+            Directory.Delete(temporaryRoot, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void MapPathResolver_ExplicitConfigurationTakesPriority()
+    {
+        var temporaryRoot = Path.Combine(Path.GetTempPath(), "sentinel-map-config-" + Guid.NewGuid().ToString("N"));
+        var contentRoot = Path.Combine(temporaryRoot, "apps", "api");
+        var configured = Path.Combine(temporaryRoot, "external-map-data");
+        Directory.CreateDirectory(contentRoot);
+
+        try
+        {
+            var resolved = Sentinel.Api.Maps.OfflineMapPathResolver.Resolve(configured, contentRoot, temporaryRoot);
+            Assert.Equal(configured, resolved);
+        }
+        finally
+        {
+            Directory.Delete(temporaryRoot, recursive: true);
+        }
+    }
+
     private static string FindRepositoryFile(string relativePath)
     {
         for (var directory = new DirectoryInfo(AppContext.BaseDirectory);
