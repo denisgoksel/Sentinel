@@ -166,7 +166,12 @@ app.Lifetime.ApplicationStopping.Register(() =>
     logger.LogInformation("SENTINEL stopping. Node={NodeName}; Port={Port}", options.NodeName, options.HttpPort));
 
 app.UseDefaultFiles();
-app.UseStaticFiles();
+var staticFileContentTypes = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider();
+staticFileContentTypes.Mappings[".pbf"] = "application/x-protobuf";
+app.UseStaticFiles(new StaticFileOptions
+{
+    ContentTypeProvider = staticFileContentTypes
+});
 
 app.MapGet("/", () =>
 {
