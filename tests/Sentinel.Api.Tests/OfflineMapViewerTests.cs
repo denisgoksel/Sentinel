@@ -43,6 +43,10 @@ public sealed class OfflineMapViewerTests
         Assert.Contains("source.tiles=source.tiles.map(sameOriginUrl)", html, StringComparison.Ordinal);
         Assert.Contains("mapStyle.glyphs=sameOriginUrl(mapStyle.glyphs)", html, StringComparison.Ordinal);
         Assert.Contains("style:mapStyle", html, StringComparison.Ordinal);
+        Assert.Contains("console.error('[SENTINEL MAP]'", html, StringComparison.Ordinal);
+        Assert.Contains("Harita yükleme hatası", html, StringComparison.Ordinal);
+        Assert.Contains("20 saniyede yüklenemedi", html, StringComparison.Ordinal);
+        Assert.Contains("map.on('idle'", html, StringComparison.Ordinal);
         Assert.DoesNotContain("unpkg.com", html, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("tiles.openstreetmap.org", html, StringComparison.OrdinalIgnoreCase);
     }
