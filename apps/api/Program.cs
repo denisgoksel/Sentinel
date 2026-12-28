@@ -10,6 +10,7 @@ using Sentinel.Api.ContentCatalog;
 using Sentinel.Api.Persistence;
 using Sentinel.Api.Configuration;
 using Sentinel.Api.Health;
+using Sentinel.Api.Maps;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,6 +36,7 @@ builder.Services.AddSingleton(new EmergencyGuideCatalog(options.DataDirectory));
 
 var app = builder.Build();
 ContentFileEndpoints.Map(app, options.DataDirectory);
+OfflineMapEndpoints.Map(app, options.DataDirectory);
 ContentCatalogEndpoints.Map(app, options.DataDirectory);
 var messageStore = app.Services.GetRequiredService<SqliteMessageStore>();
 var contentCatalogStore = app.Services.GetRequiredService<SqliteContentCatalogStore>();
