@@ -7,6 +7,7 @@
 - Dosya: `turkey-shortbread-1.0.mbtiles`.
 - Kalıcı cihaz yolu: `/opt/sentinel/data/maps/turkey.mbtiles`.
 - Mac geliştirme yolu: `data/maps/turkey.mbtiles`.
+- Harita arşivi, mevcut SQLite veritabanının konumundan bağımsızdır. `SENTINEL_MAPS_DIR` verilirse doğrudan o dizin kullanılır; aksi halde uygulama önce `<SENTINEL_DATA_DIR>/maps`, ardından uygulama kökünden yukarı doğru bulunan `data/maps` dizinlerini arar. Böylece mevcut `LocalApplicationData/SENTINEL` veritabanı taşınmaz.
 - Gözlenen arşiv: 920.39 MiB, 487,883 karo, zoom 0–14.
 - Harita verisi Git'e eklenmez; `data/` dizini ignore edilir.
 
