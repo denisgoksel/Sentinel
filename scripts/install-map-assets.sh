@@ -15,7 +15,12 @@ fetch "https://unpkg.com/maplibre-gl@$VERSION/dist/maplibre-gl.js" "$DESTINATION
 fetch "https://unpkg.com/maplibre-gl@$VERSION/dist/maplibre-gl.css" "$DESTINATION/maplibre-gl.css"
 echo "Shortbread Open Sans glyph dosyalari indiriliyor..."
 BASE="https://raw.githubusercontent.com/shortbread-tiles/shortbread-demo-maplibre/main/fonts/Open%20Sans%20Semibold"
-for range in 0-255 256-511 512-767 768-1023 1024-1279 1280-1535 1536-1791 4096-4351 7680-7935 7936-8191 8192-8447 8448-8703 8704-8959 9472-9727; do
+for range in 0-255 256-511 512-767 768-1023 1024-1279 1280-1535 7680-7935 7936-8191 8192-8447 8448-8703 8704-8959 9472-9727; do
   fetch "$BASE/$range" "$FONT_DIR/$range.pbf"
 done
-echo "MapLibre JS/CSS ve 12 glyph araligi hazir."
+# The upstream Shortbread font pack intentionally omits these Unicode blocks.
+# MapLibre may still request them for labels outside the Turkish Latin range;
+# valid empty protobuf messages prevent noisy 404 responses without inventing glyphs.
+: > "$FONT_DIR/1536-1791.pbf"
+: > "$FONT_DIR/4096-4351.pbf"
+echo "MapLibre JS/CSS ve 14 glyph araligi (12 dolu + 2 bos yedek) hazir."
