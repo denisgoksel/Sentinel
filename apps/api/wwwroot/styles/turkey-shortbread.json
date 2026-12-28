@@ -1,0 +1,48 @@
+{
+  "version": 8,
+  "name": "SENTINEL Türkiye Shortbread",
+  "metadata": { "maputnik:renderer": "mlgljs", "sentinel:offline": true },
+  "sources": {
+    "shortbread": {
+      "type": "vector",
+      "tiles": ["/api/maps/tiles/{z}/{x}/{y}.pbf"],
+      "minzoom": 0,
+      "maxzoom": 14,
+      "bounds": [25.52398, 35.717, 44.85992, 43.07481],
+      "attribution": "© OpenStreetMap contributors · Geofabrik Shortbread"
+    }
+  },
+  "glyphs": "/vendor/maps/fonts/{fontstack}/{range}.pbf",
+  "layers": [
+    { "id": "background", "type": "background", "paint": { "background-color": "#e9e6df" } },
+    { "id": "ocean", "type": "fill", "source": "shortbread", "source-layer": "ocean", "paint": { "fill-color": "#a9cbd5" } },
+    { "id": "water-polygons", "type": "fill", "source": "shortbread", "source-layer": "water_polygons", "paint": { "fill-color": "#a9cbd5" } },
+    { "id": "buildings", "type": "fill", "source": "shortbread", "source-layer": "buildings", "minzoom": 12, "paint": { "fill-color": "#d8d0c7", "fill-outline-color": "#c7beb4" } },
+    { "id": "boundaries", "type": "line", "source": "shortbread", "source-layer": "boundaries", "paint": { "line-color": "#a78da6", "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.5, 10, 1.1] } },
+    {
+      "id": "streets",
+      "type": "line",
+      "source": "shortbread",
+      "source-layer": "streets",
+      "paint": {
+        "line-color": ["match", ["get", "kind"], "motorway", "#d96f78", "trunk", "#e49a68", "primary", "#edbd79", "secondary", "#f0d49b", "#c8c5bf"],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.25, 8, 0.8, 12, 2.0, 14, 3.2]
+      }
+    },
+    {
+      "id": "places",
+      "type": "symbol",
+      "source": "shortbread",
+      "source-layer": "place_labels",
+      "layout": {
+        "text-field": ["coalesce", ["get", "name"], ["get", "name:tr"]],
+        "text-font": ["Open Sans Semibold"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 3, 10, 6, 13, 10, 15, 14, 17],
+        "text-max-width": 8,
+        "text-allow-overlap": false
+      },
+      "paint": { "text-color": "#35434a", "text-halo-color": "#f7f5ef", "text-halo-width": 1.5, "text-halo-blur": 0.4 }
+    }
+  ],
+  "id": "sentinel-turkey-shortbread"
+}
