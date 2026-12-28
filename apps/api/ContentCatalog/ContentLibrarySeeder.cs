@@ -25,7 +25,19 @@ public static class ContentLibrarySeeder
             "water-food-safety.html", HouseholdCategoryId),
         new(Guid.Parse("2b5c72a2-49d5-4f9a-9a1d-000000000104"), "Elektrik ve iletişim kesintisi hazırlığı",
             "Elektrik kesintisi, telefon şarjı, aydınlatma ve haberleşme için güvenli hazırlık notları.",
-            "power-communications.html", HouseholdCategoryId)
+            "power-communications.html", HouseholdCategoryId),
+        new(Guid.Parse("2b5c72a2-49d5-4f9a-9a1d-000000000105"), "Deprem öncesi, sırası ve sonrasında güvenlik",
+            "Deprem hazırlığı ve güvenli davranışlar için temel hatırlatmalar.",
+            "earthquake-safety.html", PreparednessCategoryId),
+        new(Guid.Parse("2b5c72a2-49d5-4f9a-9a1d-000000000106"), "Sel ve su baskınında güvenlik",
+            "Sel öncesi hazırlık ve su baskınında güvenli hareket.",
+            "flood-safety.html", PreparednessCategoryId),
+        new(Guid.Parse("2b5c72a2-49d5-4f9a-9a1d-000000000107"), "Yangın anında tahliye ve ev güvenliği",
+            "Yangın fark edildiğinde güvenli tahliye için temel hatırlatmalar.",
+            "fire-escape.html", PreparednessCategoryId),
+        new(Guid.Parse("2b5c72a2-49d5-4f9a-9a1d-000000000108"), "İnternet ve şebeke kesintisinde haberleşme",
+            "Yerel iletişim ve bilgi paylaşımı için hazırlık.",
+            "offline-communications.html", HouseholdCategoryId)
     ];
 
     public static async Task SeedAsync(
