@@ -1045,4 +1045,6 @@ Wikipedia/ZIM indirme ve indeksleme, PDF/video/harita içeriklerini doldurma, di
 - MapLibre GL JS 5.6.2, Open Sans Semibold glyph dosyaları ve Shortbread MapLibre stili yerel varlıklardan yüklenir; normal çalışma sırasında CDN/harici tile/font isteği yoktur.
 - `/maps.html` Türkiye görünümü, durum/istatistik, yakınlaştırma, pusula ve ölçek kontrollerini sağlar.
 - `scripts/install-map-assets.sh` yayınlama sırasında MapLibre JS/CSS ve gerekli glyph aralıklarını yerel web köküne kurar. Bu indirme sadece kurulum/güncelleme aşamasındadır.
+- Harita arşivi yolu, mesaj veritabanının `LocalApplicationData/SENTINEL` konumundan ayrıştırıldı: `SENTINEL_MAPS_DIR` açıkça verilebilir; aksi halde uygulama önce uygulama veri dizinindeki `maps`, sonra uygulama kökünden yukarı doğru `data/maps` arşivini arar. Böylece mevcut SQLite DB taşınmaz.
+- `OfflineMapViewerTests` ile yerel tile/glyph kaynakları, sayfanın CDN kullanmaması, varlık kurucusu ve harita dosyası yol çözümlemesi test kapsamına alındı.
 - **Cihaz kabul testi bekliyor:** Mac Release build + harita görsel testi; ardından LG V20 dağıtımı ve iPhone hotspot üzerinde internet kapalıyken pan/zoom/etiket testi. Mevcut DB, mesajlar, içerik ve ZIM verileri korunmalı.
