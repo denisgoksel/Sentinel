@@ -8,9 +8,9 @@ namespace Sentinel.Api.Maps;
 /// </summary>
 public static class OfflineMapEndpoints
 {
-    public static void Map(WebApplication app, string dataDirectory)
+    public static void Map(WebApplication app, string mapsDirectory)
     {
-        var archivePath = Path.Combine(dataDirectory, "maps", "turkey.mbtiles");
+        var archivePath = Path.Combine(mapsDirectory, "turkey.mbtiles");
 
         app.MapGet("/api/maps/status", async (HttpContext context) =>
         {
