@@ -36,6 +36,16 @@ small{color:var(--muted)}footer{text-align:center;color:#7792a5;font-size:12px;m
 <footer>Harita verisi: © OpenStreetMap katkıda bulunanları · ODbL</footer>
 </main>
 <script>
-(function(){var s=document.getElementById('statusText');if(!navigator.onLine)s.textContent='İnternet yok · Yerel SENTINEL sayfası açık';else s.textContent='Yerel sunucuya bağlı · Türkiye harita paketi henüz yüklenmedi';})();
+(function(){
+ var label=document.getElementById('statusText');
+ fetch('/api/maps/status',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
+ .then(function(data){
+  if(data.archiveAvailable){
+   label.textContent='Harita arşivi bulundu · '+(data.sizeBytes/1048576).toFixed(0)+' MB';
+  }else{
+   label.textContent='Yerel sunucu bağlı · Türkiye harita paketi henüz yüklenmedi';
+  }
+ }).catch(function(){label.textContent='Harita durumu alınamadı · Sunucu bağlantısını kontrol edin'});
+})();
 </script>
 </body></html>
