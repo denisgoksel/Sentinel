@@ -52,6 +52,15 @@ public sealed class OfflineMapViewerTests
     }
 
     [Fact]
+    public void ApiServesPbfGlyphFilesThroughStaticFilesMiddleware()
+    {
+        var program = File.ReadAllText(FindRepositoryFile("apps/api/Program.cs"));
+        Assert.Contains("staticFileContentTypes.Mappings[\".pbf\"] = \"application/x-protobuf\"",
+            program, StringComparison.Ordinal);
+        Assert.Contains("ContentTypeProvider = staticFileContentTypes", program, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void MapAssetInstaller_PinsRendererAndInstallsTurkishGlyphCoverage()
     {
         var script = File.ReadAllText(FindRepositoryFile("scripts/install-map-assets.sh"));
