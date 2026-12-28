@@ -26,6 +26,7 @@ public sealed class OfflineMapViewerTests
             .ToHashSet(StringComparer.Ordinal);
         Assert.Contains("ocean", layers);
         Assert.Contains("water-polygons", layers);
+        Assert.Contains("land", layers);
         Assert.Contains("streets", layers);
         Assert.Contains("places", layers);
     }
@@ -44,8 +45,9 @@ public sealed class OfflineMapViewerTests
         Assert.Contains("source.tiles=source.tiles.map(sameOriginUrl)", html, StringComparison.Ordinal);
         Assert.Contains("mapStyle.glyphs=sameOriginUrl(mapStyle.glyphs)", html, StringComparison.Ordinal);
         Assert.Contains("style:mapStyle", html, StringComparison.Ordinal);
-        Assert.Contains("map.fitBounds([[25.52398,35.717],[44.85992,43.07481]]", html, StringComparison.Ordinal);
-        Assert.Contains("maxZoom:5.2", html, StringComparison.Ordinal);
+        Assert.Contains("const turkeyBounds=[[25.52398,35.717],[44.85992,43.07481]]", html, StringComparison.Ordinal);
+        Assert.Contains("map.fitBounds(turkeyBounds", html, StringComparison.Ordinal);
+        Assert.Contains("maxZoom:6", html, StringComparison.Ordinal);
         Assert.Contains("console.error('[SENTINEL MAP]'", html, StringComparison.Ordinal);
         Assert.Contains("Harita yükleme hatası", html, StringComparison.Ordinal);
         Assert.Contains("20 saniyede yüklenemedi", html, StringComparison.Ordinal);
