@@ -187,4 +187,22 @@ case "$ACTION" in
 esac
 SENTINEL
 chmod +x "$PREFIX/bin/sentinel"
+# Refresh the persistent updater as part of the launcher's guaranteed update path.
+# Older update-web.sh versions already download and execute this launcher before deployment.
+UPDATER_TMP="$HOME/.update-web.sh.latest"
+UPDATER_TARGET="$HOME/update-web.sh"
+echo "Updater surumu kontrol ediliyor..."
+if curl -fLsS --retry 3 --retry-delay 2 \
+    "https://raw.githubusercontent.com/denisgoksel/Sentinel/main/update-web.sh" -o "$UPDATER_TMP" \
+    && bash -n "$UPDATER_TMP" \
+    && grep -q '2026-12-28-maplibre-verify-v2' "$UPDATER_TMP"; then
+  chmod 700 "$UPDATER_TMP"
+  mv -f "$UPDATER_TMP" "$UPDATER_TARGET"
+  echo "[UPDATER INSTALLED] 2026-12-28-maplibre-verify-v2 -> $UPDATER_TARGET"
+else
+  rm -f "$UPDATER_TMP"
+  echo "HATA: Guncel updater indirilemedi veya dogrulanamadi."
+  exit 1
+fi
+
 echo "Baslatici guncellendi: log rotasyonu ve sentinel logs komutu etkin."
