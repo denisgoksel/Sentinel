@@ -1,39 +1,82 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#081827">
-<title>Çevrimdışı Haritalar | SENTINEL</title>
+<title>Türkiye Çevrimdışı Haritası | SENTINEL</title>
+<link rel="stylesheet" href="/vendor/maps/maplibre-gl.css">
 <style>
 :root{color-scheme:dark;--bg:#071522;--panel:#102638;--line:#29485d;--muted:#9ab0c0;--accent:#a7def5;--green:#68d8b5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf6fc;font:16px/1.55 system-ui,-apple-system,sans-serif}
-main{max-width:1100px;margin:auto;padding:18px 14px 42px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{font-weight:800;letter-spacing:.12em;font-size:21px}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:700}
-a{color:inherit;text-decoration:none}.back,.action{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#102638;font-weight:650}
-.hero{padding:22px;border:1px solid #31556b;border-radius:20px;background:linear-gradient(135deg,#153b57,#102638 72%);margin-bottom:14px}
-h1{font-size:clamp(27px,5vw,38px);line-height:1.12;margin:7px 0 10px}.hero p{color:#bdd0dc;margin:0}
-.panel{border:1px solid var(--line);border-radius:17px;background:#0d2131;padding:16px;margin-top:14px}.status{display:flex;align-items:center;gap:9px;font-weight:700;font-size:13px;margin-top:15px}.dot{width:9px;height:9px;border-radius:50%;background:#e5b76e}.status.ready{color:var(--green)}.status.ready .dot{background:var(--green);box-shadow:0 0 12px #68d8b577}.status.error{color:#ffb2a7}.status.error .dot{background:#ff7869}
-#map{height:min(68vh,680px);min-height:390px;border-radius:13px;background:#102638;overflow:hidden}.map-note{font-size:13px;color:var(--muted);margin:10px 2px 0}.stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.stat{border:1px solid var(--line);border-radius:10px;padding:8px 11px;color:var(--muted);font-size:12px}.notice{border-left:3px solid #e5b76e;background:#302718;color:#f4d9a8;padding:12px 14px;border-radius:8px;margin-top:14px;font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}footer{text-align:center;color:#7792a5;font-size:12px;margin-top:20px}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:#edf6fc;font:15px/1.5 system-ui,-apple-system,sans-serif}
+main{height:100%;display:flex;flex-direction:column;max-width:1500px;margin:auto;padding:12px 14px 14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex:none}
+.brand{font-weight:800;letter-spacing:.12em;font-size:19px}.eyebrow{font-size:10px;letter-spacing:.17em;color:var(--accent);font-weight:700}
+a{color:inherit;text-decoration:none}.back,.action{border:1px solid var(--line);border-radius:11px;padding:8px 12px;background:#102638;font-weight:650}
+.hero{padding:13px 16px;border:1px solid #31556b;border-radius:15px;background:linear-gradient(135deg,#153b57,#102638 72%);margin-bottom:10px;flex:none}
+h1{font-size:clamp(20px,3vw,27px);line-height:1.15;margin:3px 0 5px}.hero p{color:#bdd0dc;margin:0;font-size:13px}
+.status{display:flex;align-items:center;gap:8px;font-weight:700;font-size:12px;margin-top:9px}.dot{width:8px;height:8px;border-radius:50%;background:#e5b76e}.status.ready{color:var(--green)}.status.ready .dot{background:var(--green);box-shadow:0 0 10px #68d8b577}.status.error{color:#ffb2a7}.status.error .dot{background:#ff7869}
+.stats{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.stat{border:1px solid var(--line);border-radius:9px;padding:5px 9px;color:var(--muted);font-size:11px}
+.panel{position:relative;flex:1;min-height:250px;border:1px solid var(--line);border-radius:15px;background:#0d2131;padding:7px;overflow:hidden}
+#map{height:100%;width:100%;min-height:230px;border-radius:10px;background:#dce7e8;overflow:hidden}
+#mapNote{position:absolute;left:18px;right:18px;bottom:14px;z-index:3;margin:0;padding:8px 11px;border:1px solid #29485d;border-radius:9px;background:#071522e8;color:#d9e8f0;font-size:12px;pointer-events:none}
+#mapNote:empty{display:none}
+.notice{margin-top:8px;color:var(--muted);font-size:11px;flex:none}.notice a{text-decoration:underline}
+.maplibregl-ctrl-group{border-radius:9px!important;overflow:hidden}.maplibregl-ctrl-attrib{font-size:10px!important}
+@media(max-width:600px){main{padding:8px}.top{margin-bottom:7px}.hero{padding:10px 12px;margin-bottom:7px}.hero p{font-size:12px}.panel{padding:4px}.maplibregl-ctrl-bottom-right{bottom:2px}.maplibregl-ctrl-bottom-left{bottom:2px}}
 </style>
 </head>
-<body><main>
-<header class="top"><div><div class="eyebrow">YEREL AĞ · ÇEVRİMDIŞI ERİŞİM</div><div class="brand">SENTINEL</div></div><a class="back" href="/">← Ana sayfa</a></header>
-<section class="hero"><div class="eyebrow">BÖLGESEL HARİTA SİSTEMİ</div><h1>Türkiye çevrimdışı haritası</h1><p>Harita arşivi SENTINEL cihazında saklanır. İstemciler aynı yerel ağ üzerinden, internet bağlantısı olmadan erişir.</p><div id="status" class="status"><i class="dot"></i><span id="statusText">Harita arşivi kontrol ediliyor…</span></div><div id="stats" class="stats"></div></section>
-<section class="panel"><div id="map" role="application" aria-label="Türkiye çevrimdışı haritası"></div><p id="mapNote" class="map-note">Harita görüntüleyicisi yerel bileşenler hazır olduğunda etkinleşir.</p><div class="notice" id="notice">Harita arşivi sunucuda doğrulanmadan görüntüleyici başlatılmaz. Harita verisi © OpenStreetMap katkıda bulunanları · ODbL.</div></section>
-<div class="actions"><a class="action" href="/health">Sunucu durumu</a><a class="action" href="/">SENTINEL ana sayfa</a></div>
-<footer>© OpenStreetMap contributors · ODbL 1.0 · Geofabrik Shortbread</footer>
+<body>
+<main>
+<header class="top"><div><div class="eyebrow">YEREL AĞ · İNTERNETSİZ ERİŞİM</div><div class="brand">SENTINEL</div></div><a class="back" href="/">← Ana sayfa</a></header>
+<section class="hero">
+ <div class="eyebrow">BÖLGESEL HARİTA SİSTEMİ</div>
+ <h1>Türkiye çevrimdışı haritası</h1>
+ <p>Türkiye'nin 81 ilini kapsayan yol, yerleşim ve coğrafi detaylar. Harita verileri bu cihazda saklanır; internet gerekmez.</p>
+ <div id="status" class="status"><i class="dot"></i><span id="statusText">Harita arşivi kontrol ediliyor…</span></div>
+ <div id="stats" class="stats"></div>
+</section>
+<section class="panel"><div id="map" role="application" aria-label="Türkiye çevrimdışı haritası"></div><p id="mapNote">Harita arşivi doğrulanıyor…</p></section>
+<div class="notice">Harita verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap katkıda bulunanları</a> · ODbL 1.0 · Geofabrik Shortbread</div>
 </main>
+<script src="/vendor/maps/maplibre-gl.js"></script>
 <script>
 (async function(){
- const status=document.getElementById('status'),label=document.getElementById('statusText'),stats=document.getElementById('stats'),note=document.getElementById('mapNote'),notice=document.getElementById('notice');
+ const status=document.getElementById('status'),label=document.getElementById('statusText');
+ const stats=document.getElementById('stats'),note=document.getElementById('mapNote');
+ const setError=(message)=>{status.classList.remove('ready');status.classList.add('error');label.textContent=message;note.textContent=message;};
  try{
+  if(!window.maplibregl)throw new Error('Yerel MapLibre dosyaları bulunamadı. Güncelleme paketini yeniden kurun.');
   const response=await fetch('/api/maps/status',{cache:'no-store'});
-  if(!response.ok)throw new Error('HTTP '+response.status);
+  if(!response.ok)throw new Error('Harita API yanıt vermedi (HTTP '+response.status+').');
   const data=await response.json();
-  if(data.status!=='ready'||!data.valid){status.classList.add('error');label.textContent=data.archiveAvailable?'Harita arşivi doğrulanamadı':'Türkiye harita arşivi bulunamadı';note.textContent='Harita görüntüleyicisi başlatılmadı.';return;}
-  status.classList.add('ready');label.textContent='Türkiye harita arşivi doğrulandı';
+  if(data.status!=='ready'||!data.valid)throw new Error(data.archiveAvailable?'Türkiye harita arşivi doğrulanamadı.':'Türkiye harita arşivi sunucuda bulunamadı.');
+  status.classList.add('ready');label.textContent='Harita arşivi doğrulandı · çevrimdışı kullanıma hazır';
   stats.innerHTML='<span class="stat">'+(data.sizeBytes/1048576).toFixed(0)+' MB</span><span class="stat">'+Number(data.tileCount).toLocaleString('tr-TR')+' karo</span><span class="stat">Zoom '+data.minZoom+'–'+data.maxZoom+'</span>';
-  note.textContent='Arşiv hazır. Yerel MapLibre görüntüleyicisi ve Shortbread stil dosyaları eklendiğinde harita açılacak.';
- }catch(e){status.classList.add('error');label.textContent='Harita durumu alınamadı';note.textContent='SENTINEL sunucu bağlantısını kontrol edin.';}
+  note.textContent='Harita yükleniyor…';
+  const map=new maplibregl.Map({
+   container:'map',
+   style:'/styles/turkey-shortbread.json',
+   center:[35.25,39.0],
+   zoom:5.1,
+   minZoom:3,
+   maxZoom:14,
+   maxBounds:[[24.5,34.5],[46.0,44.5]],
+   attributionControl:{compact:false,customAttribution:'© OpenStreetMap contributors · Geofabrik Shortbread'},
+   hash:false,
+   renderWorldCopies:false,
+   cooperativeGestures:true
+  });
+  map.addControl(new maplibregl.NavigationControl({showCompass:true,showZoom:true,visualizePitch:false}),'top-right');
+  map.addControl(new maplibregl.ScaleControl({maxWidth:120,unit:'metric'}),'bottom-left');
+  map.once('load',()=>{note.textContent='';});
+  map.on('error',event=>{
+   const message=event&&event.error&&event.error.message?event.error.message:'Harita katmanlarından biri yüklenemedi.';
+   if(note.textContent==='')note.textContent='Harita uyarısı: '+message;
+  });
+  window.addEventListener('resize',()=>map.resize(),{passive:true});
+ }catch(error){setError(error.message||'Harita başlatılamadı.');}
 })();
 </script>
-</body></html>
+</body>
+</html>
