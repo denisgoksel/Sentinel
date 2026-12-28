@@ -1,43 +1,38 @@
 # SENTINEL Türkiye Çevrimdışı Harita Paketi
 
-## Scope
+## Veri paketi
 
-Türkiye geneli, 81 il.
+- Kapsam: Türkiye geneli, 81 il.
+- Kaynak: Geofabrik / OpenStreetMap, Shortbread vector tiles.
+- Dosya: `turkey-shortbread-1.0.mbtiles`.
+- Kalıcı cihaz yolu: `/opt/sentinel/data/maps/turkey.mbtiles`.
+- Mac geliştirme yolu: `data/maps/turkey.mbtiles`.
+- Gözlenen arşiv: 920.39 MiB, 487,883 karo, zoom 0–14.
+- Harita verisi Git'e eklenmez; `data/` dizini ignore edilir.
 
-## Source archive
+## Uygulama mimarisi
 
-- Provider: Geofabrik, OpenStreetMap contributors.
-- Product: Shortbread vector tiles, MBTiles.
-- Download page: https://download.geofabrik.de/europe/turkey/
-- Archive filename: `turkey-shortbread-1.0.mbtiles`
-- Installed runtime path: `/opt/sentinel/data/maps/turkey.mbtiles`
-- Mac development path: `data/maps/turkey.mbtiles`
-- Format: PBF vector tiles in MBTiles/SQLite.
-- Observed LG V20 archive: 920.39 MiB, 487,883 tiles, zoom 0–14, bounds 25.52398,35.717,44.85992,43.07481.
-- The archive is external runtime data and must never be committed to Git. The `data/` directory is ignored by Git.
+- ASP.NET Core salt-okunur MBTiles uçları: `GET /api/maps/status` ve `GET /api/maps/tiles/{z}/{x}/{y}.pbf`.
+- Tarayıcı XYZ Y koordinatı SQLite MBTiles TMS satırına dönüştürülür.
+- Görüntüleyici: MapLibre GL JS 5.6.2; JS/CSS ve Open Sans Semibold glyph PBF dosyaları cihazda yerel sunulur.
+- Stil: `apps/api/wwwroot/styles/turkey-shortbread.json`; vektör karo kaynağı yalnızca SENTINEL aynı-origin API'sidir.
+- Runtime CDN, harici font, sprite veya üçüncü taraf tile isteği yapılmaz.
+- `scripts/install-map-assets.sh` yayınlama sırasında yerel MapLibre dosyalarını ve gerekli glyph aralıklarını indirir. İndirme yalnızca kurulum/güncelleme anında gerekir; haritanın normal kullanımı internetsizdir.
 
-## Runtime
+## Veri koruma
 
-- ASP.NET Core exposes read-only status and vector-tile endpoints.
-- Status endpoint: `GET /api/maps/status`; it validates the MBTiles metadata and tile table before reporting `ready`.
-- Tile endpoint: `GET /api/maps/tiles/{z}/{x}/{y}.pbf`; browser XYZ Y is converted to MBTiles TMS row.
-- Current archive zoom range is 0–14. Requests outside that range are rejected.
-- Map renderer: MapLibre GL JS, served locally from `wwwroot/vendor/maps/`. No CDN requests are allowed at runtime.
-- Style JSON, glyphs, sprites, JS, CSS and worker assets must all be local. Do not use public tile or font endpoints.
+Harita kurulumu eklemeli yapılır. `/opt/sentinel/data` altındaki SQLite mesaj veritabanı, içerik kataloğu, kullanıcı dosyaları ve Kiwix ZIM arşivi asla silinmez veya değiştirilmez.
 
-## Data preservation
+## Çevrimdışı kabul testi
 
-Map installation is additive. Never replace or delete the SQLite message database, content catalog, user content or Kiwix ZIM archive. Deployment scripts must preserve `/opt/sentinel/data`.
+1. `GET /api/maps/status`: `status=ready`, `valid=true`, karo sayısı ve zoom aralığı.
+2. Bilinen dolu bir `/api/maps/tiles/{z}/{x}/{y}.pbf` isteği HTTP 200 dönmeli.
+3. Mac tarayıcısında `/maps.html` açılmalı; Türkiye haritası, yollar ve yer adları görünmeli.
+4. LG V20 hotspot'una iPhone bağlanmalı; mobil veri ve internet kapalıyken harita açılmalı.
+5. Harita kaydırma, yakınlaştırma, pusula ve ölçek kontrolü çalışmalı.
+6. Tarayıcı Network panelinde MapLibre JS/CSS, glyph ve tile isteklerinin tamamı SENTINEL aynı-origin adresinden gelmeli; harici istek olmamalı.
+7. Sayfa internet kapalıyken yenilendiğinde harita tekrar yüklenmeli.
 
-## Offline acceptance test
+## Lisans ve atıf
 
-1. Start SENTINEL and Kiwix on the LG V20.
-2. Open `/api/maps/status` and confirm `status=ready`, `valid=true`, tile count and zoom range.
-3. Request a known non-empty tile and confirm HTTP 200 with vector-tile content.
-4. Connect an iPhone to the LG V20 hotspot and disable mobile data.
-5. Open `/maps.html`; pan and zoom around Türkiye and confirm labels and map features load without external network requests.
-6. Reload the page with internet/mobile data disabled and confirm it still works.
-
-## Attribution and licensing
-
-Display “© OpenStreetMap contributors” and link to https://www.openstreetmap.org/copyright. The source data is ODbL 1.0; preserve attribution and review ODbL obligations before redistributing the archive or derivative databases.
+Harita üzerinde görünür “© OpenStreetMap contributors” atfı ve `https://www.openstreetmap.org/copyright` bağlantısı bulunur. Kaynak veri ODbL 1.0 kapsamındadır. Arşivi veya türev veri tabanını yeniden dağıtmadan önce ODbL yükümlülükleri ayrıca değerlendirilmelidir. MapLibre GL JS kendi lisans koşullarıyla dağıtılır; font glyph verileri kaynak depodaki lisans koşullarına tabidir.
